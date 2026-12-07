@@ -15,7 +15,7 @@
     "sevenn.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "105k-parameter student distilled from the SevenNet-Omni mpa task (doi:10.1021/acs.jcim.6c01103), l=2, 3 layers, full parity, at the widest of its four cutoffs (6.0 A).  Its teacher is in the suite as sevennet-omni-i12, so the pair measures what distillation costs.",
+  "notes": "105k-parameter student distilled from the SevenNet-Omni mpa task; l=2, 3 layers, full parity, at the widest of its four cutoffs (6.0 A).  Its teacher is here as sevennet-omni-i12, so the pair measures what distillation costs.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],

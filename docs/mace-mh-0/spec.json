@@ -23,10 +23,76 @@
   "find_links": [],
   "n_parameters_hint": null,
   "packages_no_deps": [],
-  "training_set": [],
-  "training_set_complete": false,
+  "training_set": [
+    "OMat24",
+    "MatPES",
+    "MPtrj",
+    "SPICE",
+    "OC20",
+    "OMol25"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "Multi-head foundation checkpoint: one head per corpus. This row is the omat_pbe head evaluated on elemental solids, not the checkpoint as a whole.",
+  "training_heads": [
+    "omat_pbe",
+    "matpes_r2scan",
+    "mp_pbe_refit_add",
+    "spice_wB97M",
+    "oc20_usemppbe",
+    "omol"
+  ],
+  "evaluated_head": "omat_pbe",
   "n_training_structures": null,
   "n_training_materials": null,
-  "datasets": [],
+  "datasets": [
+    {
+      "key": "OMat24",
+      "label": "OMat24",
+      "n_structures": 100824585,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#omat24-dataset",
+      "notes": "Open Materials 2024 (Meta FAIR): >100M structures from perturbing Alexandria structures."
+    },
+    {
+      "key": "MatPES",
+      "label": "MatPES",
+      "n_structures": 504811,
+      "n_materials": 281572,
+      "url": "https://matpes.ai",
+      "notes": "Materials Potential Energy Surface dataset (Materials Virtual Lab + Materials Project): single-point PBE DFT on periodic solids, near-complete periodic-table coverage (arXiv:2503.04070)."
+    },
+    {
+      "key": "MPtrj",
+      "label": "MPtrj",
+      "n_structures": 1580395,
+      "n_materials": 145923,
+      "url": "https://figshare.com/articles/dataset/23713842",
+      "notes": "Materials Project relaxation trajectories, cleaned and subsampled to about every 10th ionic step; created for CHGNet."
+    },
+    {
+      "key": "SPICE",
+      "label": "SPICE",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://github.com/openmm/spice-dataset",
+      "notes": "Small drug-like molecules, peptides and ion pairs at wB97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as the per-model note records."
+    },
+    {
+      "key": "OC20",
+      "label": "OC20",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2010.09990",
+      "notes": "Open Catalyst 2020 (Meta FAIR): DFT relaxations of adsorbates on catalyst surfaces, RPBE."
+    },
+    {
+      "key": "OMol25",
+      "label": "OMol25",
+      "n_structures": 100000000,
+      "n_materials": 83000000,
+      "url": "https://huggingface.co/facebook/OMol25",
+      "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
+    }
+  ],
   "torch_index": "https://download.pytorch.org/whl/cu126"
 }

@@ -1,0 +1,69 @@
+{
+  "slug": "alphanet-v1-oma",
+  "label": "AlphaNet-v1-OMA",
+  "family": "AlphaNet",
+  "packages": [
+    "alphanet@git+https://github.com/zmyybc/AlphaNet@621bc5f38e92e73f3c018f428841af43b778e3c8",
+    "torch-geometric==2.7.0",
+    "torch-scatter==2.1.2"
+  ],
+  "requirements": [
+    "torch==2.7.1",
+    "ase==3.28.0",
+    "alphanet@git+https://github.com/zmyybc/AlphaNet@621bc5f38e92e73f3c018f428841af43b778e3c8",
+    "torch-geometric==2.7.0",
+    "torch-scatter==2.1.2"
+  ],
+  "calculator": "alphanet.infer.calc.AlphaNetCalculator(ckpt_path=\"alex_0410.ckpt\", device=\"cuda\", precision=\"64\", config=alphanet.config.All_Config().from_json(\"oma.json\"))",
+  "imports": [
+    "alphanet.infer.calc",
+    "alphanet.config"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "AlphaNet v1 OMA, a local-frame equivariant model pre-trained on OMat24, then fine-tuned on sAlex and MPtrj. Evaluated in float64.",
+  "precision": "float64",
+  "python": "3.11",
+  "find_links": [
+    "https://data.pyg.org/whl/torch-2.7.1+cu126.html"
+  ],
+  "n_parameters_hint": null,
+  "packages_no_deps": [],
+  "training_set": [
+    "OMat24",
+    "sAlex",
+    "MPtrj"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": 112852745,
+  "n_training_materials": 6601135,
+  "datasets": [
+    {
+      "key": "OMat24",
+      "label": "OMat24",
+      "n_structures": 100824585,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#omat24-dataset",
+      "notes": "Open Materials 2024 (Meta FAIR): >100M structures from perturbing Alexandria structures."
+    },
+    {
+      "key": "sAlex",
+      "label": "sAlex",
+      "n_structures": 10447765,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#salex-dataset",
+      "notes": "Alexandria subsampled by FAIR, filtered to remove prototype overlap with the Matbench Discovery WBM test set."
+    },
+    {
+      "key": "MPtrj",
+      "label": "MPtrj",
+      "n_structures": 1580395,
+      "n_materials": 145923,
+      "url": "https://figshare.com/articles/dataset/23713842",
+      "notes": "Materials Project relaxation trajectories, cleaned and subsampled to about every 10th ionic step; created for CHGNet."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

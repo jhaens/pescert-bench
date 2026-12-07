@@ -54,12 +54,12 @@
     "tqdm",
     "wandb"
   ],
-  "calculator": "GGNN.common.calculator.UCalculator(checkpoint_path=\"/scratch5/joha4087/model_download/equflashv2_oam.pt\", cpu=False)",
+  "calculator": "GGNN.common.calculator.UCalculator(checkpoint_path=\"equflashv2_oam.pt\", cpu=False)",
   "imports": [
     "GGNN.common.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "GGNN is public at SamsungDS/GGNN; the checkpoint is the local one.  The pins come from the repo's own requirements.txt, which is where the cuequivariance version GGNN's buffer_num_segments needs is recorded.",
+  "notes": "GGNN is public at SamsungDS/GGNN; the checkpoint is the local one. Package pins come from the repo's own requirements.txt, which fixes the cuequivariance version GGNN needs.",
   "precision": "float32",
   "python": "3.12",
   "find_links": [
@@ -75,6 +75,9 @@
     "MPtrj"
   ],
   "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
   "n_training_structures": 112852745,
   "n_training_materials": 6601135,
   "datasets": [

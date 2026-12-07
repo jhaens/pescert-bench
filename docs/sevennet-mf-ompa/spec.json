@@ -27,6 +27,9 @@
     "MPtrj"
   ],
   "training_set_complete": true,
+  "training_set_note": "Evaluated on the 'mpa' modality (MPtrj + sAlex, PBE) of the multi-fidelity OMat24/sAlex/MPtrj checkpoint.",
+  "training_heads": [],
+  "evaluated_head": "mpa",
   "n_training_structures": 112852745,
   "n_training_materials": 6601135,
   "datasets": [

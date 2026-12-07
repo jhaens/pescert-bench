@@ -13,18 +13,18 @@
       "S"
     ],
     "per_element_overall": {
-      "Li": 0.9355733484790487,
+      "Li": 0.9355733484790488,
       "Be": 0.9742510904355305,
-      "B": 0.9093651558714265,
-      "C": 0.9385805654504058,
-      "Na": 0.9189257339387169,
-      "Mg": 0.9422055221306043,
-      "Al": 0.9407430954125432,
+      "B": 0.9093651558714267,
+      "C": 0.9385805654504057,
+      "Na": 0.9189257339387172,
+      "Mg": 0.9422055221306042,
+      "Al": 0.9407430954125433,
       "Si": 0.9166000958696536,
       "P": 0.92883741642384,
       "S": 0.9092340923787735
     },
-    "mean_of_element_overalls": 0.9314316116390543,
+    "mean_of_element_overalls": 0.9314316116390542,
     "evals": [
       "conservativeness",
       "equivariance",
@@ -41,7 +41,7 @@
       "equipartition",
       "virial"
     ],
-    "n_total_calls": 35975
+    "n_total_calls": 35974
   },
   "results": [
     {
@@ -434,7 +434,7 @@
       "target": 1.0,
       "raw_defect": 0.047361748657609705,
       "score": 0.9543008772419512,
-      "n_model_calls": 25170,
+      "n_model_calls": 25169,
       "details": {
         "per_element": {
           "Li": 0.942663524264224,
@@ -536,7 +536,7 @@
     }
   ],
   "aggregate": {
-    "overall": 0.9314316116390543,
+    "overall": 0.9314316116390542,
     "overall_method": "arithmetic",
     "sub_scores": {
       "conservativeness": 0.9983993446476587,
@@ -568,6 +568,6 @@
     },
     "gates_passed": 9,
     "gates_total": 10,
-    "n_total_calls": 35975
+    "n_total_calls": 35974
   }
 }

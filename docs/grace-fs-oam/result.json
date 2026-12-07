@@ -9,13 +9,20 @@
     ],
     "calculator": "tensorpotential.calculator.grace_fm(\"GRACE-FS-OAM\")",
     "notes": "The message-passing-free (local) GRACE: same corpus as GRACE-1L/2L-OAM with a strictly semi-local descriptor, so the 1L/2L/3L series gains its zero-layer end.",
-    "precision": "float32",
+    "imports": [
+      "tensorpotential.calculator"
+    ],
+    "python": "3.11",
+    "precision": "float64",
     "training_set": [
       "OMat24",
       "sAlex",
       "MPtrj"
     ],
     "training_set_complete": true,
+    "training_set_note": "",
+    "training_heads": [],
+    "evaluated_head": "",
     "n_training_structures": 112852745,
     "n_training_materials": 6601135,
     "datasets": [
@@ -50,49 +57,49 @@
     "n_parameters_source": "runtime"
   },
   "run": {
-    "started": "2026-09-10T08:13:32+00:00",
+    "started": "2026-12-05T15:06:17+00:00",
     "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
     "seed": 0,
     "budget_per_eval": null,
     "agg_method": "arithmetic",
     "evals": "all",
     "environment": {
-      "python": "3.11.16",
+      "python": "3.11.18",
       "torch": "2.7.1+cu126",
       "torch_cuda": "12.6",
       "cuda_available": true,
       "ase": "3.28.0",
       "pescert": "0.1.0",
-      "host": "c727c9257dda",
+      "host": "makalu99.rz.tu-ilmenau.de",
       "gpu": {
-        "name": "NVIDIA RTX A5000",
-        "capability": "8.6",
-        "total_memory_GB": 23.55
+        "name": "NVIDIA H200 NVL",
+        "capability": "9.0",
+        "total_memory_GB": 139.8
       }
     },
     "calculator_class": "TPCalculator",
-    "load_seconds": 18.73,
-    "suite_seconds": 424.11,
-    "wall_seconds": 442.84
+    "load_seconds": 8.29,
+    "suite_seconds": 1263.36,
+    "wall_seconds": 1271.67
   },
   "aggregate": {
-    "overall": 0.9291487675190903,
+    "overall": 0.9536633091941773,
     "overall_method": "arithmetic",
     "sub_scores": {
-      "conservativeness": 0.9757476257764244,
-      "equivariance": 0.9999999999573012,
+      "conservativeness": 0.999634641833427,
+      "equivariance": 0.9999999999575341,
       "smoothness": 0.9973843773391705,
-      "stress_consistency": 0.6887243887098407,
-      "parity": 0.9999999999974521,
-      "representation": 0.9999999999852471,
-      "cross_maxwell": 0.9827225204678,
-      "betti": 0.9982426681632741,
-      "zero_modes": 0.5886991770357636,
-      "trimer": 0.99476913166757,
-      "reversibility": 0.9999999999876671,
-      "config_temperature": 0.9632796479372905,
-      "equipartition": 0.8785456715318165,
-      "virial": 0.9399675367106444
+      "stress_consistency": 0.9941744235522652,
+      "parity": 0.9999999999979977,
+      "representation": 0.9999999999850668,
+      "cross_maxwell": 0.9864007611014184,
+      "betti": 0.9999843343003529,
+      "zero_modes": 0.5906434939141726,
+      "trimer": 0.9999531946833414,
+      "reversibility": 0.9999999999884513,
+      "config_temperature": 0.9632340872492074,
+      "equipartition": 0.8799094774079034,
+      "virial": 0.939967537408174
     },
     "gates": {
       "conservativeness": true,
@@ -108,7 +115,7 @@
     },
     "gates_passed": 9,
     "gates_total": 10,
-    "n_total_calls": 35226
+    "n_total_calls": 35446
   },
   "metadata": {
     "elements": [
@@ -124,18 +131,18 @@
       "S"
     ],
     "per_element_overall": {
-      "Li": 0.9789415673417,
-      "Be": 0.9859506920449659,
-      "B": 0.9053767943789427,
-      "C": 0.9372233218256885,
-      "Na": 0.9444903228293556,
-      "Mg": 0.9722717522341842,
-      "Al": 0.9265309016607856,
-      "Si": 0.8501746596133976,
-      "P": 0.8987396342336117,
-      "S": 0.8917880290282696
+      "Li": 0.9893038788891112,
+      "Be": 0.9943334492581416,
+      "B": 0.925020813233188,
+      "C": 0.9815899780347929,
+      "Na": 0.9864652370423709,
+      "Mg": 0.9853692482062423,
+      "Al": 0.9398324197568654,
+      "Si": 0.9191646114276896,
+      "P": 0.9212700389446101,
+      "S": 0.894283417148762
     },
-    "mean_of_element_overalls": 0.92914876751909,
+    "mean_of_element_overalls": 0.9536633091941773,
     "evals": [
       "conservativeness",
       "equivariance",
@@ -152,16 +159,16 @@
       "equipartition",
       "virial"
     ],
-    "n_total_calls": 35226
+    "n_total_calls": 35446
   },
   "results": [
     {
       "name": "conservativeness",
       "section": "Self-consistency",
       "target": 0.0,
-      "raw_defect": 0.0013467783720558881,
-      "score": 0.9757476257764244,
-      "n_model_calls": 90,
+      "raw_defect": 1.8297706754154398e-05,
+      "score": 0.999634641833427,
+      "n_model_calls": 310,
       "gate": true,
       "crashed": {}
     },
@@ -169,8 +176,8 @@
       "name": "equivariance",
       "section": "Symmetry & invariance",
       "target": 0.0,
-      "raw_defect": 4.2698939713724933e-11,
-      "score": 0.9999999999573012,
+      "raw_defect": 4.2466007354746305e-11,
+      "score": 0.9999999999575341,
       "n_model_calls": 90,
       "gate": true,
       "crashed": {}
@@ -179,7 +186,7 @@
       "name": "smoothness",
       "section": "Regularity",
       "target": 0.0,
-      "raw_defect": 0.002634542455840849,
+      "raw_defect": 0.002634542455840827,
       "score": 0.9973843773391705,
       "n_model_calls": 810,
       "gate": null,
@@ -189,8 +196,8 @@
       "name": "stress_consistency",
       "section": "Self-consistency",
       "target": 0.0,
-      "raw_defect": 0.03716519032331767,
-      "score": 0.6887243887098407,
+      "raw_defect": 0.00029446655257933365,
+      "score": 0.9941744235522652,
       "n_model_calls": 130,
       "gate": true,
       "crashed": {}
@@ -199,8 +206,8 @@
       "name": "parity",
       "section": "Symmetry & invariance",
       "target": 0.0,
-      "raw_defect": 2.5476945405311335e-15,
-      "score": 0.9999999999974521,
+      "raw_defect": 2.002313649895678e-15,
+      "score": 0.9999999999979977,
       "n_model_calls": 20,
       "gate": true,
       "crashed": {}
@@ -209,8 +216,8 @@
       "name": "representation",
       "section": "Symmetry & invariance",
       "target": 0.0,
-      "raw_defect": 1.4753012567995692e-11,
-      "score": 0.9999999999852471,
+      "raw_defect": 1.493325016951948e-11,
+      "score": 0.9999999999850668,
       "n_model_calls": 200,
       "gate": true,
       "crashed": {}
@@ -219,8 +226,8 @@
       "name": "cross_maxwell",
       "section": "Self-consistency",
       "target": 0.0,
-      "raw_defect": 0.0008749433113205052,
-      "score": 0.9827225204678,
+      "raw_defect": 0.0006910241321189858,
+      "score": 0.9864007611014184,
       "n_model_calls": 2632,
       "gate": true,
       "crashed": {}
@@ -229,8 +236,8 @@
       "name": "betti",
       "section": "Self-consistency",
       "target": 0.0,
-      "raw_defect": 3.521815007158703e-05,
-      "score": 0.9982426681632741,
+      "raw_defect": 3.1331966220399014e-07,
+      "score": 0.9999843343003529,
       "n_model_calls": 480,
       "gate": true,
       "crashed": {}
@@ -239,8 +246,8 @@
       "name": "zero_modes",
       "section": "Symmetry & invariance",
       "target": 0.0,
-      "raw_defect": 0.00020166946561352137,
-      "score": 0.5886991770357636,
+      "raw_defect": 9.922792176988524e-06,
+      "score": 0.5906434939141726,
       "n_model_calls": 1912,
       "gate": false,
       "crashed": {}
@@ -249,8 +256,8 @@
       "name": "trimer",
       "section": "Symmetry & invariance",
       "target": 0.0,
-      "raw_defect": 0.0105230762243566,
-      "score": 0.99476913166757,
+      "raw_defect": 9.361550952370111e-05,
+      "score": 0.9999531946833414,
       "n_model_calls": 1140,
       "gate": true,
       "crashed": {}
@@ -259,8 +266,8 @@
       "name": "reversibility",
       "section": "Self-consistency",
       "target": 0.0,
-      "raw_defect": 1.2333007786634774e-14,
-      "score": 0.9999999999876671,
+      "raw_defect": 1.154849268890488e-14,
+      "score": 0.9999999999884513,
       "n_model_calls": 2010,
       "gate": true,
       "crashed": {}
@@ -269,8 +276,8 @@
       "name": "config_temperature",
       "section": "Statistical mechanics",
       "target": 1.0,
-      "raw_defect": 0.037834232726679184,
-      "score": 0.9632796479372905,
+      "raw_defect": 0.03787975449394654,
+      "score": 0.9632340872492074,
       "n_model_calls": 24932,
       "gate": null,
       "crashed": {}
@@ -279,8 +286,8 @@
       "name": "equipartition",
       "section": "Statistical mechanics",
       "target": 1.0,
-      "raw_defect": 0.13490124377986795,
-      "score": 0.8785456715318165,
+      "raw_defect": 0.1334168908534863,
+      "score": 0.8799094774079034,
       "n_model_calls": 780,
       "gate": null,
       "crashed": {}
@@ -289,8 +296,8 @@
       "name": "virial",
       "section": "Statistical mechanics",
       "target": 1.0,
-      "raw_defect": 0.06353810020540426,
-      "score": 0.9399675367106444,
+      "raw_defect": 0.06353809949265254,
+      "score": 0.939967537408174,
       "n_model_calls": 0,
       "gate": null,
       "crashed": {}
@@ -299,13 +306,13 @@
   "crashes": {},
   "status": "ok",
   "throughput": {
-    "atom_steps_per_s": 3005.7,
-    "atom_steps_per_s_stdev": 13.0,
-    "ms_per_step": 33.271,
+    "atom_steps_per_s": 24489.3,
+    "atom_steps_per_s_stdev": 11.6,
+    "ms_per_step": 4.083,
     "repeat_atom_steps_per_s": [
-      2999.8,
-      2996.7,
-      3020.6
+      24475.9,
+      24496.4,
+      24495.6
     ],
     "n_atoms": 100,
     "timed_steps": 100,
@@ -313,6 +320,49 @@
     "n_repeats": 3,
     "system": "NaCl rocksalt a=5.64 A, primitive x (5,5,2)",
     "integrator": "NVE velocity Verlet, 1.0 fs, 300.0 K init",
-    "status": "ok"
+    "status": "ok",
+    "device": "cuda",
+    "host": "makalu98.rz.tu-ilmenau.de",
+    "gpu_name": "NVIDIA H200 NVL",
+    "gpu_index": 1,
+    "gpu_capability": "9.0",
+    "gpu_before": {
+      "name": "NVIDIA H200 NVL",
+      "driver": "595.91.07",
+      "compute_mode": "Exclusive_Process",
+      "utilization_pct": 0.0,
+      "memory_used_MiB": 0.0,
+      "temperature_C": 56.0,
+      "sm_clock_MHz": 1785.0,
+      "power_W": 114.74,
+      "n_compute_apps": 0
+    },
+    "gpu_after": {
+      "name": "NVIDIA H200 NVL",
+      "driver": "595.91.07",
+      "compute_mode": "Exclusive_Process",
+      "utilization_pct": 6.0,
+      "memory_used_MiB": 141451.0,
+      "temperature_C": 55.0,
+      "sm_clock_MHz": 1785.0,
+      "power_W": 114.93,
+      "n_compute_apps": 1
+    },
+    "precision": "float64",
+    "env": "pb-grace-27d48918",
+    "torch": "2.7.1+cu126+cuda12.6",
+    "omp_num_threads": "8",
+    "cpu_model": "AMD EPYC 9355 32-Core Processor",
+    "cpus_online": 64,
+    "loadavg_before": [
+      1.59,
+      2.71,
+      2.37
+    ],
+    "loadavg_after": [
+      1.5,
+      2.65,
+      2.35
+    ]
   }
 }

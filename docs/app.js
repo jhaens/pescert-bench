@@ -91,12 +91,11 @@ function combine(scores, method) {
 
 /* ------------------------------------------------------------------ colours */
 
-/* same ramps as the paper figure */
 const SECTION_RAMP = {
-  "Symmetry & invariance": { base: '#2F6DB0', light: ['#f0f1f2', '#2f6db0'], dark: ['#24262a', '#2f6db0'] },
-  "Self-consistency": { base: '#E07B1A', light: ['#f3f0ef', '#e07b1a'], dark: ['#2b2422', '#e07b1a'] },
-  "Statistical mechanics": { base: '#2E9E6B', light: ['#ebf3ee', '#2e9e6b'], dark: ['#222724', '#2e9e6b'] },
-  "Regularity": { base: '#8158C4', light: ['#f1f0f2', '#8158c4'], dark: ['#27252c', '#8158c4'] }
+  "Symmetry & invariance": { base: '#2563eb', stops: ['#0b1d3a', '#2563eb', '#7dd3fc'] },
+  "Self-consistency":      { base: '#ea580c', stops: ['#2a1406', '#ea580c', '#fdba74'] },
+  "Statistical mechanics": { base: '#059669', stops: ['#062a22', '#059669', '#6ee7b7'] },
+  "Regularity":            { base: '#7c3aed', stops: ['#1d0b3a', '#7c3aed', '#d8b4fe'] }
 };
 
 const PLASMA = [
@@ -127,10 +126,11 @@ function sectionOf(probeName) {
   return (PROBES.find((p) => p.name === probeName) || {}).section;
 }
 
+/* colour stops for a section, low score first; deep -> vivid -> light, same in both themes */
 function rampFor(section) {
-  const r = SECTION_RAMP[section] || DEFAULT_RAMP;
-  const pair = isDark() ? (r.dark || DEFAULT_RAMP.dark) : (r.light || DEFAULT_RAMP.light);
-  return [hexRGB(pair[0]), hexRGB(pair[1])];
+  const r = SECTION_RAMP[section];
+  const stops = r ? r.stops : (isDark() ? DEFAULT_RAMP.dark : DEFAULT_RAMP.light);
+  return stops.map(hexRGB);
 }
 
 function plasmaAt(t) {
@@ -141,17 +141,27 @@ function plasmaAt(t) {
   return lerp3(a, hexRGB(PLASMA[i + 1]), t - i);
 }
 
+/* WCAG relative luminance of [r, g, b] */
+function relLum([r, g, b]) {
+  const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
 function cellColor(t, key) {
   if (!isNum(t)) return null;
   let c;
   if (key === 'overall') {
     c = plasmaAt(t);
   } else {
-    const [lo, hi] = rampFor(sectionOf(key));
-    c = lerp3(lo, hi, clamp(t, 0, 1));
+    const stops = rampFor(sectionOf(key));
+    const x = clamp(t, 0, 1) * (stops.length - 1), i = Math.min(Math.floor(x), stops.length - 2);
+    c = lerp3(stops[i], stops[i + 1], x - i);
   }
-  const lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
-  return { bg: `rgb(${c[0]},${c[1]},${c[2]})`, fg: lum > 0.6 ? '#0d1117' : '#f0f3f6' };
+  /* text colour: whichever of the two gives the higher contrast ratio */
+  const L = relLum(c), dark = relLum(hexRGB('#0d1117')), light = relLum(hexRGB('#f0f3f6'));
+  const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  const fg = ratio(L, dark) >= ratio(L, light) ? '#0d1117' : '#f0f3f6';
+  return { bg: `rgb(${c[0]},${c[1]},${c[2]})`, fg };
 }
 
 function barColor(t, key) {
@@ -170,7 +180,6 @@ const famColor = (fam) => FAM_COLORS[FAMILIES.indexOf(fam) % FAM_COLORS.length];
 /* ------------------------------------------------------------------- state */
 
 const DEFAULT_OFF_META = ['family', 'params', 'dataset', 'nstruct', 'precision', 'calls', 'wall', 'speed'];
-const META_ON_DEFAULT = ['params', 'dataset', 'precision'];
 
 const S = {
   mean: 'geometric',
@@ -181,17 +190,24 @@ const S = {
   search: '',
   offProbes: new Set(),      // probe names hidden (and excluded from the overall)
   offMeta: new Set(DEFAULT_OFF_META),
-  datasets: new Set(),       // selected training sets
+  datasets: new Set(),
   dsMode: 'any',             // any | all | only
   offFamilies: new Set(),
   pinned: new Set(),
   scatter: false,
-  chart: 'size'
+  chart: 'size',
+  view: 'scores',            // scores | arch
+  offLex: new Set(),         // architecture-view columns hidden
+  facets: {}                 // {lexicon field: Set of value keys}, AND across fields, OR within
 };
 
-let DATA, LINKS, PROBEDOC;
+let DATA, LINKS, PROBEDOC, LEX;
 let PROBES = [], SECTIONS = [], MODELS = [], FAMILIES = [], DATASET_KEYS = [];
 let VIEW = [];               // the rows currently rendered, in order
+
+/* display abbreviations; the full value stays in tooltips, cards and the CSV */
+const CONS_SHORT = { conservative: 'cons.', direct: 'dir.' };
+const PREC_SHORT = { float64: 'fp64', float32: 'fp32' };
 
 const META_COLS = [
   { key: 'family',    label: 'Family',    type: 'text', title: 'Architecture family',
@@ -200,20 +216,118 @@ const META_COLS = [
     get: (m) => m.n_parameters, fmt: fmtSI },
   { key: 'dataset',   label: 'Training data', type: 'text', title: 'Training sets the checkpoint saw, curated by hand',
     get: (m) => (m.training_set || []).join('+') },
-  { key: 'nstruct',   label: 'Train struct.', type: 'num', title: 'Training structures summed over the listed training sets',
+  { key: 'nstruct',   label: 'Train struct.', labelHtml: ['Train', 'struct.'], type: 'num', title: 'Training structures summed over the listed training sets',
     get: (m) => m.n_training_structures, fmt: fmtSI },
-  { key: 'precision', label: 'Prec.',     type: 'text', title: 'Float precision the model returns; sets every finite-difference step',
-    get: (m) => m.precision },
+  { key: 'precision', label: 'Prec.',     type: 'text', title: 'Float precision the model returns (fp64 = float64, fp32 = float32); sets every finite-difference step',
+    get: (m) => m.precision, short: (v) => PREC_SHORT[v] || v },
   { key: 'calls',     label: 'Calls',     type: 'num',  title: 'Total single-point model calls used by the suite',
     get: (m) => m._calls, fmt: fmtSI },
   { key: 'wall',      label: 'Wall',      type: 'num',  title: 'Wall-clock time for the full suite run (hardware-dependent)',
     get: (m) => m.wall_seconds, fmt: fmtDuration },
-  { key: 'speed',     label: 'atom-steps/s', type: 'num',
+  { key: 'speed',     label: 'atom-steps/s', labelHtml: ['atom-', 'steps/s'], type: 'num',
     title: 'MD throughput on 100 atoms of NaCl: NVE velocity Verlet, 20 warm-up steps '
          + 'then 3 x 100 timed steps, mean of the three rates. Measured separately from '
          + 'the suite, so it compares models rather than the probe mix.',
     get: (m) => m.atom_steps_per_s, fmt: fmtRate }
 ];
+
+/* ------------------------------------------------------------ architecture lexicon */
+
+/* first token of a long value, e.g. "tracked (e3nn ...)" -> "tracked" */
+const headWord = (v) => String(v).split(' (')[0];
+const SYM_SHORT = { 'O(3)-equivariant': 'O(3)', 'SO(3)-equivariant': 'SO(3)', 'invariant': 'invariant', 'not equivariant': 'none' };
+
+/* group: header band; num: numeric sort; facet: offered in the Architecture filter */
+const LEX_COLS = [
+  { f: 'architecture_family',  label: 'Architecture', group: 'Architecture', wide: true,
+    title: 'Architecture family the model belongs to' },
+  { f: 'descriptor_type',      label: 'Descriptor', group: 'Architecture', wide: true,
+    title: 'How the model represents an atomic environment' },
+  { f: 'symmetry',             label: 'Symmetry', group: 'Architecture', facet: true,
+    title: 'O(3) or SO(3) equivariant, invariant, or no built-in symmetry', short: (v) => SYM_SHORT[v] || v },
+  { f: 'parity',               label: 'Parity', group: 'Architecture', facet: true,
+    title: 'Whether parity (e/o) labels are carried through the network', short: headWord },
+  { f: 'n_interaction_layers', label: 'Layers', group: 'Architecture', num: true, facet: true,
+    title: 'Message-passing or interaction blocks, counted the way the code counts them' },
+  { f: 'cutoff_A',             label: 'Cutoff Å', group: 'Architecture', num: true, facet: true,
+    title: 'Graph cutoff radius in Å', fmt: (v) => v.toFixed(1) },
+  { f: 'l_max',                label: 'ℓ max', group: 'Architecture', num: true, facet: true,
+    title: 'Highest degree of the edge spherical harmonics' },
+  { f: 'L_max_message',        label: 'L max', group: 'Architecture', num: true, facet: true,
+    title: 'Highest degree of the node features and messages carried between layers' },
+  { f: 'body_order',           label: 'Body', group: 'Architecture', num: true, facet: true,
+    title: 'Nominal body order per layer; depth raises the effective order' },
+  { f: 'forces',               label: 'Forces', group: 'Outputs', facet: true,
+    title: 'cons. = conservative, the gradient of the energy; dir. = direct, a separate head', short: (v) => CONS_SHORT[v] || v },
+  { f: 'stress',               label: 'Stress', group: 'Outputs', facet: true,
+    title: 'cons. = conservative, the strain derivative of the energy; dir. = direct, a separate head; none = not provided', short: (v) => CONS_SHORT[v] || v },
+  { f: 'n_parameters',         label: 'Params', group: 'Checkpoint', num: true,
+    title: 'Unique parameters of the evaluated checkpoint', fmt: fmtSI },
+  { f: 'precision',            label: 'Prec.', group: 'Checkpoint', facet: true,
+    title: 'Float precision the model computes in. fp64 = float64, fp32 = float32', short: (v) => PREC_SHORT[v] || v },
+  { f: 'n_heads',              label: 'Heads', group: 'Checkpoint', num: true, facet: true,
+    title: 'Heads, fidelities or datasets the checkpoint carries' }
+];
+const LEX_BY_F = Object.fromEntries(LEX_COLS.map((c) => [c.f, c]));
+/* index.json columns that also belong in the architecture view */
+const ARCH_META = ['dataset', 'nstruct', 'speed'];
+
+const SOURCE_TXT = {
+  'runtime-attribute': 'read from the loaded model object',
+  'static-config': 'read from a config shipped with the checkpoint or package',
+  'hardcoded': 'written down from the paper or official config'
+};
+
+function lexEntry(m, f) { return ((m._lex || {})[f]) || {}; }
+
+/* the value a row is filtered and grouped by: a short label, 'n/a' or 'unknown' */
+function lexKey(m, f) {
+  const e = lexEntry(m, f), v = e.v;
+  if (v == null) return /^n\/a/.test(e.r || '') ? 'n/a' : 'unknown';
+  if (v === 'unknown') return 'unknown';
+  if (Array.isArray(v)) return v.join('+');
+  const c = LEX_BY_F[f];
+  return c && c.short ? c.short(v) : String(v);
+}
+
+function lexText(m, f) {
+  const e = lexEntry(m, f), c = LEX_BY_F[f];
+  return isNum(e.v) && c.fmt ? c.fmt(e.v) : lexKey(m, f);
+}
+
+/* the value as written in the lexicon, without the display abbreviation (CSV, search, card) */
+function lexFull(m, f) {
+  const v = lexEntry(m, f).v;
+  return typeof v === 'string' && v !== 'unknown' ? v : lexKey(m, f);
+}
+
+/* shown on every architecture surface; the confidence grade itself stays internal */
+const LEX_DISCLAIMER = 'These entries can contain errors. They are extracted from the source code, the shipped configs or the papers, and every value links to its source.';
+
+/* text for an unknown value: the best guess from the note, else the reason */
+function unknownText(e) {
+  const n = (e.n || '').trim()
+    .replace(/^(low-confidence )?best guess:\s*/i, 'Best guess: ')
+    .replace(/\s*\blow-confidence\b/gi, '').trim();
+  if (n) return `unknown. ${n}`;
+  const r = (e.r || '').trim().replace(/^unknown:\s*/i, '');
+  return r ? `unknown: ${r}` : 'unknown';
+}
+
+/* numeric sort value, or a lower-cased string; null sinks */
+function lexSortVal(m, f) {
+  const e = lexEntry(m, f);
+  if (e.v == null || e.v === 'unknown') return null;
+  return LEX_BY_F[f].num ? (isNum(e.v) ? e.v : null) : lexKey(m, f).toLowerCase();
+}
+
+function facetValues(f) {
+  const counts = new Map();
+  for (const m of MODELS) { const k = lexKey(m, f); counts.set(k, (counts.get(k) || 0) + 1); }
+  const rank = (k) => (k === 'n/a' ? 2 : k === 'unknown' ? 3 : 1);
+  return [...counts].sort((a, b) => rank(a[0]) - rank(b[0])
+    || (LEX_BY_F[f].num ? parseFloat(a[0]) - parseFloat(b[0]) : a[0].localeCompare(b[0])));
+}
 
 /* ------------------------------------------------------------- data loading */
 
@@ -281,7 +395,9 @@ function prepare() {
     m._crashed = new Set(Object.keys(m.crashes || {}));
     m._skipped = m.skipped || {};   // {probe: why the probe does not apply}
     m._reference = m.family === 'Analytic';
-    m._hay = [m.label, m.slug, m.family, (m.training_set || []).join(' '), m.precision]
+    m._lex = (LEX.models || {})[m.slug] || {};
+    m._hay = [m.label, m.slug, m.family, (m.training_set || []).join(' '), m.precision,
+      ...LEX_COLS.filter((c) => !c.num).map((c) => lexFull(m, c.f))]
       .join(' ').toLowerCase();
   }
 }
@@ -309,6 +425,9 @@ function linksFor(m) {
 
 function passesFilters(m) {
   if (S.offFamilies.has(m.family)) return false;
+  for (const [f, want] of Object.entries(S.facets)) {
+    if (want.size && !want.has(lexKey(m, f))) return false;
+  }
 
   if (S.search) {
     const terms = S.search.toLowerCase().split(/\s+/).filter(Boolean);
@@ -354,6 +473,7 @@ function buildView() {
     if (key === 'overall') return r.overall;
     if (key === 'model') return r.m.label.toLowerCase();
     if (key === 'rank') return -r.rank;
+    if (key.startsWith('lex:')) return lexSortVal(r.m, key.slice(4));
     const meta = META_COLS.find((c) => c.key === key);
     if (meta) {
       const v = meta.get(r.m);
@@ -418,55 +538,109 @@ function sortMark(key) {
   return `<span class="sortmark">${S.sortDir === -1 ? '▼' : '▲'}</span>`;
 }
 
+function activeLex() {
+  return LEX_COLS.filter((c) => !S.offLex.has(c.f));
+}
+
+function lexCell(m, c) {
+  const e = lexEntry(m, c.f), k = lexKey(m, c.f);
+  const cls = ['lv'];
+  if (k === 'unknown') cls.push('unk');
+  else if (k === 'n/a') cls.push('na');
+  const tip = k === 'n/a' ? (e.r || 'does not apply')
+    : k === 'unknown' ? unknownText(e)
+    : isNum(e.v) ? e.v.toLocaleString('en-US') : String(e.v);
+  return `<td class="lex${c.num ? ' num' : ''}"><span class="${cls.join(' ')}" data-lex="${esc(m.slug)}|${c.f}"
+    title="${esc(tip)}">${esc(k === 'unknown' ? '?' : lexText(m, c.f))}</span></td>`;
+}
+
+function metaCell(m, c) {
+  const v = c.get(m);
+  if (c.key === 'dataset') {
+    const all = m.training_set || [];
+    const MAXC = 2;   /* two chips + '+N' fit one line of the column */
+    const chips = all.slice(0, MAXC).map((k) =>
+      `<span class="chip link" data-dataset="${esc(k)}">${esc((DATA.datasets[k] || {}).label || k)}</span>`)
+      .concat(all.length > MAXC
+        ? [`<span class="chip link" data-model="${esc(m.slug)}" title="${esc(all.slice(MAXC).join(', '))}">+${all.length - MAXC}</span>`]
+        : []).join(' ');
+    return `<td class="pad c-meta c-meta-${esc(c.key)}" style="text-align:left">${chips || '<span style="color:var(--fg-faint)">-</span>'}</td>`;
+  }
+  if (c.type === 'num') {
+    return `<td class="pad c-meta c-meta-${esc(c.key)}">${isNum(v) ? esc((c.fmt || String)(v)) : '<span style="color:var(--fg-faint)">-</span>'}</td>`;
+  }
+  const shown = v && c.short ? c.short(v) : v || '-';
+  return `<td class="pad c-meta c-meta-${esc(c.key)}" style="text-align:left;color:var(--fg-muted)"${v && c.short ? ` title="${esc(v)}"` : ''}>${esc(shown)}</td>`;
+}
+
 function renderTable() {
   const rows = buildView();
-  const metas = activeMeta();
-  const groups = activeSections();
+  const arch = S.view === 'arch';
+  const metas = arch
+    ? META_COLS.filter((c) => ARCH_META.includes(c.key) && !S.offLex.has(c.key))
+    : activeMeta();
+  const groups = arch ? [] : activeSections();
+  const lexs = arch ? activeLex() : [];
   const t = $('#table');
 
   if (!rows.length) {
     t.innerHTML = `<tbody><tr><td class="empty" colspan="99">
       <b>No model matches these filters.</b>
-      Loosen the training-set, family or search filter, or hit Reset.</td></tr></tbody>`;
+      Loosen the architecture, training-set, family or search filter, or hit Reset.</td></tr></tbody>`;
     renderFilterBar();
     return;
   }
 
-  /* --- column widths ------------------------------------------------------ */
-  let head = '<colgroup>'
-    + '<col class="w-rank"><col class="w-model"><col class="w-overall">'
-    + metas.map((c) => `<col class="w-meta w-meta-${esc(c.key)}">`).join('')
-    + groups.map((g) => g.probes.map(() => '<col class="w-pcol">').join('')).join('')
-    + '</colgroup>';
+  /* --- column blocks: [col html, group-row html, col-row html, cell fn] ------ */
+  const metaBlock = metas.length ? {
+    cols: metas.map((c) => `<col class="w-meta w-meta-${esc(c.key)}">`).join(''),
+    grp: `<th class="grp" colspan="${metas.length}"><span>${arch ? 'Training and speed' : 'Model'}</span></th>`,
+    head: metas.map((c) => `<th class="c-meta c-meta-${esc(c.key)}" data-sort="${c.key}" tabindex="0" role="button" title="${esc(c.title)}">${c.labelHtml ? c.labelHtml.map((s) => esc(s)).join('<br>') : esc(c.label)} ${sortMark(c.key)}</th>`).join(''),
+    cells: (m) => metas.map((c) => metaCell(m, c)).join('')
+  } : null;
+
+  const lexBands = [];
+  for (const c of lexs) {
+    const last = lexBands[lexBands.length - 1];
+    if (last && last.group === c.group) last.n++; else lexBands.push({ group: c.group, n: 1 });
+  }
+  const lexBlock = lexs.length ? {
+    cols: lexs.map((c) => `<col class="${c.f === 'descriptor_type' ? 'w-lex-desc' : c.wide ? 'w-lex-wide' : c.num ? 'w-lex-num' : 'w-lex'}">`).join(''),
+    grp: lexBands.map((b) => `<th class="grp" colspan="${b.n}"><span>${esc(b.group)}</span></th>`).join(''),
+    head: lexs.map((c) => `<th class="c-lex${c.num ? '' : ' txt'}" data-sort="lex:${c.f}" tabindex="0" role="button" title="${esc(c.title)}">${esc(c.label)} ${sortMark('lex:' + c.f)}</th>`).join(''),
+    cells: (m) => lexs.map((c) => lexCell(m, c)).join('')
+  } : null;
+
+  const probeBlock = groups.length ? {
+    cols: groups.map((g) => g.probes.map(() => '<col class="w-pcol">').join('')).join(''),
+    grp: groups.map((g) => {
+      const sc = (SECTION_RAMP[g.section] || {}).base;
+      return `<th class="grp" colspan="${g.probes.length}" data-section="${esc(g.section)}"
+              title="${esc(g.section)}: click for what this section covers" style="cursor:pointer">
+              <span${sc ? ` style="color:${sc};border-color:${sc}33"` : ''}>${esc(g.section)}</span></th>`;
+    }).join(''),
+    head: groups.map((g) => g.probes.map((p) => {
+      const doc = (PROBEDOC.probes || {})[p.name] || {};
+      return `<th class="pcol" data-sort="${esc(p.name)}" tabindex="0" role="button" title="${esc(doc.title || p.name)}. ${esc(doc.catches || '')} Target ${p.target}">
+                 <span class="colname">${esc(doc.short || doc.title || p.name)}<span class="info" data-probe="${esc(p.name)}">i</span>${sortMark(p.name)}</span></th>`;
+    }).join('')).join(''),
+    cells: (m) => groups.map((g) => g.probes.map((p) => probeCell(m, p)).join('')).join('')
+  } : null;
+
+  const blocks = (arch ? [lexBlock, metaBlock] : [metaBlock, probeBlock]).filter(Boolean);
 
   /* --- header ------------------------------------------------------------ */
-  head += '<thead><tr class="groups">';
-  head += `<th class="sticky-l c-rank"></th><th class="sticky-l c-model"></th>`;
-  head += `<th class="grp"><span>Overall</span></th>`;
-  if (metas.length) head += `<th class="grp" colspan="${metas.length}"><span>Model</span></th>`;
-  for (const g of groups) {
-    const sc = (SECTION_RAMP[g.section] || {}).base;
-    head += `<th class="grp" colspan="${g.probes.length}" data-section="${esc(g.section)}"
-              title="${esc(g.section)} &mdash; click for what this section covers" style="cursor:pointer">
-              <span${sc ? ` style="color:${sc};border-color:${sc}33"` : ''}>${esc(g.section)}</span></th>`;
-  }
-  head += '</tr><tr class="cols">';
+  let head = '<colgroup><col class="w-rank"><col class="w-model"><col class="w-overall">'
+    + blocks.map((b) => b.cols).join('') + '</colgroup>';
+  head += '<thead><tr class="groups">'
+    + `<th class="sticky-l c-rank"></th><th class="sticky-l c-model"></th><th class="grp"><span>Overall</span></th>`
+    + blocks.map((b) => b.grp).join('') + '</tr><tr class="cols">';
   head += `<th class="sticky-l c-rank" data-sort="rank" tabindex="0" role="button" title="Position by overall score inside the current filter">
              <span class="colname">#<span class="info" data-pop="rank">i</span></span></th>`;
   head += `<th class="sticky-l c-model" data-sort="model" tabindex="0" role="button">Model ${sortMark('model')}</th>`;
   head += `<th class="c-overall" data-sort="overall" tabindex="0" role="button" title="${esc(S.mean)} mean over the ${activeProbes().length} enabled probes">
              <span class="colname">Overall${sortMark('overall')}</span></th>`;
-  for (const c of metas) {
-    head += `<th class="c-meta c-meta-${esc(c.key)}" data-sort="${c.key}" tabindex="0" role="button" title="${esc(c.title)}">${esc(c.label)} ${sortMark(c.key)}</th>`;
-  }
-  for (const g of groups) {
-    for (const p of g.probes) {
-      const doc = (PROBEDOC.probes || {})[p.name] || {};
-      head += `<th class="pcol" data-sort="${esc(p.name)}" tabindex="0" role="button" title="${esc(doc.title || p.name)} &mdash; ${esc(doc.catches || '')} Target ${p.target}">
-                 <span class="colname">${esc(doc.short || doc.title || p.name)}<span class="info" data-probe="${esc(p.name)}">i</span>${sortMark(p.name)}</span></th>`;
-    }
-  }
-  head += '</tr></thead>';
+  head += blocks.map((b) => b.head).join('') + '</tr></thead>';
 
   /* --- body -------------------------------------------------------------- */
   const body = rows.map((r) => {
@@ -492,61 +666,43 @@ function renderTable() {
       </div></td>`;
 
     const oc = cellColor(colorT(r.overall, 'overall'), 'overall');
-    tds += `<td class="cell overall c-overall"><span class="v" data-overall="${esc(m.slug)}"
-              title="${esc(S.mean)} mean over ${activeProbes().length} probes. Click for the model card"
-              style="${oc ? `background:${oc.bg};color:${oc.fg}` : ''}">${fmtScore(r.overall)}</span></td>`;
+    tds += `<td class="cell overall c-overall${oc ? ' heat' : ''}" style="${oc ? `background:${oc.bg};color:${oc.fg}` : ''}"><span class="v" data-overall="${esc(m.slug)}"
+              title="${esc(S.mean)} mean over ${activeProbes().length} probes. Click for the model card">${fmtScore(r.overall)}</span></td>`;
 
-    for (const c of metas) {
-      const v = c.get(m);
-      if (c.key === 'dataset') {
-        const all = m.training_set || [];
-        const MAXC = 3;
-        const chips = all.slice(0, MAXC).map((k) =>
-          `<span class="chip link" data-dataset="${esc(k)}">${esc((DATA.datasets[k] || {}).label || k)}</span>`)
-          .concat(all.length > MAXC
-            ? [`<span class="chip link" data-model="${esc(m.slug)}" title="${esc(all.slice(MAXC).join(', '))}">+${all.length - MAXC}</span>`]
-            : []).join(' ');
-        tds += `<td class="pad c-meta c-meta-${esc(c.key)}" style="text-align:left">${chips || '<span style="color:var(--fg-faint)">-</span>'}</td>`;
-      } else if (c.type === 'num') {
-        tds += `<td class="pad c-meta c-meta-${esc(c.key)}">${isNum(v) ? esc((c.fmt || String)(v)) : '<span style="color:var(--fg-faint)">-</span>'}</td>`;
-      } else {
-        tds += `<td class="pad c-meta c-meta-${esc(c.key)}" style="text-align:left;color:var(--fg-muted)">${esc(v || '-')}</td>`;
-      }
-    }
-
-    for (const g of groups) {
-      for (const p of g.probes) {
-        const s = m.scores[p.name];
-        const crashed = m._crashed.has(p.name);
-        const skipped = m._skipped[p.name];
-        const cls = ['cell'];
-        if (crashed) cls.push('crashed');
-        if (skipped) cls.push('skipped');
-        let txt = S.value === 'defect' ? sci(m.defects[p.name]) : fmtScore(s);
-        if (!isNum(s)) { cls.push('na'); txt = skipped ? 'n/a' : '-'; }
-        const tip = crashed ? 'the probe raised inside the model, recorded as 0'
-          : skipped ? `not applicable: ${skipped}`
-          : !isNum(s) ? 'not measured'
-          : `score ${s.toPrecision(8)}, defect ${sci(m.defects[p.name], 2)}`;
-        const col = cellColor(colorT(s, p.name), p.name);
-        cls.push('pcol');
-        tds += `<td class="${cls.join(' ')}"><span class="v" data-cell="${esc(m.slug)}|${esc(p.name)}"
-                 title="${esc(tip)}" style="${col ? `background:${col.bg};color:${col.fg}` : ''}">${txt}</span></td>`;
-      }
-    }
+    tds += blocks.map((b) => b.cells(m)).join('');
     return `<tr class="${pinned ? 'pinned' : ''}" data-slug="${esc(m.slug)}">${tds}</tr>`;
   }).join('');
 
-  const ncols = 3 + metas.length + groups.reduce((a, g) => a + g.probes.length, 0);
-  const foot = `<tfoot><tr><td colspan="${ncols}">
+  const ncols = 3 + metas.length + lexs.length + groups.reduce((a, g) => a + g.probes.length, 0);
+  const foot = `<tfoot><tr><td colspan="${ncols}"><div class="footnote">
       ${rows.length} of ${MODELS.length} models &middot; ${activeProbes().length} of ${PROBES.length} probes
       &middot; overall = <b>${esc(S.mean)}</b> mean of the enabled probes
       ${S.offProbes.size ? '&middot; <b>recomputed</b> for the reduced probe set' : ''}
-    </td></tr></tfoot>`;
+      ${arch ? `&middot; click any value for its source; <span class="mono">?</span> = unknown, hover for the best guess. ${LEX_DISCLAIMER}` : ''}
+    </div></td></tr></tfoot>`;
 
   t.innerHTML = head + `<tbody>${body}</tbody>` + foot;
   applyTableWidth();
   renderFilterBar();
+}
+
+function probeCell(m, p) {
+  const s = m.scores[p.name];
+  const crashed = m._crashed.has(p.name);
+  const skipped = m._skipped[p.name];
+  const cls = ['cell', 'pcol'];
+  if (crashed) cls.push('crashed');
+  if (skipped) cls.push('skipped');
+  let txt = S.value === 'defect' ? sci(m.defects[p.name]) : fmtScore(s);
+  if (!isNum(s)) { cls.push('na'); txt = skipped ? 'n/a' : '-'; }
+  const tip = crashed ? 'the probe raised inside the model, recorded as 0'
+    : skipped ? `not applicable: ${skipped}`
+    : !isNum(s) ? 'not measured'
+    : `score ${s.toPrecision(8)}, defect ${sci(m.defects[p.name], 2)}`;
+  const col = cellColor(colorT(s, p.name), p.name);
+  if (col) cls.push('heat');
+  return `<td class="${cls.join(' ')}" style="${col ? `background:${col.bg};color:${col.fg}` : ''}"><span class="v" data-cell="${esc(m.slug)}|${esc(p.name)}"
+           title="${esc(tip)}">${txt}</span></td>`;
 }
 
 function applyTableWidth() {
@@ -561,7 +717,13 @@ function applyTableWidth() {
        : c.contains('w-model')        ? px('--w-model')
        : c.contains('w-overall')      ? px('--w-overall')
        : c.contains('w-meta-dataset') ? px('--w-meta-dataset')
+       : c.contains('w-meta-nstruct') ? px('--w-meta-nstruct')
+       : c.contains('w-meta-speed')   ? px('--w-meta-speed')
        : c.contains('w-meta')         ? px('--w-meta')
+       : c.contains('w-lex-wide')     ? px('--w-lex-wide')
+       : c.contains('w-lex-desc')     ? px('--w-lex-desc')
+       : c.contains('w-lex-num')      ? px('--w-lex-num')
+       : c.contains('w-lex')          ? px('--w-lex')
        :                                px('--w-pcol');
   }
   document.documentElement.style.setProperty('--table-w', `${w}px`);
@@ -794,6 +956,7 @@ function modelCard(anchor, slug) {
   const staticHtml = `
     <div>${linkRow(m)}</div>
     ${m.notes ? `<p>${esc(m.notes)}</p>` : ''}
+    ${lexSection(m)}
     <div>
       <h5>Use it <button class="btn sm copy" data-copy="calc">copy</button></h5>
       <pre class="code" data-snippet="calc">${esc(snippet)}</pre>
@@ -999,6 +1162,48 @@ function datasetCard(anchor, key) {
   });
 }
 
+function lexCard(anchor, slug, f) {
+  const m = MODELS.find((x) => x.slug === slug);
+  const c = LEX_BY_F[f];
+  if (!m || !c) return;
+  const e = lexEntry(m, f), k = lexKey(m, f), unk = k === 'unknown';
+  const val = unk ? 'unknown'
+    : Array.isArray(e.v) ? (e.v.join(', ') || 'none')
+    : isNum(e.v) ? e.v.toLocaleString('en-US') : (e.v == null ? k : String(e.v));
+  const peers = MODELS.filter((x) => lexKey(x, f) === k).length;
+  openPop(anchor, {
+    title: `${esc(c.label)} <span style="color:var(--fg-faint);font-weight:400">·</span> ${esc(m.label)}`,
+    sub: esc(c.title),
+    body: `
+      <p class="fg" style="font-size:14px;font-weight:600">${esc(val)}</p>
+      ${unk ? `<p>${esc(unknownText(e))}</p>` : e.r ? `<p>${esc(e.r)}</p>` : ''}
+      <dl class="kv">
+        ${e.s ? `<dt>source</dt><dd class="txt">${esc(SOURCE_TXT[e.s] || e.s)}</dd>` : ''}
+        <dt>same value</dt><dd>${peers} of ${MODELS.length} models</dd>
+      </dl>
+      ${e.f ? `<div><h5>Read from</h5><pre>${esc(e.f)}</pre></div>` : ''}
+      ${e.n && !unk ? `<div><h5>Note</h5><p>${esc(e.n)}</p></div>` : ''}
+      <div class="linkrow">
+        ${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener noreferrer">${ICON.out} Reference</a>` : ''}
+        ${c.facet ? `<a href="#" data-facet="${esc(f)}|${esc(k)}">Show only ${esc(c.label)} = ${esc(k)}</a>` : ''}
+        <a href="#" data-sort-lex="${esc(f)}">Sort by ${esc(c.label)}</a>
+      </div>
+      <p class="tiny">${esc(LEX_DISCLAIMER)}</p>`
+  });
+}
+
+function lexSection(m) {
+  if (!Object.keys(m._lex).length) return '';
+  const rows = LEX_COLS.map((c) => {
+    const k = lexKey(m, c.f);
+    const cls = 'lv' + (k === 'unknown' ? ' unk' : k === 'n/a' ? ' na' : '');
+    const txt = c.num ? lexText(m, c.f) : lexFull(m, c.f);
+    return `<dt>${esc(c.label)}</dt><dd><span class="${cls}" data-lex="${esc(m.slug)}|${c.f}">${esc(txt)}</span></dd>`;
+  }).join('');
+  return `<div><h5>Architecture</h5><dl class="lexgrid">${rows}</dl>
+    <p class="tiny">Click a value for its source. ${esc(LEX_DISCLAIMER)}</p></div>`;
+}
+
 function rankCard(anchor) {
   openPop(anchor, {
     title: 'About the rank column',
@@ -1028,6 +1233,13 @@ function helpCard(anchor) {
         default shows. <b>Rank</b> colours each column by position within it and <b>Range</b>
         spreads it between its own lowest and highest value; both make small differences
         visible, at the cost of a pale cell no longer meaning a low score.</p></div>
+      <div><h5>Architecture tables</h5>
+        <p>Switch <b>Tables</b> to <b>Architecture</b> to see, for every model, its symmetry, parity,
+        ℓ max, body order, cutoff, interaction layers, force and stress type, heads and precision.
+        Each value is read from the loaded model, its shipped config, or the paper, never from the
+        probes. Click a value for its source and reference. <span class="mono">?</span>
+        marks an unknown value; hover it for the best guess. The
+        <b>Architecture</b> menu filters by these properties in both views. ${LEX_DISCLAIMER}</p></div>
       <div><h5>Overall score</h5>
         <p>Recomputed in the browser from the probes you leave enabled, with the mean you pick.
         The geometric mean is the default and responds to a single low axis; the harmonic mean
@@ -1101,11 +1313,19 @@ function rebuildOpenMenu() {
   if (!openMenu) return;
   const id = openMenu.dataset.owner;
   const btn = document.getElementById(id);
-  const builders = { 'btn-cols': colsMenu, 'btn-data': dataMenu, 'btn-fam': famMenu };
+  const builders = { 'btn-cols': colsMenu, 'btn-data': dataMenu, 'btn-fam': famMenu, 'btn-arch': archMenu };
   if (btn && builders[id]) openMenu.innerHTML = builders[id]();
 }
 
 function colsMenu() {
+  if (S.view === 'arch') {
+    const row = (key, label, title) => `<div class="row" data-lex-toggle="${esc(key)}" title="${esc(title)}">
+      <input type="checkbox" ${S.offLex.has(key) ? '' : 'checked'}><span>${esc(label)}</span></div>`;
+    return `<h4>Architecture columns</h4>`
+      + LEX_COLS.map((c) => row(c.f, c.label, c.title)).join('')
+      + `<hr><h4>Training and speed</h4>`
+      + META_COLS.filter((c) => ARCH_META.includes(c.key)).map((c) => row(c.key, c.label, c.title)).join('');
+  }
   const secRows = SECTIONS.map((sec) => {
     const ps = PROBES.filter((p) => p.section === sec);
     const on = ps.filter((p) => !S.offProbes.has(p.name)).length;
@@ -1161,6 +1381,18 @@ function dataMenu() {
       Training sets are curated by hand. A model with none recorded is hidden by any selection.</p>`;
 }
 
+function archMenu() {
+  return LEX_COLS.filter((c) => c.facet).map((c) => {
+    const want = S.facets[c.f] || new Set();
+    return `<h4 title="${esc(c.title)}">${esc(c.label)}</h4><div class="facets">` + facetValues(c.f).map(([k, n]) =>
+      `<div class="row facet" data-facet-toggle="${esc(c.f)}|${esc(k)}">
+        <input type="checkbox" ${want.has(k) ? 'checked' : ''}><span>${esc(k)}</span><span class="tail">${n}</span></div>`).join('')
+      + '</div>';
+  }).join('') + `<hr><div class="actions"><button class="btn sm" data-act="clear-facets">Clear</button></div>
+    <p style="font-size:11px;color:var(--fg-faint);padding:4px 7px 0;margin:0">
+      Values within one property are combined with OR, properties with AND.</p>`;
+}
+
 function famMenu() {
   const counts = {};
   for (const m of MODELS) counts[m.family] = (counts[m.family] || 0) + 1;
@@ -1192,6 +1424,9 @@ function renderFilterBar() {
     const verb = { any: 'any of', all: 'all of', only: 'exactly' }[S.dsMode];
     chips.push(chip(`trained on ${verb}: ${names.join(', ')}`, 'ds'));
   }
+  for (const [f, want] of Object.entries(S.facets)) {
+    if (want.size) chips.push(chip(`${LEX_BY_F[f].label}: ${[...want].join(' or ')}`, `facet:${f}`));
+  }
   if (S.offFamilies.size) chips.push(chip(`${FAMILIES.length - S.offFamilies.size}/${FAMILIES.length} families`, 'fam'));
   if (S.offProbes.size) chips.push(chip(`${PROBES.length - S.offProbes.size}/${PROBES.length} probes, overall recomputed`, 'probes'));
   if (S.pinned.size) chips.push(chip(`${S.pinned.size} pinned`, 'pin'));
@@ -1220,12 +1455,12 @@ const CHARTS = {
   size: { x: 'n_parameters', r: null },
   data: { x: 'n_training_structures', r: 'n_parameters' },
   time: { x: 'atom_steps_per_s', r: 'n_parameters', gpuOnly: true,
-          note: 'GPU runs only, all on one RTX A5000. 100-atom NaCl, NVE velocity '
+          note: 'GPU runs only, all on one NVIDIA H200 NVL. 100-atom NaCl, NVE velocity '
               + 'Verlet: 20 warm-up steps, then 3 x 100 timed steps, mean of the '
               + 'three. Right is faster.' }
 };
 
-const onGPU = (m) => !!((m.environment || {}).gpu || {}).name;
+const onGPU = (m) => (m.throughput || {}).device === 'cuda';
 
 function renderScatter() {
   const svg = $('#scatter');
@@ -1313,8 +1548,12 @@ function renderScatter() {
  * ========================================================================== */
 
 function exportCSV() {
-  const metas = activeMeta(), probes = activeProbes();
+  const arch = S.view === 'arch';
+  const metas = arch ? META_COLS.filter((c) => ARCH_META.includes(c.key) && !S.offLex.has(c.key)) : activeMeta();
+  const probes = arch ? [] : activeProbes();
+  const lexs = arch ? activeLex() : [];
   const head = ['rank', 'model', 'slug', 'family', `overall_${S.mean}`]
+    .concat(lexs.map((c) => c.f))
     .concat(metas.map((c) => c.key))
     .concat(probes.map((p) => `${p.name}_score`))
     .concat(probes.map((p) => `${p.name}_defect`));
@@ -1326,6 +1565,7 @@ function exportCSV() {
   for (const r of VIEW) {
     const m = r.m;
     const row = [r.rank, m.label, m.slug, m.family, isNum(r.overall) ? r.overall.toPrecision(10) : '']
+      .concat(lexs.map((c) => { const v = lexEntry(m, c.f).v; return isNum(v) ? v : lexFull(m, c.f); }))
       .concat(metas.map((c) => { const v = c.get(m); return v == null ? '' : v; }))
       .concat(probes.map((p) => isNum(m.scores[p.name]) ? m.scores[p.name].toPrecision(10) : ''))
       .concat(probes.map((p) => isNum(m.defects[p.name]) ? m.defects[p.name].toPrecision(6) : ''));
@@ -1334,7 +1574,7 @@ function exportCSV() {
   const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `pescert-leaderboard-${S.mean}.csv`;
+  a.download = `pescert-${arch ? 'architecture' : 'leaderboard'}-${S.mean}.csv`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   toast(`${VIEW.length} rows exported`);
@@ -1379,6 +1619,10 @@ function writeHash() {
   if (S.datasets.size) { p.set('ds', [...S.datasets].join(',')); p.set('dsm', S.dsMode); }
   if (S.pinned.size) p.set('pin', [...S.pinned].join(','));
   if (S.scatter) { p.set('chart', '1'); p.set('ct', S.chart); }
+  if (S.view !== 'scores') p.set('view', S.view);
+  if (S.offLex.size) p.set('offx', [...S.offLex].join(','));
+  const fx = Object.entries(S.facets).filter(([, v]) => v.size).map(([f, v]) => `${f}:${[...v].join('|')}`);
+  if (fx.length) p.set('fx', fx.join(';'));
   const h = p.toString();
   history.replaceState(null, '', h ? '#' + h : location.pathname + location.search);
 }
@@ -1401,6 +1645,14 @@ function readHash() {
   set('pin',  (v) => { S.pinned = new Set(v.split(',').filter(Boolean)); });
   set('chart', (v) => { S.scatter = v === '1'; });
   set('ct',   (v) => { if (CHARTS[v]) S.chart = v; });
+  set('view', (v) => { if (['scores', 'arch'].includes(v)) S.view = v; });
+  set('offx', (v) => { S.offLex = new Set(v.split(',').filter(Boolean)); });
+  set('fx',   (v) => {
+    for (const part of v.split(';')) {
+      const i = part.indexOf(':'), f = part.slice(0, i);
+      if (LEX_BY_F[f]) S.facets[f] = new Set(part.slice(i + 1).split('|'));
+    }
+  });
 }
 
 /* ============================================================================
@@ -1411,7 +1663,9 @@ function refresh({ menu = false } = {}) {
   writeHash();
   syncSegs();
   renderTable();
-  $('#cols-count').textContent = `${activeProbes().length + activeMeta().length}`;
+  $('#cols-count').textContent = S.view === 'arch'
+    ? `${LEX_COLS.length + ARCH_META.length - S.offLex.size}`
+    : `${activeProbes().length + activeMeta().length}`;
   $('#btn-scatter').classList.toggle('on', S.scatter);
   $('#scatter-panel').hidden = !S.scatter;
   if (S.scatter) renderScatter();
@@ -1419,7 +1673,7 @@ function refresh({ menu = false } = {}) {
 }
 
 function syncSegs() {
-  const pairs = [['#seg-mean', S.mean], ['#seg-value', S.value], ['#seg-color', S.color], ['#seg-chart', S.chart]];
+  const pairs = [['#seg-view', S.view], ['#seg-mean', S.mean], ['#seg-value', S.value], ['#seg-color', S.color], ['#seg-chart', S.chart]];
   for (const [sel, val] of pairs) {
     const host = $(sel);
     if (!host) continue;
@@ -1429,7 +1683,9 @@ function syncSegs() {
   btn.classList.toggle('on', S.datasets.size > 0);
   $('#btn-fam').classList.toggle('on', S.offFamilies.size > 0);
   $('#btn-cols').classList.toggle('on', S.offProbes.size > 0);
-  $('#btn-meta').classList.toggle('on', META_COLS.some((c) => !S.offMeta.has(c.key)));
+  $('#btn-arch').classList.toggle('on', Object.values(S.facets).some((v) => v.size));
+  /* Show / Colour only change the probe cells */
+  for (const id of ['#grp-value', '#grp-color']) $(id).hidden = S.view === 'arch';
 }
 
 /* ============================================================================
@@ -1443,9 +1699,16 @@ function setSort(key) {
   } else {
     S.sortKey = key;
     const meta = META_COLS.find((c) => c.key === key);
-    S.sortDir = (key === 'model' || (meta && meta.type === 'text')) ? 1 : -1;
+    const lex = key.startsWith('lex:') && LEX_BY_F[key.slice(4)];
+    S.sortDir = (key === 'model' || (meta && meta.type === 'text') || (lex && !lex.num)) ? 1 : -1;
   }
   refresh();
+}
+
+function toggleFacet(f, k) {
+  const want = S.facets[f] || (S.facets[f] = new Set());
+  if (want.has(k)) want.delete(k); else want.add(k);
+  if (!want.size) delete S.facets[f];
 }
 
 function toggleProbe(name, force) {
@@ -1479,6 +1742,12 @@ function wire() {
     track(`${key}:${b.dataset.v}`, `${key} = ${b.dataset.v}`);
     (after || refresh)();
   });
+  seg('#seg-view', 'view', () => {
+    if (S.sortKey.startsWith('lex:') || S.view === 'scores' && ARCH_META.includes(S.sortKey)) {
+      S.sortKey = 'overall'; S.sortDir = -1;
+    }
+    closeMenu(); closePop(); refresh();
+  });
   seg('#seg-mean', 'mean');
   seg('#seg-value', 'value');
   seg('#seg-color', 'color');
@@ -1508,13 +1777,7 @@ function wire() {
   $('#btn-cols').onclick = (e) => { toggleMenu(e.currentTarget, colsMenu); };
   $('#btn-data').onclick = (e) => { toggleMenu(e.currentTarget, dataMenu); };
   $('#btn-fam').onclick  = (e) => { toggleMenu(e.currentTarget, famMenu); };
-  $('#btn-meta').onclick = () => {
-    const anyOn = META_COLS.some((c) => !S.offMeta.has(c.key));
-    S.offMeta = anyOn
-      ? new Set(META_COLS.map((c) => c.key))
-      : new Set(META_COLS.map((c) => c.key).filter((k) => !META_ON_DEFAULT.includes(k)));
-    refresh({ menu: true });
-  };
+  $('#btn-arch').onclick = (e) => { toggleMenu(e.currentTarget, archMenu); };
   $('#btn-csv').onclick  = exportCSV;
   $('#btn-scatter').onclick = () => {
     S.scatter = !S.scatter;
@@ -1534,6 +1797,7 @@ function wire() {
     S.offMeta = new Set(DEFAULT_OFF_META);
     S.datasets = new Set(); S.dsMode = 'any';
     S.offFamilies = new Set(); S.pinned = new Set();
+    S.facets = {}; S.offLex = new Set();
     S.mean = 'geometric'; S.value = 'score'; S.color = 'score';
     S.sortKey = 'overall'; S.sortDir = -1;
     closeMenu(); closePop(); refresh();
@@ -1566,6 +1830,17 @@ function wire() {
       return;
     }
 
+    const lexT = t.closest('[data-lex-toggle]');
+    if (lexT) {
+      const k = lexT.dataset.lexToggle;
+      if (S.offLex.has(k)) S.offLex.delete(k); else S.offLex.add(k);
+      refresh({ menu: true });
+      return;
+    }
+
+    const fct = t.closest('[data-facet-toggle]');
+    if (fct) { toggleFacet(...fct.dataset.facetToggle.split('|')); refresh({ menu: true }); return; }
+
     const ds = t.closest('[data-ds-toggle]');
     if (ds) {
       const k = ds.dataset.dsToggle;
@@ -1591,6 +1866,7 @@ function wire() {
       if (a === 'all-probes') S.offProbes = new Set();
       if (a === 'no-probes') S.offProbes = new Set(PROBES.map((p) => p.name));
       if (a === 'clear-ds') S.datasets = new Set();
+      if (a === 'clear-facets') S.facets = {};
       if (a === 'all-fam') S.offFamilies = new Set();
       if (a === 'no-fam') S.offFamilies = new Set(FAMILIES);
       refresh({ menu: true });
@@ -1616,6 +1892,9 @@ function wire() {
 
     const dsChip = t.closest('[data-dataset]');
     if (dsChip) { datasetCard(dsChip, dsChip.dataset.dataset); return; }
+
+    const lv = t.closest('[data-lex]');
+    if (lv) { lexCard(lv, ...lv.dataset.lex.split('|')); return; }
 
     const mname = t.closest('[data-model]');
     if (mname) { modelCard(mname, mname.dataset.model); return; }
@@ -1692,6 +1971,24 @@ function wire() {
     }
     const pd = t.closest('[data-probe]');
     if (pd) { e.preventDefault(); probeCard(popAnchor, pd.dataset.probe); return; }
+    const lv = t.closest('[data-lex]');
+    if (lv) { e.preventDefault(); lexCard(popAnchor, ...lv.dataset.lex.split('|')); return; }
+    const fc = t.closest('[data-facet]');
+    if (fc) {
+      e.preventDefault(); closePop();
+      const [f, k] = fc.dataset.facet.split('|');
+      S.facets[f] = new Set([k]);
+      refresh({ menu: true });
+      return;
+    }
+    const sl = t.closest('[data-sort-lex]');
+    if (sl) {
+      e.preventDefault(); closePop();
+      S.view = 'arch';
+      S.sortKey = 'overall';            /* setSort then picks the column's default direction */
+      setSort('lex:' + sl.dataset.sortLex);
+      return;
+    }
     const ds = t.closest('[data-dataset]');
     if (ds) { e.preventDefault(); datasetCard(popAnchor, ds.dataset.dataset); return; }
     const hide = t.closest('[data-hide-probe]');
@@ -1741,11 +2038,13 @@ function wire() {
     if (k === 'fam' || k === 'all') S.offFamilies = new Set();
     if (k === 'probes' || k === 'all') S.offProbes = new Set();
     if (k === 'pin' || k === 'all') S.pinned = new Set();
+    if (k === 'all') S.facets = {};
+    if (k.startsWith('facet:')) delete S.facets[k.slice(6)];
     refresh();
   });
 
   /* --- global ------------------------------------------------------------ */
-  const OPENERS = '[data-cell],[data-model],[data-overall],[data-dataset],[data-probe],[data-pop],th.grp,#help,#btn-request,#legal-link';
+  const OPENERS = '[data-lex],[data-cell],[data-model],[data-overall],[data-dataset],[data-probe],[data-pop],th.grp,#help,#btn-request,#legal-link';
   document.addEventListener('click', (e) => {
     e._inMenu = !!(e.target.closest && (e.target.closest('.menu') || e.target.closest('.menu-host')));
     e._inPop  = !!(e.target.closest && (e.target.closest('.pop') || e.target.closest(OPENERS)));
@@ -1779,6 +2078,9 @@ function wire() {
   });
   addEventListener('scroll', () => {
     $('#tablewrap').classList.toggle('scrolled', (window.scrollX || 0) > 2);
+    /* header stuck below the toolbar: square its corners so no row shows through the rounding */
+    const wrap = $('#tablewrap'), th = $('#table thead tr.groups th');
+    if (th) wrap.classList.toggle('stuck', th.getBoundingClientRect().top > wrap.getBoundingClientRect().top + 1);
     placePop();
   }, { passive: true });
   trackToolbarHeight();
@@ -1902,6 +2204,7 @@ function renderMeta() {
     `<span class="chip">${MODELS.length} models</span>`,
     `<span class="chip">${PROBES.length} probes</span>`,
     `<span class="chip">${FAMILIES.length} families</span>`,
+    Object.keys(LEX.models || {}).length ? `<span class="chip">${LEX_COLS.length} architecture properties</span>` : '',
     ok === MODELS.length ? '' : `<span class="chip">${ok} completed</span>`,
     crashed ? `<span class="chip" title="models with at least one probe that raised">${crashed} with a crashed probe</span>` : '',
     gen ? `<span class="chip" title="${esc(DATA.generated)}">run ${gen.toISOString().slice(0, 10)}</span>` : ''
@@ -1918,11 +2221,13 @@ function renderMeta() {
 
 async function main() {
   try {
-    const [idx, links, probedoc] = await Promise.all([
+    const [idx, links, probedoc, lex] = await Promise.all([
       loadJSON(`${ROOT}/index.json`),
       loadJSON('links.json', true),
-      loadJSON('probes.json', true)
+      loadJSON('probes.json', true),
+      loadJSON(`${ROOT}/lexicon.json`, true)
     ]);
+    LEX = lex || { models: {} };
     DATA = idx;
     LINKS = links || { families: {}, models: {} };
     PROBEDOC = probedoc || { probes: {}, sections: {} };

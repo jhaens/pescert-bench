@@ -1,0 +1,47 @@
+{
+  "slug": "tensornet-matpes-pbe",
+  "label": "TensorNet (MatPES-PBE)",
+  "family": "TensorNet",
+  "packages": [
+    "matgl==4.2.0",
+    "torch-geometric==2.8.1"
+  ],
+  "requirements": [
+    "torch==2.7.1",
+    "ase==3.28.0",
+    "matgl==4.2.0",
+    "torch-geometric==2.8.1"
+  ],
+  "calculator": "(matgl.set_default_dtype(\"float\", 64), matgl.ext.ase.PESCalculator(matgl.load_model(\"tensornet-matpes-pbe\").double().to(\"cuda\"), stress_unit=\"eV/A3\", use_voigt=True))[1]",
+  "imports": [
+    "matgl",
+    "matgl.ext.ase"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "TensorNet (0.84M parameters) trained on MatPES-PBE-2025.3, a PBE-level dataset.",
+  "precision": "float64",
+  "python": "3.12",
+  "find_links": [],
+  "n_parameters_hint": null,
+  "packages_no_deps": [],
+  "training_set": [
+    "MatPES"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "MatPES-PBE-2025.3 (the dataset named in the checkpoint's model.json): the PBE split of MatPES; the r2SCAN split is a separate checkpoint.",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": 504811,
+  "n_training_materials": 281572,
+  "datasets": [
+    {
+      "key": "MatPES",
+      "label": "MatPES",
+      "n_structures": 504811,
+      "n_materials": 281572,
+      "url": "https://matpes.ai",
+      "notes": "Materials Potential Energy Surface dataset (Materials Virtual Lab + Materials Project): single-point PBE DFT on periodic solids, near-complete periodic-table coverage (arXiv:2503.04070)."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

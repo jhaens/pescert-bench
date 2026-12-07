@@ -23,9 +23,15 @@
   "packages_no_deps": [],
   "training_set": [
     "OMat24",
-    "OMol25"
+    "OMol25",
+    "OC20",
+    "ODAC23",
+    "OMC25"
   ],
-  "training_set_complete": false,
+  "training_set_complete": true,
+  "training_set_note": "UMA trains jointly on all five FAIR Chemistry corpora; this row is the omat task head.",
+  "training_heads": [],
+  "evaluated_head": "omat",
   "n_training_structures": null,
   "n_training_materials": null,
   "datasets": [
@@ -43,7 +49,31 @@
       "n_structures": 100000000,
       "n_materials": 83000000,
       "url": "https://huggingface.co/facebook/OMol25",
-      "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms.  Counts are the paper's own rounding -- it states 'more than 100 million' calculations over '~83M unique molecular systems' (arXiv:2505.08762), so treat n_structures as a lower bound."
+      "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
+    },
+    {
+      "key": "OC20",
+      "label": "OC20",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2010.09990",
+      "notes": "Open Catalyst 2020 (Meta FAIR): DFT relaxations of adsorbates on catalyst surfaces, RPBE."
+    },
+    {
+      "key": "ODAC23",
+      "label": "ODAC23",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2311.00341",
+      "notes": "Open Direct Air Capture 2023: CO2 and H2O adsorbed in metal-organic frameworks."
+    },
+    {
+      "key": "OMC25",
+      "label": "OMC25",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2506.23971",
+      "notes": "Open Molecular Crystals 2025, released alongside UMA.  Listed because UMA trains on it; no separate count transcribed."
     }
   ],
   "torch_index": "https://download.pytorch.org/whl/cu126"

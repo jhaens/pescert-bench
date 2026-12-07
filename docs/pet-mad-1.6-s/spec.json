@@ -1,0 +1,52 @@
+{
+  "slug": "pet-mad-1.6-s",
+  "label": "PET-MAD-1.6-S",
+  "family": "PET",
+  "packages": [
+    "upet==0.3.1",
+    "metatrain==2026.4.1",
+    "metatomic-torch==0.1.19",
+    "metatomic-ase==0.1.4",
+    "warp-lang==1.20.0"
+  ],
+  "requirements": [
+    "torch==2.10.0",
+    "ase==3.28.0",
+    "upet==0.3.1",
+    "metatrain==2026.4.1",
+    "metatomic-torch==0.1.19",
+    "metatomic-ase==0.1.4",
+    "warp-lang==1.20.0"
+  ],
+  "calculator": "upet.ase.UPETCalculator(checkpoint_path=\"pet-mad-s-v1.6.0.ckpt\", dtype=\"float64\", device=\"cuda\", non_conservative=False, uncertainty_threshold=None)",
+  "imports": [
+    "upet.ase"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "PET-MAD small v1.6.0, trained on MAD-1.6 at the r2SCAN level of theory (not PBE), 102 elements. Conservative forces and stress, evaluated in float64.",
+  "precision": "float64",
+  "python": "3.11",
+  "find_links": [],
+  "n_parameters_hint": null,
+  "packages_no_deps": [],
+  "training_set": [
+    "MAD-1.6"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "MAD-1.6 is the MAD-1.5 data plus catalytic surfaces, covering 102 elements at the all-electron r2SCAN level (arXiv:2603.02089).",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": null,
+  "n_training_materials": null,
+  "datasets": [
+    {
+      "key": "MAD-1.6",
+      "label": "MAD-1.6",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2603.02089",
+      "notes": "MAD extended to 102 elements: molecules, clusters, bulk crystals, surfaces and low-dimensional structures, all from one all-electron r2SCAN workflow (arXiv:2603.02089). Distinct from the MAD key, which is the PET-MAD release. No count transcribed."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

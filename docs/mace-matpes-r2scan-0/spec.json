@@ -1,0 +1,55 @@
+{
+  "slug": "mace-matpes-r2scan-0",
+  "label": "MACE-MATPES-r2SCAN-0",
+  "family": "MACE",
+  "packages": [
+    "mace-torch==0.3.16",
+    "cuequivariance==0.10.0"
+  ],
+  "requirements": [
+    "torch==2.7.1",
+    "ase==3.28.0",
+    "mace-torch==0.3.16",
+    "cuequivariance==0.10.0"
+  ],
+  "calculator": "mace.calculators.mace_mp(model=\"mace-matpes-r2scan-0\", default_dtype=\"float64\", device=\"cuda\")",
+  "imports": [
+    "mace.calculators"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "MACE-MATPES-r2SCAN-0, a medium model (89 elements) trained on OMat24 and MatPES. r2SCAN level of theory, unlike the PBE-family models.",
+  "precision": "float64",
+  "python": "3.11",
+  "find_links": [],
+  "n_parameters_hint": null,
+  "packages_no_deps": [],
+  "training_set": [
+    "OMat24",
+    "MatPES"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "Pre-trained on OMat24 (the 'omat-ft' in the file name), then fine-tuned on the r2SCAN split of MatPES: the labels are r2SCAN, not PBE.",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": 101329396,
+  "n_training_materials": 3509178,
+  "datasets": [
+    {
+      "key": "OMat24",
+      "label": "OMat24",
+      "n_structures": 100824585,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#omat24-dataset",
+      "notes": "Open Materials 2024 (Meta FAIR): >100M structures from perturbing Alexandria structures."
+    },
+    {
+      "key": "MatPES",
+      "label": "MatPES",
+      "n_structures": 504811,
+      "n_materials": 281572,
+      "url": "https://matpes.ai",
+      "notes": "Materials Potential Energy Surface dataset (Materials Virtual Lab + Materials Project): single-point PBE DFT on periodic solids, near-complete periodic-table coverage (arXiv:2503.04070)."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

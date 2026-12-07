@@ -1,0 +1,140 @@
+{
+  "slug": "mena-lam-6",
+  "label": "Mena-LAM-6",
+  "family": "Mena",
+  "packages": [
+    "mena-lab@git+https://github.com/iatecoding/mena-lab@1ec64b0bca34bbdf118c0226b082723ec3a5fdf4",
+    "vesin==0.6.3"
+  ],
+  "requirements": [
+    "torch==2.7.1",
+    "ase==3.28.0",
+    "mena-lab@git+https://github.com/iatecoding/mena-lab@1ec64b0bca34bbdf118c0226b082723ec3a5fdf4",
+    "vesin==0.6.3"
+  ],
+  "calculator": "lam4.calc.MenaCalculator.from_checkpoint(\"mena-lam6-v1.pt\", device=\"cuda\", lot=\"mp\", dtype=\"float64\", add_dispersion=False, compile=False)",
+  "imports": [
+    "lam4.calc"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "Mena-LAM-6 (8.48M parameters), an equivariant message-passing potential trained from scratch on 10 datasets, including MPtrj, OMat24 and OMol25. Evaluated without D3 dispersion.",
+  "precision": "float64",
+  "python": "3.11",
+  "find_links": [],
+  "n_parameters_hint": 8479848,
+  "packages_no_deps": [],
+  "training_set": [
+    "MPtrj",
+    "OMat24",
+    "sAlex",
+    "OC20",
+    "MatPES",
+    "OC25",
+    "OMol25",
+    "OMC25",
+    "MAD-1.6",
+    "SPICE"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "One trunk trained jointly on periodic materials and surfaces plus open molecules, with the level of theory (PAW/XC) as a conditioning input; training_heads are those levels of theory, transcribed from the repo's models.json, not read from the state dict. This row is the mp_pbe source (lot='mp'). MatPES enters as both PBE and r2SCAN, SPICE as SPICE 2.",
+  "training_heads": [
+    "mp_pbe",
+    "mp_pbeU",
+    "omat_pbe",
+    "omat_pbeU",
+    "matpes_pbe",
+    "matpes_r2scan",
+    "oc20_rpbe",
+    "oc25_rpbe",
+    "mad16_r2scan",
+    "omc25_pbe",
+    "omol_wb97mv",
+    "spice_wb97md3"
+  ],
+  "evaluated_head": "mp_pbe",
+  "n_training_structures": null,
+  "n_training_materials": null,
+  "datasets": [
+    {
+      "key": "MPtrj",
+      "label": "MPtrj",
+      "n_structures": 1580395,
+      "n_materials": 145923,
+      "url": "https://figshare.com/articles/dataset/23713842",
+      "notes": "Materials Project relaxation trajectories, cleaned and subsampled to about every 10th ionic step; created for CHGNet."
+    },
+    {
+      "key": "OMat24",
+      "label": "OMat24",
+      "n_structures": 100824585,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#omat24-dataset",
+      "notes": "Open Materials 2024 (Meta FAIR): >100M structures from perturbing Alexandria structures."
+    },
+    {
+      "key": "sAlex",
+      "label": "sAlex",
+      "n_structures": 10447765,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#salex-dataset",
+      "notes": "Alexandria subsampled by FAIR, filtered to remove prototype overlap with the Matbench Discovery WBM test set."
+    },
+    {
+      "key": "OC20",
+      "label": "OC20",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2010.09990",
+      "notes": "Open Catalyst 2020 (Meta FAIR): DFT relaxations of adsorbates on catalyst surfaces, RPBE."
+    },
+    {
+      "key": "MatPES",
+      "label": "MatPES",
+      "n_structures": 504811,
+      "n_materials": 281572,
+      "url": "https://matpes.ai",
+      "notes": "Materials Potential Energy Surface dataset (Materials Virtual Lab + Materials Project): single-point PBE DFT on periodic solids, near-complete periodic-table coverage (arXiv:2503.04070)."
+    },
+    {
+      "key": "OC25",
+      "label": "OC25",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2509.17862",
+      "notes": "Open Catalyst 2025 (Meta FAIR): solid-liquid interfaces with explicit solvent, introduced in arXiv:2509.17862. No count transcribed."
+    },
+    {
+      "key": "OMol25",
+      "label": "OMol25",
+      "n_structures": 100000000,
+      "n_materials": 83000000,
+      "url": "https://huggingface.co/facebook/OMol25",
+      "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
+    },
+    {
+      "key": "OMC25",
+      "label": "OMC25",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2506.23971",
+      "notes": "Open Molecular Crystals 2025, released alongside UMA.  Listed because UMA trains on it; no separate count transcribed."
+    },
+    {
+      "key": "MAD-1.6",
+      "label": "MAD-1.6",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2603.02089",
+      "notes": "MAD extended to 102 elements: molecules, clusters, bulk crystals, surfaces and low-dimensional structures, all from one all-electron r2SCAN workflow (arXiv:2603.02089). Distinct from the MAD key, which is the PET-MAD release. No count transcribed."
+    },
+    {
+      "key": "SPICE",
+      "label": "SPICE",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://github.com/openmm/spice-dataset",
+      "notes": "Small drug-like molecules, peptides and ion pairs at wB97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as the per-model note records."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

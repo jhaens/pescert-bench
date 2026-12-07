@@ -1,6 +1,6 @@
 {
   "slug": "dpa-4-pro-mptrj",
-  "label": "DPA-4-Pro (MPtrj)",
+  "label": "DPA-4-Pro-MPtrj",
   "family": "DPA",
   "packages": [
     "deepmd-kit[torch]@git+https://github.com/wanghan-iapcm/deepmd-kit@3eb005be526f199f5ef67667edc7a91cd5c77f7c",
@@ -12,12 +12,12 @@
     "deepmd-kit[torch]@git+https://github.com/wanghan-iapcm/deepmd-kit@3eb005be526f199f5ef67667edc7a91cd5c77f7c",
     "e3nn==0.6.0"
   ],
-  "calculator": "deepmd.calculator.DP(model=\"/scratch5/joha4087/programs/dpa_models/dpa-4.0.1-pro-mptrj.pt\")",
+  "calculator": "deepmd.calculator.DP(model=\"dpa-4.0.1-pro-mptrj-f64.pt\")",
   "imports": [
     "deepmd.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Local DPA-4.0.1 Pro checkpoint fine-tuned on MPtrj.",
+  "notes": "Local DPA-4.0.1 Pro checkpoint fine-tuned on MPtrj.  Evaluated in float64: dpa-f64/dpa-4.0.1-pro-mptrj-f64.pt is this checkpoint with the precision in its model definition rewritten from float32 to float64 (weights unchanged, jobs_new_models/_diag/make_dpa_f64_ckpt.py), because deepmd takes its compute precision from the checkpoint and DP() has no dtype argument.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],
@@ -27,6 +27,9 @@
     "MPtrj"
   ],
   "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
   "n_training_structures": 1580395,
   "n_training_materials": 145923,
   "datasets": [

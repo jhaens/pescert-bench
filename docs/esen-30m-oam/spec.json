@@ -19,7 +19,7 @@
     "fairchem.core"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "eSEN 30M on OAM; checkpoint from facebook/OMAT24.  Needs fairchem-core 1.10.0: that is the release registering the 'mlip_trainer' the checkpoint asks for (fairchem/core/models/esen/trainers).",
+  "notes": "eSEN 30M on OAM; checkpoint from facebook/OMAT24. Needs fairchem-core 1.10.0, the release that registers the 'mlip_trainer' the checkpoint asks for.",
   "precision": "float32",
   "python": "3.12",
   "find_links": [
@@ -33,6 +33,9 @@
     "MPtrj"
   ],
   "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
   "n_training_structures": 112852745,
   "n_training_materials": 6601135,
   "datasets": [

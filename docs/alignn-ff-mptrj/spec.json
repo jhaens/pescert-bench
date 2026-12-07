@@ -1,0 +1,44 @@
+{
+  "slug": "alignn-ff-mptrj",
+  "label": "ALIGNN-FF MPtrj",
+  "family": "ALIGNN",
+  "packages": [
+    "alignn==2026.10.11"
+  ],
+  "requirements": [
+    "torch==2.7.1",
+    "ase==3.28.0",
+    "alignn==2026.10.11"
+  ],
+  "calculator": "alignn.ff.calculators.AlignnAtomwiseCalculator(path=\"alignn_ff_mptrj\", device=\"cuda\")",
+  "imports": [
+    "alignn.ff.calculators"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "ALIGNN 2.0 atomwise force field trained from scratch on MPtrj, with energy, force and stress losses.",
+  "precision": "float32",
+  "python": "3.11",
+  "find_links": [],
+  "n_parameters_hint": 4057473,
+  "packages_no_deps": [],
+  "training_set": [
+    "MPtrj"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": 1580395,
+  "n_training_materials": 145923,
+  "datasets": [
+    {
+      "key": "MPtrj",
+      "label": "MPtrj",
+      "n_structures": 1580395,
+      "n_materials": 145923,
+      "url": "https://figshare.com/articles/dataset/23713842",
+      "notes": "Materials Project relaxation trajectories, cleaned and subsampled to about every 10th ionic step; created for CHGNet."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

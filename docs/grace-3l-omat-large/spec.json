@@ -10,13 +10,13 @@
     "ase==3.28.0",
     "tensorpotential==0.6.1"
   ],
-  "calculator": "tensorpotential.calculator.grace_fm(\"GRACE-3L-OMAT-large\")",
+  "calculator": "tensorpotential.calculator.TPCalculator(model=\"GRACE-3L-OMAT-large-f64\", pad_neighbors_fraction=0.05, pad_atoms_number=10, max_number_reduction_recompilation=2, min_dist=None)",
   "imports": [
     "tensorpotential.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Closest available 3-layer GRACE: there is no GRACE-3L-OAM checkpoint, only OMAT.",
-  "precision": "float32",
+  "notes": "Closest available 3-layer GRACE: there is no GRACE-3L-OAM checkpoint, only OMAT.  Evaluated in float64: grace-f64/GRACE-3L-OMAT-large-f64 is a SavedModel rebuilt from the authors' fp32 training checkpoint with param_dtype float64 (weights and UQ artifact copied exactly, jobs_new_models/_diag/make_grace_f64.py), because the released SavedModel is a traced fp32 graph (registry precision fp32; GRACE-1L/2L/FS ship fp64) and TPCalculator has no dtype argument.",
+  "precision": "float64",
   "python": "3.11",
   "find_links": [],
   "n_parameters_hint": null,
@@ -25,6 +25,9 @@
     "OMat24"
   ],
   "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
   "n_training_structures": 100824585,
   "n_training_materials": 3227606,
   "datasets": [

@@ -1,6 +1,6 @@
 {
   "slug": "dpa-4-air-omol",
-  "label": "DPA-4-Air (OMol)",
+  "label": "DPA-4-air (OMol)",
   "family": "DPA",
   "packages": [
     "deepmd-kit[torch]@git+https://github.com/wanghan-iapcm/deepmd-kit@3eb005be526f199f5ef67667edc7a91cd5c77f7c",
@@ -12,12 +12,12 @@
     "deepmd-kit[torch]@git+https://github.com/wanghan-iapcm/deepmd-kit@3eb005be526f199f5ef67667edc7a91cd5c77f7c",
     "e3nn==0.6.0"
   ],
-  "calculator": "deepmd.calculator.DP(model=\"/scratch5/joha4087/programs/dpa_models/dpa4_omol_air_tmp.pt\")",
+  "calculator": "deepmd.calculator.DP(model=\"dpa4_omol_air_tmp-f64.pt\")",
   "imports": [
     "deepmd.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Small DPA-4 on OMol25 (local preview checkpoint dpa4_omol_air_tmp.pt).  Same environment as DPA-4-Pro; the checkpoint is not a public release, so its training corpus is recorded as incomplete.",
+  "notes": "Small DPA-4 on OMol25 (preview checkpoint dpa4_omol_air_tmp.pt).  Same environment as DPA-4-Pro.  Evaluated in float64: dpa-f64/dpa4_omol_air_tmp-f64.pt is this checkpoint with the precision in its model definition rewritten from float32 to float64 (weights unchanged, jobs_new_models/_diag/make_dpa_f64_ckpt.py), because deepmd takes its compute precision from the checkpoint and DP() has no dtype argument.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],
@@ -27,6 +27,9 @@
     "OMol25"
   ],
   "training_set_complete": false,
+  "training_set_note": "Preview checkpoint (dpa4_omol_air_tmp.pt): the exact training mixture is not published, so OMol25 is what can be stated and no structure count is claimed.",
+  "training_heads": [],
+  "evaluated_head": "",
   "n_training_structures": null,
   "n_training_materials": null,
   "datasets": [
@@ -36,7 +39,7 @@
       "n_structures": 100000000,
       "n_materials": 83000000,
       "url": "https://huggingface.co/facebook/OMol25",
-      "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms.  Counts are the paper's own rounding -- it states 'more than 100 million' calculations over '~83M unique molecular systems' (arXiv:2505.08762), so treat n_structures as a lower bound."
+      "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
     }
   ],
   "torch_index": "https://download.pytorch.org/whl/cu126"

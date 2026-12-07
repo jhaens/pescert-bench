@@ -1,0 +1,384 @@
+{
+  "schema": "pescert-run/1",
+  "model": {
+    "slug": "so3lr-tauri-l",
+    "label": "SO3LR Tauri L",
+    "family": "SO3LR",
+    "packages": [
+      "so3lr@git+https://github.com/general-molecular-simulations/so3lr@a533140dfc15d068f26e364e98ba962d5e4fab02",
+      "jax[cuda12]==0.10.1",
+      "jaxlib==0.10.1",
+      "flax==0.12.8",
+      "optax==0.2.8",
+      "orbax-checkpoint==0.12.4",
+      "matscipy==1.3.0"
+    ],
+    "calculator": "(jax.config.update(\"jax_enable_x64\", True), (lambda c: (setattr(c, \"_glp_neighbors\", lambda system, cell, f=c._glp_neighbors: (setattr(c, \"spatial_partitioning\", None) if c.neighbors is not None and c.neighbors.reference_positions.shape != system.R.shape else None, f(system, cell))[1]), c)[1])(so3lr.So3lrCalculator(model=\"so3lr-tauri-l-2606\", precision=\"float64\", lr_cutoff=12.0)))[1]",
+    "notes": "SO3LR Tauri L (1.79M parameters), a molecular force field trained on OMol25, QCML, SPICE, QCell and OPoly26. Evaluated on elemental solids and clusters, far outside its training domain.",
+    "imports": [
+      "jax",
+      "so3lr"
+    ],
+    "python": "3.12",
+    "precision": "float64",
+    "training_set": [
+      "OMol25",
+      "QCML",
+      "SPICE",
+      "QCell",
+      "OPoly26"
+    ],
+    "training_set_complete": false,
+    "training_set_note": "52 subsets, 148.9M structures, all molecular (QCell, QCML, QM7-X, AQM, SPICE, GEMS, 38 OMol25 subsets, OPoly26; 85 elements, H to At). Several are not separate entries here and the OMol25 and QCML shares are subsets, so no summed counts.",
+    "training_heads": [],
+    "evaluated_head": "",
+    "n_training_structures": null,
+    "n_training_materials": null,
+    "datasets": [
+      {
+        "key": "OMol25",
+        "label": "OMol25",
+        "n_structures": 100000000,
+        "n_materials": 83000000,
+        "url": "https://huggingface.co/facebook/OMol25",
+        "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
+      },
+      {
+        "key": "QCML",
+        "label": "QCML",
+        "n_structures": 33500000,
+        "n_materials": null,
+        "url": "https://doi.org/10.1038/s41597-025-04720-7",
+        "notes": "Quantum chemistry reference data for molecules of up to 8 heavy atoms, across much of the periodic table and several electronic states. 33.5M DFT entries alongside 14.7B semi-empirical ones; the DFT count is the one recorded here."
+      },
+      {
+        "key": "SPICE",
+        "label": "SPICE",
+        "n_structures": null,
+        "n_materials": null,
+        "url": "https://github.com/openmm/spice-dataset",
+        "notes": "Small drug-like molecules, peptides and ion pairs at wB97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as the per-model note records."
+      },
+      {
+        "key": "QCell",
+        "label": "QCell",
+        "n_structures": null,
+        "n_materials": null,
+        "url": "https://doi.org/10.1088/3050-287X/ae5267",
+        "notes": "QCell: quantum-mechanical dataset spanning diverse biomolecular fragments. SO3LR Tauri trains on 12 of its subsets (QCML-derived, QM7-X, AQM, SPICE dipeptides, GEMS big and small, lipids, DNA, RNA, sugars, ions, DES400K; training data at doi.org/10.5281/zenodo.22920714). No count transcribed."
+      },
+      {
+        "key": "OPoly26",
+        "label": "OPoly26",
+        "n_structures": null,
+        "n_materials": null,
+        "url": "https://arxiv.org/abs/2512.23117",
+        "notes": "Open Polymers 2026 dataset (arXiv:2512.23117). No count transcribed."
+      }
+    ],
+    "n_parameters": 1786103,
+    "n_parameters_trainable": null,
+    "n_modules_found": 0,
+    "n_parameters_source": "hint"
+  },
+  "run": {
+    "started": "2026-12-05T10:58:55+00:00",
+    "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+    "seed": 0,
+    "budget_per_eval": null,
+    "agg_method": "arithmetic",
+    "evals": "all",
+    "environment": {
+      "python": "3.12.16",
+      "torch": null,
+      "torch_cuda": null,
+      "cuda_available": null,
+      "ase": "3.28.0",
+      "pescert": "0.1.0",
+      "host": "makalu95.rz.tu-ilmenau.de",
+      "gpu": null
+    },
+    "calculator_class": "AseCalculatorSparse",
+    "load_seconds": 6.46,
+    "suite_seconds": 613.79,
+    "wall_seconds": 620.27
+  },
+  "aggregate": {
+    "overall": 0.8705052468486247,
+    "overall_method": "arithmetic",
+    "sub_scores": {
+      "conservativeness": 0.9999116142419728,
+      "equivariance": 0.9999999997157596,
+      "smoothness": 0.7671547688083564,
+      "stress_consistency": null,
+      "parity": null,
+      "representation": 0.9999999996213302,
+      "cross_maxwell": null,
+      "betti": 0.9998142698252487,
+      "zero_modes": 0.5776043723961588,
+      "trimer": 0.6013368839990666,
+      "reversibility": 0.9999999348677372,
+      "config_temperature": 0.9556631088019006,
+      "equipartition": 0.7377644650061234,
+      "virial": 0.9363082980512182
+    },
+    "gates": {
+      "conservativeness": true,
+      "equivariance": true,
+      "representation": true,
+      "betti": true,
+      "zero_modes": false,
+      "trimer": true,
+      "reversibility": true
+    },
+    "gates_passed": 6,
+    "gates_total": 7,
+    "n_total_calls": 33290
+  },
+  "metadata": {
+    "elements": [
+      "Li",
+      "Be",
+      "B",
+      "C",
+      "Na",
+      "Mg",
+      "Al",
+      "Si",
+      "P",
+      "S"
+    ],
+    "per_element_overall": {
+      "Li": 0.8014789141018909,
+      "Be": 0.8337275810033874,
+      "B": 0.8263939130050406,
+      "C": 0.8705785853311027,
+      "Na": 0.8436919775103828,
+      "Mg": 0.7906676661458082,
+      "Al": 0.9074276141236651,
+      "Si": 0.9771720599764233,
+      "P": 0.9731423421962174,
+      "S": 0.8807718150923293
+    },
+    "mean_of_element_overalls": 0.8705052468486247,
+    "evals": [
+      "conservativeness",
+      "equivariance",
+      "smoothness",
+      "stress_consistency",
+      "parity",
+      "representation",
+      "cross_maxwell",
+      "betti",
+      "zero_modes",
+      "trimer",
+      "reversibility",
+      "config_temperature",
+      "equipartition",
+      "virial"
+    ],
+    "n_total_calls": 33290
+  },
+  "results": [
+    {
+      "name": "conservativeness",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": 4.419984752388329e-06,
+      "score": 0.9999116142419728,
+      "n_model_calls": 310,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "equivariance",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 2.842402907204501e-10,
+      "score": 0.9999999997157596,
+      "n_model_calls": 90,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "smoothness",
+      "section": "Regularity",
+      "target": 0.0,
+      "raw_defect": 0.36475466888555125,
+      "score": 0.7671547688083564,
+      "n_model_calls": 810,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "stress_consistency",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": null,
+      "score": null,
+      "n_model_calls": 10,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "parity",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": null,
+      "score": null,
+      "n_model_calls": 10,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "representation",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 3.7866972037834485e-10,
+      "score": 0.9999999996213302,
+      "n_model_calls": 200,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "cross_maxwell",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": null,
+      "score": null,
+      "n_model_calls": 10,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "betti",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": 3.7161999992299e-06,
+      "score": 0.9998142698252487,
+      "n_model_calls": 480,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "zero_modes",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 6.647634747807081e-06,
+      "score": 0.5776043723961588,
+      "n_model_calls": 2197,
+      "gate": false,
+      "crashed": {}
+    },
+    {
+      "name": "trimer",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 7.2572615940678205,
+      "score": 0.6013368839990666,
+      "n_model_calls": 1140,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "reversibility",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": 6.51322839057182e-11,
+      "score": 0.9999999348677372,
+      "n_model_calls": 2010,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "config_temperature",
+      "section": "Statistical mechanics",
+      "target": 1.0,
+      "raw_defect": 0.045703657256827845,
+      "score": 0.9556631088019006,
+      "n_model_calls": 25243,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "equipartition",
+      "section": "Statistical mechanics",
+      "target": 1.0,
+      "raw_defect": 0.3555849161734922,
+      "score": 0.7377644650061234,
+      "n_model_calls": 780,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "virial",
+      "section": "Statistical mechanics",
+      "target": 1.0,
+      "raw_defect": 0.06758602397890698,
+      "score": 0.9363082980512182,
+      "n_model_calls": 0,
+      "gate": null,
+      "crashed": {}
+    }
+  ],
+  "crashes": {},
+  "status": "ok",
+  "throughput": {
+    "atom_steps_per_s": 9984.7,
+    "atom_steps_per_s_stdev": 57.6,
+    "ms_per_step": 10.016,
+    "repeat_atom_steps_per_s": [
+      10050.4,
+      9942.7,
+      9961.1
+    ],
+    "n_atoms": 100,
+    "timed_steps": 100,
+    "warmup_steps": 20,
+    "n_repeats": 3,
+    "system": "NaCl rocksalt a=5.64 A, primitive x (5,5,2)",
+    "integrator": "NVE velocity Verlet, 1.0 fs, 300.0 K init",
+    "status": "ok",
+    "device": "cuda",
+    "host": "makalu98.rz.tu-ilmenau.de",
+    "gpu_name": "NVIDIA H200 NVL",
+    "gpu_index": 1,
+    "gpu_before": {
+      "name": "NVIDIA H200 NVL",
+      "driver": "595.91.07",
+      "compute_mode": "Exclusive_Process",
+      "utilization_pct": 0.0,
+      "memory_used_MiB": 0.0,
+      "temperature_C": 50.0,
+      "sm_clock_MHz": 345.0,
+      "power_W": 80.05,
+      "n_compute_apps": 0
+    },
+    "gpu_after": {
+      "name": "NVIDIA H200 NVL",
+      "driver": "595.91.07",
+      "compute_mode": "Exclusive_Process",
+      "utilization_pct": 13.0,
+      "memory_used_MiB": 108023.0,
+      "temperature_C": 51.0,
+      "sm_clock_MHz": 1785.0,
+      "power_W": 125.19,
+      "n_compute_apps": 1
+    },
+    "precision": "float64",
+    "env": "pb-so3lr-d144712b",
+    "omp_num_threads": "8",
+    "cpu_model": "AMD EPYC 9355 32-Core Processor",
+    "cpus_online": 64,
+    "loadavg_before": [
+      1.58,
+      1.63,
+      1.94
+    ],
+    "loadavg_after": [
+      1.57,
+      1.62,
+      1.93
+    ]
+  }
+}

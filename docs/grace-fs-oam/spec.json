@@ -16,7 +16,7 @@
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
   "notes": "The message-passing-free (local) GRACE: same corpus as GRACE-1L/2L-OAM with a strictly semi-local descriptor, so the 1L/2L/3L series gains its zero-layer end.",
-  "precision": "float32",
+  "precision": "float64",
   "python": "3.11",
   "find_links": [],
   "n_parameters_hint": null,
@@ -27,6 +27,9 @@
     "MPtrj"
   ],
   "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
   "n_training_structures": 112852745,
   "n_training_materials": 6601135,
   "datasets": [

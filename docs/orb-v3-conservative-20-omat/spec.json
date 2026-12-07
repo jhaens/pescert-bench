@@ -12,13 +12,13 @@
     "orb-models==0.5.4",
     "pynanoflann==0.10.0"
   ],
-  "calculator": "orb_models.forcefield.calculator.ORBCalculator(orb_models.forcefield.pretrained.orb_v3_conservative_20_omat(device=\"cuda\", precision=\"float32-high\"), device=\"cuda\")",
+  "calculator": "orb_models.forcefield.calculator.ORBCalculator(orb_models.forcefield.pretrained.orb_v3_conservative_20_omat(device=\"cuda\", precision=\"float32-highest\"), device=\"cuda\")",
   "imports": [
     "orb_models.forcefield.pretrained",
     "orb_models.forcefield.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "The 20-neighbour variant of orb-v3-conservative-inf-omat.  Truncating the neighbour list to a fixed count is orientation-dependent whenever neighbour distances are degenerate, which the icosahedral and close-packed substrates are full of, so the 20/inf pair isolates that effect in the equivariance and null-space probes.",
+  "notes": "The 20-neighbour variant of orb-v3-conservative-inf-omat. A fixed-count neighbour list is orientation-dependent whenever neighbour distances are degenerate, as they are in the close-packed substrates, so the 20/inf pair isolates that effect. Run with float32-highest (TF32 off). Na wrap bug in orb-models 0.5.4 (map_to_pbc_cell uses frac % 1.0, so an atom at -1e-17 jumps a whole cell and the Na representation probe loses edges) is upstream; float32-highest keeps TF32 off, which the invariance probes cannot tolerate.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],
@@ -28,6 +28,9 @@
     "OMat24"
   ],
   "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
   "n_training_structures": 100824585,
   "n_training_materials": 3227606,
   "datasets": [

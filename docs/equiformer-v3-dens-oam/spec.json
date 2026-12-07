@@ -19,7 +19,7 @@
     "fairchem.core"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Weights come from the mirror-physics/equiformer_v3 HuggingFace repo; omat24-mptrj-salex_gradient.pt is the OAM, conservative-gradient variant. The code is a fairchem fork, so the package lives in packages/fairchem-core.",
+  "notes": "Weights from the mirror-physics/equiformer_v3 HuggingFace repo; omat24-mptrj-salex_gradient.pt is the OAM conservative-gradient variant. The code is a fairchem fork, so the package lives in packages/fairchem-core.",
   "precision": "float32",
   "python": "3.12",
   "find_links": [

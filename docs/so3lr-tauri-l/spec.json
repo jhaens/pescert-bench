@@ -1,0 +1,92 @@
+{
+  "slug": "so3lr-tauri-l",
+  "label": "SO3LR Tauri L",
+  "family": "SO3LR",
+  "packages": [
+    "so3lr@git+https://github.com/general-molecular-simulations/so3lr@a533140dfc15d068f26e364e98ba962d5e4fab02",
+    "jax[cuda12]==0.10.1",
+    "jaxlib==0.10.1",
+    "flax==0.12.8",
+    "optax==0.2.8",
+    "orbax-checkpoint==0.12.4",
+    "matscipy==1.3.0"
+  ],
+  "requirements": [
+    "ase==3.28.0",
+    "so3lr@git+https://github.com/general-molecular-simulations/so3lr@a533140dfc15d068f26e364e98ba962d5e4fab02",
+    "jax[cuda12]==0.10.1",
+    "jaxlib==0.10.1",
+    "flax==0.12.8",
+    "optax==0.2.8",
+    "orbax-checkpoint==0.12.4",
+    "matscipy==1.3.0"
+  ],
+  "calculator": "(jax.config.update(\"jax_enable_x64\", True), (lambda c: (setattr(c, \"_glp_neighbors\", lambda system, cell, f=c._glp_neighbors: (setattr(c, \"spatial_partitioning\", None) if c.neighbors is not None and c.neighbors.reference_positions.shape != system.R.shape else None, f(system, cell))[1]), c)[1])(so3lr.So3lrCalculator(model=\"so3lr-tauri-l-2606\", precision=\"float64\", lr_cutoff=12.0)))[1]",
+  "imports": [
+    "jax",
+    "so3lr"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "SO3LR Tauri L (1.79M parameters), a molecular force field trained on OMol25, QCML, SPICE, QCell and OPoly26. Evaluated on elemental solids and clusters, far outside its training domain.",
+  "precision": "float64",
+  "python": "3.12",
+  "find_links": [],
+  "n_parameters_hint": 1786103,
+  "packages_no_deps": [],
+  "training_set": [
+    "OMol25",
+    "QCML",
+    "SPICE",
+    "QCell",
+    "OPoly26"
+  ],
+  "training_set_complete": false,
+  "training_set_note": "52 subsets, 148.9M structures, all molecular (QCell, QCML, QM7-X, AQM, SPICE, GEMS, 38 OMol25 subsets, OPoly26; 85 elements, H to At). Several are not separate entries here and the OMol25 and QCML shares are subsets, so no summed counts.",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": null,
+  "n_training_materials": null,
+  "datasets": [
+    {
+      "key": "OMol25",
+      "label": "OMol25",
+      "n_structures": 100000000,
+      "n_materials": 83000000,
+      "url": "https://huggingface.co/facebook/OMol25",
+      "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
+    },
+    {
+      "key": "QCML",
+      "label": "QCML",
+      "n_structures": 33500000,
+      "n_materials": null,
+      "url": "https://doi.org/10.1038/s41597-025-04720-7",
+      "notes": "Quantum chemistry reference data for molecules of up to 8 heavy atoms, across much of the periodic table and several electronic states. 33.5M DFT entries alongside 14.7B semi-empirical ones; the DFT count is the one recorded here."
+    },
+    {
+      "key": "SPICE",
+      "label": "SPICE",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://github.com/openmm/spice-dataset",
+      "notes": "Small drug-like molecules, peptides and ion pairs at wB97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as the per-model note records."
+    },
+    {
+      "key": "QCell",
+      "label": "QCell",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://doi.org/10.1088/3050-287X/ae5267",
+      "notes": "QCell: quantum-mechanical dataset spanning diverse biomolecular fragments. SO3LR Tauri trains on 12 of its subsets (QCML-derived, QM7-X, AQM, SPICE dipeptides, GEMS big and small, lipids, DNA, RNA, sugars, ions, DES400K; training data at doi.org/10.5281/zenodo.22920714). No count transcribed."
+    },
+    {
+      "key": "OPoly26",
+      "label": "OPoly26",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2512.23117",
+      "notes": "Open Polymers 2026 dataset (arXiv:2512.23117). No count transcribed."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}
