@@ -1,0 +1,52 @@
+{
+  "slug": "pet-omat-s",
+  "label": "PET-OMat-S",
+  "family": "PET",
+  "packages": [
+    "upet==0.3.1",
+    "metatrain==2026.4.1",
+    "metatomic-torch==0.1.19",
+    "metatomic-ase==0.1.4",
+    "warp-lang==1.20.0"
+  ],
+  "requirements": [
+    "torch==2.10.0",
+    "ase==3.28.0",
+    "upet==0.3.1",
+    "metatrain==2026.4.1",
+    "metatomic-torch==0.1.19",
+    "metatomic-ase==0.1.4",
+    "warp-lang==1.20.0"
+  ],
+  "calculator": "upet.ase.UPETCalculator(checkpoint_path=\"pet-omat-s-v1.0.0.ckpt\", dtype=\"float64\", device=\"cuda\", non_conservative=False, uncertainty_threshold=None)",
+  "imports": [
+    "upet.ase"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "PET-OMat small v1.0.0, trained on OMat24 at the PBE level of theory. Conservative forces and stress, evaluated in float64.",
+  "precision": "float64",
+  "python": "3.11",
+  "find_links": [],
+  "n_parameters_hint": null,
+  "packages_no_deps": [],
+  "training_set": [
+    "OMat24"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": 100824585,
+  "n_training_materials": 3227606,
+  "datasets": [
+    {
+      "key": "OMat24",
+      "label": "OMat24",
+      "n_structures": 100824585,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#omat24-dataset",
+      "notes": "Open Materials 2024 (Meta FAIR): >100M structures from perturbing Alexandria structures."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

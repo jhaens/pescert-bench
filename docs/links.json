@@ -122,6 +122,99 @@
           "https://arxiv.org/abs/2501.13986}"
         ]
       ]
+    },
+    "HyFF": {
+      "code": "https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/hyff",
+      "paper": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/hyff/paper/HyFF_Technical_Report.pdf",
+      "weights": "https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hyff-v0.2.0",
+      "docs": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/hyff/README.md",
+      "extra": [
+        [
+          "HyFF on Matbench Discovery (author notes)",
+          "https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/hyff/docs/matbench.md"
+        ]
+      ]
+    },
+    "Mena": {
+      "code": "https://github.com/iatecoding/mena-lab",
+      "paper": "https://github.com/iatecoding/mena-lab/blob/main/docs/Mena-LAM-Technical-Report.pdf",
+      "weights": "https://huggingface.co/iatecoding/Mena-LAM-6",
+      "docs": "https://github.com/iatecoding/mena-lab#readme"
+    },
+    "Mobius": {
+      "code": "https://github.com/Jonsnow-willow/rune",
+      "paper": "https://github.com/Jonsnow-willow/rune/blob/main/docs/paper.pdf",
+      "weights": "https://github.com/Jonsnow-willow/rune/tree/main/models",
+      "docs": "https://github.com/Jonsnow-willow/rune/blob/main/docs/inference.md"
+    },
+    "BAM": {
+      "code": "https://github.com/myung-group/BAM_V2",
+      "docs": "https://github.com/myung-group/BAM_V2/tree/main",
+      "extra": [
+        [
+          "BAM-torch paper (earlier model of the same group)",
+          "https://arxiv.org/abs/2510.03046"
+        ]
+      ]
+    },
+    "ALIGNN": {
+      "code": "https://github.com/atomgptlab/alignn",
+      "paper": "https://arxiv.org/abs/2609.19487",
+      "docs": "https://atomgptlab.github.io/alignn/",
+      "extra": [
+        [
+          "ALIGNN-FF 2022 paper",
+          "https://arxiv.org/abs/2209.05554"
+        ]
+      ]
+    },
+    "ILMlip": {
+      "code": "https://github.com/jhaens/ilmlip",
+      "paper": "https://arxiv.org/abs/2611.33538",
+      "weights": "https://github.com/jhaens/ilmlip-models/releases/tag/v1.0",
+      "docs": "https://jhaens.github.io/ilmlip/",
+      "extra": [
+        [
+          "ilmlip on PyPI",
+          "https://pypi.org/project/ilmlip/"
+        ],
+        [
+          "Zenodo archive (code and released models)",
+          "https://doi.org/10.5281/zenodo.24515567"
+        ]
+      ]
+    },
+    "QET": {
+      "code": "https://github.com/materialyzeai/matgl",
+      "paper": "https://arxiv.org/abs/2511.07249",
+      "weights": "https://huggingface.co/materialyze",
+      "docs": "https://matgl.ai"
+    },
+    "TensorNet": {
+      "code": "https://github.com/materialyzeai/matgl",
+      "paper": "https://arxiv.org/abs/2306.06482",
+      "weights": "https://huggingface.co/materialyze",
+      "docs": "https://matgl.ai"
+    },
+    "SO3LR": {
+      "code": "https://github.com/general-molecular-simulations/so3lr",
+      "paper": "https://arxiv.org/abs/2611.06237",
+      "docs": "https://so3lr.github.io/",
+      "extra": [
+        [
+          "Training data and test benchmarks (Zenodo)",
+          "https://doi.org/10.5281/zenodo.22920714"
+        ],
+        [
+          "Licences (Tauri weights CC BY-NC 4.0, code MIT)",
+          "https://github.com/general-molecular-simulations/so3lr/blob/a533140dfc15d068f26e364e98ba962d5e4fab02/NOTICES.md"
+        ]
+      ]
+    },
+    "AlphaNet": {
+      "code": "https://github.com/zmyybc/AlphaNet",
+      "paper": "https://arxiv.org/abs/2501.07155",
+      "weights": "https://figshare.com/articles/dataset/New_Alphanet_pretrained_models_/28831364"
     }
   },
   "models": {
@@ -311,9 +404,9 @@
       "weights": "https://nequip.net"
     },
     "nequix-mp-1-pft": {
-      "paper": "https://arxiv.org/abs/2607.28461",
-      "code": "https://github.com/mir-group/nequip",
-      "weights": "https://nequip.net",
+      "paper": "https://arxiv.org/abs/2508.16067",
+      "code": "https://github.com/atomicarchitects/nequix",
+      "weights": "https://github.com/atomicarchitects/nequix/blob/7c2854de8e754b1a60274c7d9d2e014989ed632e/models/nequix-mp-1-pft.nqx",
       "extra": [
         [
           "Phonon fine-tuning (PFT) paper",
@@ -372,6 +465,215 @@
     "uma-s1p2": {
       "paper": "https://arxiv.org/abs/2506.23971",
       "weights": "https://huggingface.co/facebook/UMA"
+    },
+    "hyff-mat-pro-v1.5": {
+      "extra": [
+        [
+          "Matbench Discovery model card",
+          "https://github.com/janosh/matbench-discovery/blob/main/matbench_discovery/models/hyff/hyff-mat-pro-v1.5.yml"
+        ]
+      ]
+    },
+    "hyff-mat-flash-v1.5": {
+      "extra": [
+        [
+          "Matbench Discovery model card",
+          "https://github.com/janosh/matbench-discovery/blob/main/matbench_discovery/models/hyff/hyff-mat-flash-v1.5.yml"
+        ]
+      ]
+    },
+    "mena-lam-6": {
+      "extra": [
+        [
+          "Matbench Discovery model card",
+          "https://github.com/janosh/matbench-discovery/blob/main/matbench_discovery/models/mena/mena-lam-6.yml"
+        ]
+      ]
+    },
+    "mobius-oam-eq": {
+      "weights": "https://github.com/Jonsnow-willow/rune/tree/main/models/mobius-oam-eq",
+      "extra": [
+        [
+          "Matbench Discovery model card",
+          "https://github.com/janosh/matbench-discovery/blob/main/matbench_discovery/models/mobius/mobius-oam.yml"
+        ],
+        [
+          "Figshare record (checkpoint and benchmark artifacts)",
+          "https://doi.org/10.6084/m9.figshare.35010493"
+        ]
+      ]
+    },
+    "dpa-4.1-max-oam-pft": {
+      "paper": "https://arxiv.org/abs/2606.02419",
+      "weights": "https://figshare.com/articles/dataset/DPA-4_1-Max-OAM-PFT_model_checkpoint_and_Matbench_Discovery_predictions/34846080",
+      "extra": [
+        [
+          "PFT (phonon fine-tuning) paper",
+          "https://arxiv.org/abs/2601.07742"
+        ],
+        [
+          "DPA4 model docs (deepmd-kit 1ded5d2)",
+          "https://github.com/deepmodeling/deepmd-kit/blob/1ded5d2429467fb16cb1d6c3d3059fac881f82a7/doc/model/dpa4.md"
+        ]
+      ]
+    },
+    "dpa-4.1c-air-oam": {
+      "paper": "https://arxiv.org/abs/2608.19041",
+      "weights": "https://figshare.com/articles/dataset/DPA-4_1C-Air-OAM_model_checkpoint_and_Matbench_Discovery_predictions/34755132",
+      "extra": [
+        [
+          "DPA4C model docs (deepmd-kit 1ded5d2)",
+          "https://github.com/deepmodeling/deepmd-kit/blob/1ded5d2429467fb16cb1d6c3d3059fac881f82a7/doc/model/dpa4c.md"
+        ]
+      ]
+    },
+    "bam-v2-athena-oam": {
+      "weights": "https://github.com/myung-group/BAM_V2/releases/tag/race-v2.1"
+    },
+    "alignn-ff-mptrj": {
+      "weights": "https://figshare.com/articles/dataset/ALIGNN-FF_force_fields_with_per-element_embedding_MPtrj_MatPES-PBE_MatPES-r2SCAN_and_OMat24-1M/34846446"
+    },
+    "ilmlip-s-oam-mpa": {
+      "weights": "https://github.com/jhaens/ilmlip-models/releases/download/v1.0/OAM-S-mpa.pt",
+      "extra": [
+        [
+          "Matbench Discovery entry",
+          "https://matbench-discovery.materialsproject.org/models/ilmlip-s-oam-mpa"
+        ]
+      ]
+    },
+    "ilmlip-xl-oam-mpa": {
+      "weights": "https://github.com/jhaens/ilmlip-models/releases/download/v1.0/OAM-XL-mpa.pt",
+      "extra": [
+        [
+          "Matbench Discovery entry",
+          "https://matbench-discovery.materialsproject.org/models/ilmlip-xl-oam-mpa"
+        ]
+      ]
+    },
+    "ilmlip-xxl-oam-mpa": {
+      "weights": "https://github.com/jhaens/ilmlip-models/releases/download/v1.0/OAM-XXL-mpa.pt",
+      "extra": [
+        [
+          "Matbench Discovery entry",
+          "https://matbench-discovery.materialsproject.org/models/ilmlip-xxl-oam-mpa"
+        ]
+      ]
+    },
+    "pet-omat-s": {
+      "code": "https://github.com/lab-cosmo/upet",
+      "paper": "https://arxiv.org/abs/2601.16195",
+      "weights": "https://huggingface.co/lab-cosmo/upet",
+      "docs": "https://lab-cosmo.github.io/upet/latest/models.html",
+      "extra": [
+        [
+          "metatrain",
+          "https://github.com/metatensor/metatrain"
+        ]
+      ]
+    },
+    "pet-mad-1.6-s": {
+      "code": "https://github.com/lab-cosmo/upet",
+      "paper": "https://arxiv.org/abs/2603.02089",
+      "weights": "https://huggingface.co/lab-cosmo/upet",
+      "docs": "https://lab-cosmo.github.io/upet/latest/models.html",
+      "extra": [
+        [
+          "PET-MAD (first release) paper",
+          "https://arxiv.org/abs/2503.14118"
+        ],
+        [
+          "metatrain",
+          "https://github.com/metatensor/metatrain"
+        ]
+      ]
+    },
+    "qet-matpes-pbe": {
+      "weights": "https://huggingface.co/materialyze/QET-PES-MatPES-PBE-2025.3",
+      "extra": [
+        [
+          "MatPES paper",
+          "https://arxiv.org/abs/2503.04070"
+        ]
+      ]
+    },
+    "tensornet-matpes-pbe": {
+      "weights": "https://huggingface.co/materialyze/TensorNet-PES-MatPES-PBE-2025.3",
+      "extra": [
+        [
+          "MatPES paper",
+          "https://arxiv.org/abs/2503.04070"
+        ]
+      ]
+    },
+    "dpa-4.1-air-oam": {
+      "paper": "https://arxiv.org/abs/2606.02419",
+      "weights": "https://figshare.com/articles/dataset/DPA-4_1-Air-OAM_model_checkpoint_and_Matbench_Discovery_predictions/34755042",
+      "extra": [
+        [
+          "Matbench Discovery entry",
+          "https://matbench-discovery.materialsproject.org/models/dpa-4.1-air-oam"
+        ]
+      ]
+    },
+    "nequix-mp-1": {
+      "weights": "https://github.com/atomicarchitects/nequix/blob/7c2854de8e754b1a60274c7d9d2e014989ed632e/models/nequix-mp-1.nqx",
+      "extra": [
+        [
+          "Matbench Discovery entry",
+          "https://matbench-discovery.materialsproject.org/models/nequix-mp-1"
+        ]
+      ]
+    },
+    "mace-matpes-r2scan-0": {
+      "weights": "https://github.com/ACEsuit/mace-foundations/releases/tag/mace_matpes_0",
+      "extra": [
+        [
+          "MatPES paper",
+          "https://arxiv.org/abs/2503.04070"
+        ]
+      ]
+    },
+    "eqv2-86m-omat": {
+      "paper": "https://arxiv.org/abs/2306.12059",
+      "weights": "https://huggingface.co/facebook/OMAT24",
+      "extra": [
+        [
+          "OMat24 paper",
+          "https://arxiv.org/abs/2410.12771"
+        ]
+      ]
+    },
+    "eqv2-153m-omat": {
+      "paper": "https://arxiv.org/abs/2306.12059",
+      "weights": "https://huggingface.co/facebook/OMAT24",
+      "extra": [
+        [
+          "OMat24 paper",
+          "https://arxiv.org/abs/2410.12771"
+        ]
+      ]
+    },
+    "so3lr-tauri-s": {
+      "weights": "https://github.com/general-molecular-simulations/so3lr/tree/a533140dfc15d068f26e364e98ba962d5e4fab02/so3lr/models/so3lr-tauri-s-2606"
+    },
+    "so3lr-tauri-l": {
+      "weights": "https://github.com/general-molecular-simulations/so3lr/tree/a533140dfc15d068f26e364e98ba962d5e4fab02/so3lr/models/so3lr-tauri-l-2606"
+    },
+    "alphanet-v1-oma": {
+      "extra": [
+        [
+          "Architecture config oma.json (commit 65f8ea9)",
+          "https://github.com/zmyybc/AlphaNet/blob/65f8ea9330459e0106867d1c694aec4139c6cb19/pretrained/OMA/oma.json"
+        ],
+        [
+          "Matbench Discovery entry",
+          "https://matbench-discovery.materialsproject.org/models/alphanet-v1-oam"
+        ]
+      ]
+    },
+    "orbmol-v2": {
+      "weights": "https://huggingface.co/Orbital-Materials/orbmol-v2"
     }
   }
 }

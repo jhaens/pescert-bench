@@ -12,13 +12,13 @@
     "orb-models==0.5.4",
     "pynanoflann==0.10.0"
   ],
-  "calculator": "orb_models.forcefield.calculator.ORBCalculator(orb_models.forcefield.pretrained.orb_v3_direct_inf_omat(device=\"cuda\", precision=\"float32-high\"), device=\"cuda\")",
+  "calculator": "orb_models.forcefield.calculator.ORBCalculator(orb_models.forcefield.pretrained.orb_v3_direct_inf_omat(device=\"cuda\", precision=\"float32-highest\"), device=\"cuda\")",
   "imports": [
     "orb_models.forcefield.pretrained",
     "orb_models.forcefield.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Direct-force twin of orb-v3-conservative-inf-omat: same backbone and same training set, forces from a head rather than from the energy gradient.",
+  "notes": "Direct-force twin of orb-v3-conservative-inf-omat: same backbone and same training set, forces from a head rather than from the energy gradient. Run with float32-highest (TF32 off). Na wrap bug in orb-models 0.5.4 (map_to_pbc_cell uses frac % 1.0, so an atom at -1e-17 jumps a whole cell and the Na representation probe loses edges) is upstream; float32-highest keeps TF32 off, which the invariance probes cannot tolerate.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],
@@ -28,6 +28,9 @@
     "OMat24"
   ],
   "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
   "n_training_structures": 100824585,
   "n_training_materials": 3227606,
   "datasets": [

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 <title>pescert &middot; MLIP certification benchmark</title>
-<meta name="description" content="Ground-truth-free certification of universal machine-learning interatomic potentials: 14 exact-identity probes, no DFT reference.">
+<meta name="description" content="Ground-truth-free certification of universal machine-learning interatomic potentials: 14 exact-identity probes, no DFT reference, plus an architecture lexicon of every model.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b9cf5'/%3E%3Cstop offset='.55' stop-color='%237b6ef0'/%3E%3Cstop offset='1' stop-color='%23a061ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 2.2l12 6.9v13.8l-12 6.9-12-6.9V9.1z' fill='url(%23g)'/%3E%3Cpath d='M10.4 9.2c2.3 0 2.1 11.9 5.3 11.9 3.4 0 3.1-6.8 8.5-6.8' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script>
@@ -50,18 +50,12 @@
         </svg>
       </span>
       <span>pescert</span>
-      <a class="pill-paper" id="paper-link" href="https://arxiv.org/abs/2610.00585" target="_blank" rel="noopener noreferrer">
-        arXiv preprint
-      </a>
     </h1>
-    <p>
-      Ground-truth-free evaluation of universal MLIPs. Each probe compares a model against a
-      value the exact Born&ndash;Oppenheimer surface satisfies by construction. No DFT
-      reference is used.
-    </p>
+    <p>Ground-truth-free certification of universal MLIPs against exact identities of the potential energy surface. No DFT reference.</p>
     <div class="meta" id="runmeta"></div>
   </div>
   <div class="head-actions">
+    <a class="pill-paper" id="paper-link" href="https://arxiv.org/abs/2610.00585" target="_blank" rel="noopener noreferrer">arXiv preprint</a>
     <button class="btn icon" id="help" title="About this table" aria-label="About">?</button>
     <button class="btn icon" id="theme" title="Toggle dark / light mode" aria-label="Toggle theme"></button>
   </div>
@@ -73,8 +67,14 @@
     <input id="search" type="search" placeholder="Search models…" autocomplete="off" spellcheck="false">
   </label>
 
+  <span class="lbl" title="Switch between the score table and the architecture table">Tables</span>
+  <div class="seg" id="seg-view" role="group" aria-label="Table view">
+    <button data-v="scores" title="Per-probe scores">Scores</button>
+    <button data-v="arch" title="Architecture properties of every model: symmetry, l max, body order, cutoff, force type and more">Architecture</button>
+  </div>
+
   <div class="menu-host"><button class="btn" id="btn-cols" aria-haspopup="true" aria-expanded="false">Columns <span class="mono" id="cols-count"></span> &#9662;</button></div>
-  <button class="btn" id="btn-meta" title="Show or hide the model detail columns">Model details</button>
+  <div class="menu-host"><button class="btn" id="btn-arch" aria-haspopup="true" aria-expanded="false" title="Filter by symmetry, l max, body order, force type and more">Architecture &#9662;</button></div>
   <div class="menu-host"><button class="btn" id="btn-data" aria-haspopup="true" aria-expanded="false">Training set &#9662;</button></div>
   <div class="menu-host"><button class="btn" id="btn-fam" aria-haspopup="true" aria-expanded="false">Families &#9662;</button></div>
 
@@ -87,12 +87,15 @@
     <button data-v="harmonic" title="Harmonic mean, dominated by the lowest axis">Harm</button>
   </div>
 
+  <span class="grp-ctl" id="grp-value">
   <span class="lbl" title="What the cells print">Show</span>
   <div class="seg" id="seg-value" role="group" aria-label="Cell value">
     <button data-v="score" title="Normalised score in [0,1], 1 is perfect">Score</button>
     <button data-v="defect" title="Raw defect, the distance from the exact target">Defect</button>
   </div>
+  </span>
 
+  <span class="grp-ctl" id="grp-color">
   <span class="lbl" title="How cells are coloured">Colour</span>
   <div class="seg" id="seg-color" role="group" aria-label="Colour scale">
     <button data-v="score" title="Full 0 to 1 score range, as in the paper figure">Score</button>
@@ -100,6 +103,7 @@
     <button data-v="range" title="Column minimum to maximum">Range</button>
     <button data-v="off" title="No cell colouring">Off</button>
   </div>
+  </span>
 
   <span class="spacer"></span>
 
@@ -153,6 +157,10 @@
       <a href="https://pages.nist.gov/jarvis_leaderboard/" target="_blank" rel="noopener noreferrer">
         <b>JARVIS Leaderboard</b>
         <span>NIST leaderboard with a machine-learning force-field category.</span>
+      </a>
+      <a href="https://bench.matcalc.ai" target="_blank" rel="noopener noreferrer">
+        <b>MatCalc-Bench</b>
+        <span>Curated reference values for material properties from PBE, r2SCAN and experiment, with uniform procedures.</span>
       </a>
     </div>
   </section>

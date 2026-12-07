@@ -12,21 +12,35 @@
     "upet==0.2.1",
     "warp-lang==1.12.0"
   ],
-  "calculator": "upet.calculator.UPETCalculator(checkpoint_path=\"pet-mad-s-v1.5.0.ckpt\", device=\"cuda\")",
+  "calculator": "upet.calculator.UPETCalculator(checkpoint_path=\"pet-mad-s-v1.5.0.ckpt\", dtype=\"float64\", device=\"cuda\")",
   "imports": [
     "upet.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "PET-MAD small, v1.5.0 local checkpoint. Trained on the MAD dataset.",
-  "precision": "float32",
+  "notes": "PET-MAD small, v1.5.0 local checkpoint, run in float64. Trained on the MAD dataset.",
+  "precision": "float64",
   "python": "3.11",
   "find_links": [],
   "n_parameters_hint": null,
   "packages_no_deps": [],
-  "training_set": [],
-  "training_set_complete": false,
+  "training_set": [
+    "MAD"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "MAD is deliberately small and broad: it samples chemical and structural space rather than any one application domain.",
+  "training_heads": [],
+  "evaluated_head": "",
   "n_training_structures": null,
   "n_training_materials": null,
-  "datasets": [],
+  "datasets": [
+    {
+      "key": "MAD",
+      "label": "MAD",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2503.14118",
+      "notes": "Massive Atomic Diversity, the training set of PET-MAD (arXiv:2503.14118)."
+    }
+  ],
   "torch_index": "https://download.pytorch.org/whl/cu126"
 }

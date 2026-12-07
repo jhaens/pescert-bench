@@ -27,6 +27,9 @@
     "OMat24"
   ],
   "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
   "n_training_structures": 100824585,
   "n_training_materials": 3227606,
   "datasets": [

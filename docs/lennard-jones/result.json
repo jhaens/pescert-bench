@@ -6,10 +6,17 @@
     "family": "Analytic",
     "packages": [],
     "calculator": "pescert.reference.ElementLennardJones()",
-    "notes": "Analytic reference, not a trained model: Lennard-Jones with per-element sigma (minimum at 2 * covalent_radius) and epsilon (cohesive energy / 8.61, the LJ fcc lattice sum), force-smoothed between 0.66 rc and rc = 3 sigma.  Exactly conservative and E(3)-invariant by construction, so its scores are the suite's own numerical floor.",
+    "notes": "Analytic reference, not a trained model: Lennard-Jones with per-element sigma and epsilon, force-smoothed out to rc = 3 sigma. Exactly conservative and E(3)-invariant by construction, so its scores are the suite's own numerical floor.",
+    "imports": [
+      "pescert.reference"
+    ],
+    "python": "3.11",
     "precision": "float64",
     "training_set": [],
     "training_set_complete": true,
+    "training_set_note": "",
+    "training_heads": [],
+    "evaluated_head": "",
     "n_training_structures": null,
     "n_training_materials": null,
     "datasets": [],
@@ -18,29 +25,29 @@
     "n_modules_found": 0
   },
   "run": {
-    "started": "2026-09-10T10:52:04+00:00",
+    "started": "2026-12-04T13:17:22+00:00",
     "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
     "seed": 0,
     "budget_per_eval": null,
     "agg_method": "arithmetic",
     "evals": "all",
     "environment": {
-      "python": "3.11.16",
+      "python": "3.11.18",
       "torch": null,
       "torch_cuda": null,
       "cuda_available": null,
       "ase": "3.28.0",
       "pescert": "0.1.0",
-      "host": "488339925db6",
+      "host": "makalu178.rz.tu-ilmenau.de",
       "gpu": null
     },
     "calculator_class": "ElementLennardJones",
     "load_seconds": 0.0,
-    "suite_seconds": 168.3,
-    "wall_seconds": 168.3
+    "suite_seconds": 166.52,
+    "wall_seconds": 166.82
   },
   "aggregate": {
-    "overall": 0.9893939387652233,
+    "overall": 0.9893939387653552,
     "overall_method": "arithmetic",
     "sub_scores": {
       "conservativeness": 0.9996937518180218,
@@ -54,9 +61,9 @@
       "zero_modes": 0.99928502077346,
       "trimer": 0.9997886744075452,
       "reversibility": 0.9999999999909901,
-      "config_temperature": 0.9873243579431559,
-      "equipartition": 0.897580184550512,
-      "virial": 0.9713921927678623
+      "config_temperature": 0.9873243579432002,
+      "equipartition": 0.8975801845523911,
+      "virial": 0.9713921927677862
     },
     "gates": {
       "conservativeness": true,
@@ -72,7 +79,7 @@
     },
     "gates_passed": 10,
     "gates_total": 10,
-    "n_total_calls": 35522
+    "n_total_calls": 35518
   },
   "metadata": {
     "elements": [
@@ -88,18 +95,18 @@
       "S"
     ],
     "per_element_overall": {
-      "Li": 0.9930156967596682,
-      "Be": 0.9966738068262118,
-      "B": 0.9534830348187907,
+      "Li": 0.9930156967596678,
+      "Be": 0.9966738068262117,
+      "B": 0.9534830348187908,
       "C": 0.9899155572785858,
-      "Na": 0.9967723704680748,
+      "Na": 0.9967723704695419,
       "Mg": 0.9935813642086038,
-      "Al": 0.9934916537995045,
-      "Si": 0.9939813982713543,
-      "P": 0.9926585795447392,
-      "S": 0.9903659256766998
+      "Al": 0.9934916537995043,
+      "Si": 0.9939813982713545,
+      "P": 0.9926585795447391,
+      "S": 0.9903659256765523
     },
-    "mean_of_element_overalls": 0.9893939387652233,
+    "mean_of_element_overalls": 0.9893939387653552,
     "evals": [
       "conservativeness",
       "equivariance",
@@ -116,7 +123,7 @@
       "equipartition",
       "virial"
     ],
-    "n_total_calls": 35522
+    "n_total_calls": 35518
   },
   "results": [
     {
@@ -233,9 +240,9 @@
       "name": "config_temperature",
       "section": "Statistical mechanics",
       "target": 1.0,
-      "raw_defect": 0.01281018895283489,
-      "score": 0.9873243579431559,
-      "n_model_calls": 24844,
+      "raw_defect": 0.012810188952790402,
+      "score": 0.9873243579432002,
+      "n_model_calls": 24840,
       "gate": null,
       "crashed": {}
     },
@@ -243,8 +250,8 @@
       "name": "equipartition",
       "section": "Statistical mechanics",
       "target": 1.0,
-      "raw_defect": 0.13538147281725904,
-      "score": 0.897580184550512,
+      "raw_defect": 0.13538147281536594,
+      "score": 0.8975801845523911,
       "n_model_calls": 780,
       "gate": null,
       "crashed": {}
@@ -253,8 +260,8 @@
       "name": "virial",
       "section": "Statistical mechanics",
       "target": 1.0,
-      "raw_defect": 0.029197175026245314,
-      "score": 0.9713921927678623,
+      "raw_defect": 0.029197175026325805,
+      "score": 0.9713921927677862,
       "n_model_calls": 0,
       "gate": null,
       "crashed": {}
@@ -263,13 +270,13 @@
   "crashes": {},
   "status": "ok",
   "throughput": {
-    "atom_steps_per_s": 13443.3,
-    "atom_steps_per_s_stdev": 248.7,
-    "ms_per_step": 7.44,
+    "atom_steps_per_s": 25223.3,
+    "atom_steps_per_s_stdev": 587.5,
+    "ms_per_step": 3.966,
     "repeat_atom_steps_per_s": [
-      13668.0,
-      13485.8,
-      13176.0
+      25711.2,
+      25387.4,
+      24571.2
     ],
     "n_atoms": 100,
     "timed_steps": 100,
@@ -277,6 +284,23 @@
     "n_repeats": 3,
     "system": "NaCl rocksalt a=5.64 A, primitive x (5,5,2)",
     "integrator": "NVE velocity Verlet, 1.0 fs, 300.0 K init",
-    "status": "ok"
+    "status": "ok",
+    "device": "cpu",
+    "host": "makalu98.rz.tu-ilmenau.de",
+    "precision": "float64",
+    "env": "pb-analytic-3362cc62",
+    "omp_num_threads": "8",
+    "cpu_model": "AMD EPYC 9355 32-Core Processor",
+    "cpus_online": 64,
+    "loadavg_before": [
+      1.24,
+      1.47,
+      1.83
+    ],
+    "loadavg_after": [
+      1.24,
+      1.47,
+      1.83
+    ]
   }
 }

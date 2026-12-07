@@ -12,21 +12,145 @@
     "deepmd-kit[torch]@git+https://github.com/wanghan-iapcm/deepmd-kit@3eb005be526f199f5ef67667edc7a91cd5c77f7c",
     "e3nn==0.6.0"
   ],
-  "calculator": "deepmd.calculator.DP(model=\"/scratch5/joha4087/programs/dpa_models/dpa-2.4-7M.pt\", head=\"Omat24\")",
+  "calculator": "deepmd.calculator.DP(model=\"dpa-2.4-7M-f64.pt\", head=\"Omat24\")",
   "imports": [
     "deepmd.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "DPA-2.4, 7M parameters: the generation before DPA-3 (huggingface.co/deepmodelingcommunity/DPA-2.4-7M), \"Omat24\" head.",
+  "notes": "DPA-2.4, 7M parameters: the generation before DPA-3 (huggingface.co/deepmodelingcommunity/DPA-2.4-7M), \"Omat24\" head.  Evaluated in float64: dpa-f64/dpa-2.4-7M-f64.pt is this checkpoint with the precision in its model definition rewritten from float32 to float64 (weights unchanged, jobs_new_models/_diag/make_dpa_f64_ckpt.py), because deepmd takes its compute precision from the checkpoint and DP() has no dtype argument.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],
   "n_parameters_hint": null,
   "packages_no_deps": [],
-  "training_set": [],
-  "training_set_complete": false,
+  "training_set": [
+    "OMat24",
+    "MPtrj",
+    "Alex",
+    "OC20",
+    "OC22",
+    "ODAC23",
+    "SPICE",
+    "Transition1x",
+    "OpenLAM-internal"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "Multi-task checkpoint from the OpenLAM programme: one head per training corpus, read from the checkpoint's own state dict and listed in training_heads. The public corpora are named individually; the DeepModeling in-house heads are grouped under OpenLAM in-house.",
+  "training_heads": [
+    "Alex2D",
+    "Alloy_tongqi",
+    "Domains_Alloy",
+    "Domains_Anode",
+    "Domains_Cluster",
+    "Domains_Drug",
+    "Domains_FerroEle",
+    "Domains_SSE_PBE",
+    "Domains_SSE_PBESol",
+    "Domains_SemiCond",
+    "Domains_Transition1x",
+    "Electrolyte",
+    "H2O_H2O_DPLR",
+    "H2O_H2O_PBE0TS",
+    "H2O_H2O_PBE0TS_MD",
+    "H2O_H2O_PD",
+    "H2O_H2O_SCAN0",
+    "Hybrid_Perovskite",
+    "MP_traj_v024_alldata_mixu",
+    "Metals_AgAu_PBED3",
+    "Metals_AlMgCu",
+    "Metals_Cu",
+    "Metals_Sn",
+    "Metals_Ti",
+    "Metals_V",
+    "Metals_W",
+    "OC20M",
+    "OC22",
+    "ODAC23",
+    "Omat24",
+    "Organic_Reactions",
+    "Others_C12H26",
+    "Others_HfO2",
+    "Others_In2Se3",
+    "SPICE2",
+    "SSE_ABACUS",
+    "solvated_protein_fragments"
+  ],
+  "evaluated_head": "Omat24",
   "n_training_structures": null,
   "n_training_materials": null,
-  "datasets": [],
+  "datasets": [
+    {
+      "key": "OMat24",
+      "label": "OMat24",
+      "n_structures": 100824585,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#omat24-dataset",
+      "notes": "Open Materials 2024 (Meta FAIR): >100M structures from perturbing Alexandria structures."
+    },
+    {
+      "key": "MPtrj",
+      "label": "MPtrj",
+      "n_structures": 1580395,
+      "n_materials": 145923,
+      "url": "https://figshare.com/articles/dataset/23713842",
+      "notes": "Materials Project relaxation trajectories, cleaned and subsampled to about every 10th ionic step; created for CHGNet."
+    },
+    {
+      "key": "Alex",
+      "label": "Alexandria",
+      "n_structures": 30497628,
+      "n_materials": 3100000,
+      "url": "https://alexandria.icams.rub.de",
+      "notes": "DFT relaxation trajectories for ~3M materials (Schmidt et al.)."
+    },
+    {
+      "key": "OC20",
+      "label": "OC20",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2010.09990",
+      "notes": "Open Catalyst 2020 (Meta FAIR): DFT relaxations of adsorbates on catalyst surfaces, RPBE."
+    },
+    {
+      "key": "OC22",
+      "label": "OC22",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2206.08917",
+      "notes": "Open Catalyst 2022: oxide surfaces and adsorbates, total energies (PBE+U)."
+    },
+    {
+      "key": "ODAC23",
+      "label": "ODAC23",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2311.00341",
+      "notes": "Open Direct Air Capture 2023: CO2 and H2O adsorbed in metal-organic frameworks."
+    },
+    {
+      "key": "SPICE",
+      "label": "SPICE",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://github.com/openmm/spice-dataset",
+      "notes": "Small drug-like molecules, peptides and ion pairs at wB97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as the per-model note records."
+    },
+    {
+      "key": "Transition1x",
+      "label": "Transition1x",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://gitlab.com/matschreiner/Transition1x",
+      "notes": "Reaction-pathway geometries around transition states (wB97x/6-31G(d))."
+    },
+    {
+      "key": "OpenLAM-internal",
+      "label": "OpenLAM in-house",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://github.com/deepmodeling/deepmd-kit",
+      "notes": "Placeholder for the DeepModeling/OpenLAM domain corpora that the DPA multi-task checkpoints carry heads for. These are not public releases with citable counts; the exact head list is recorded per model in training_heads."
+    }
+  ],
   "torch_index": "https://download.pytorch.org/whl/cu126"
 }

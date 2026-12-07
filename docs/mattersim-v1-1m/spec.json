@@ -26,6 +26,9 @@
     "MatterSim"
   ],
   "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
   "n_training_structures": 17000000,
   "n_training_materials": null,
   "datasets": [

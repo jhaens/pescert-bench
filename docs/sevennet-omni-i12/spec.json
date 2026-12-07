@@ -22,13 +22,55 @@
   "n_parameters_hint": null,
   "packages_no_deps": [],
   "training_set": [
+    "OMat24",
+    "sAlex",
     "MPtrj",
-    "OMat24"
+    "OMol25",
+    "MatPES",
+    "OC20",
+    "OC22",
+    "SPICE",
+    "QCML",
+    "ODAC23",
+    "MAD"
   ],
-  "training_set_complete": false,
+  "training_set_complete": true,
+  "training_set_note": "Thirteen-modality multi-fidelity checkpoint; the modality map is read from the checkpoint itself (_modal_map). Evaluated on 'mpa', the MPtrj + sAlex PBE modality, so this row is that fidelity.",
+  "training_heads": [
+    "omat24",
+    "mpa",
+    "omol25_low",
+    "omol25_high",
+    "matpes_pbe",
+    "matpes_r2scan",
+    "mp_r2scan",
+    "oc20",
+    "oc22",
+    "spice",
+    "qcml",
+    "odac23",
+    "pet_mad"
+  ],
+  "evaluated_head": "mpa",
   "n_training_structures": null,
   "n_training_materials": null,
   "datasets": [
+    {
+      "key": "OMat24",
+      "label": "OMat24",
+      "n_structures": 100824585,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#omat24-dataset",
+      "notes": "Open Materials 2024 (Meta FAIR): >100M structures from perturbing Alexandria structures."
+    },
+    {
+      "key": "sAlex",
+      "label": "sAlex",
+      "n_structures": 10447765,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#salex-dataset",
+      "notes": "Alexandria subsampled by FAIR, filtered to remove prototype overlap with the Matbench Discovery WBM test set."
+    },
     {
       "key": "MPtrj",
       "label": "MPtrj",
@@ -38,12 +80,68 @@
       "notes": "Materials Project relaxation trajectories, cleaned and subsampled to about every 10th ionic step; created for CHGNet."
     },
     {
-      "key": "OMat24",
-      "label": "OMat24",
-      "n_structures": 100824585,
-      "n_materials": 3227606,
-      "url": "https://huggingface.co/datasets/fairchem/OMAT24#omat24-dataset",
-      "notes": "Open Materials 2024 (Meta FAIR): >100M structures from perturbing Alexandria structures."
+      "key": "OMol25",
+      "label": "OMol25",
+      "n_structures": 100000000,
+      "n_materials": 83000000,
+      "url": "https://huggingface.co/facebook/OMol25",
+      "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
+    },
+    {
+      "key": "MatPES",
+      "label": "MatPES",
+      "n_structures": 504811,
+      "n_materials": 281572,
+      "url": "https://matpes.ai",
+      "notes": "Materials Potential Energy Surface dataset (Materials Virtual Lab + Materials Project): single-point PBE DFT on periodic solids, near-complete periodic-table coverage (arXiv:2503.04070)."
+    },
+    {
+      "key": "OC20",
+      "label": "OC20",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2010.09990",
+      "notes": "Open Catalyst 2020 (Meta FAIR): DFT relaxations of adsorbates on catalyst surfaces, RPBE."
+    },
+    {
+      "key": "OC22",
+      "label": "OC22",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2206.08917",
+      "notes": "Open Catalyst 2022: oxide surfaces and adsorbates, total energies (PBE+U)."
+    },
+    {
+      "key": "SPICE",
+      "label": "SPICE",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://github.com/openmm/spice-dataset",
+      "notes": "Small drug-like molecules, peptides and ion pairs at wB97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as the per-model note records."
+    },
+    {
+      "key": "QCML",
+      "label": "QCML",
+      "n_structures": 33500000,
+      "n_materials": null,
+      "url": "https://doi.org/10.1038/s41597-025-04720-7",
+      "notes": "Quantum chemistry reference data for molecules of up to 8 heavy atoms, across much of the periodic table and several electronic states. 33.5M DFT entries alongside 14.7B semi-empirical ones; the DFT count is the one recorded here."
+    },
+    {
+      "key": "ODAC23",
+      "label": "ODAC23",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2311.00341",
+      "notes": "Open Direct Air Capture 2023: CO2 and H2O adsorbed in metal-organic frameworks."
+    },
+    {
+      "key": "MAD",
+      "label": "MAD",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2503.14118",
+      "notes": "Massive Atomic Diversity, the training set of PET-MAD (arXiv:2503.14118)."
     }
   ],
   "torch_index": "https://download.pytorch.org/whl/cu126"

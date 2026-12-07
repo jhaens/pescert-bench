@@ -1,0 +1,66 @@
+{
+  "slug": "ilmlip-xl-oam-mpa",
+  "label": "ILMlip-XL-OAM-mpa",
+  "family": "ILMlip",
+  "packages": [
+    "numpy==2.5.5",
+    "vesin==0.6.2"
+  ],
+  "requirements": [
+    "torch==2.14.1",
+    "ase==3.28.0",
+    "numpy==2.5.5",
+    "vesin==0.6.2"
+  ],
+  "calculator": "ilmlip.cpu.CpuCalculator(\"OAM-XL-mpa.pt\", dtype=\"float64\", n_threads=8)",
+  "imports": [
+    "ilmlip.cpu"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "ILMlip XL, a multi-ACE message-passing potential (6.95M parameters). Pre-trained on OMat24, sAlex and MPtrj, then fine-tuned on MPtrj and sAlex. Evaluated in float64.",
+  "precision": "float64",
+  "python": "3.12",
+  "find_links": [],
+  "n_parameters_hint": 6953980,
+  "packages_no_deps": [
+    "ilmlip==1.0.0"
+  ],
+  "training_set": [
+    "OMat24",
+    "sAlex",
+    "MPtrj"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": 112852745,
+  "n_training_materials": 6601135,
+  "datasets": [
+    {
+      "key": "OMat24",
+      "label": "OMat24",
+      "n_structures": 100824585,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#omat24-dataset",
+      "notes": "Open Materials 2024 (Meta FAIR): >100M structures from perturbing Alexandria structures."
+    },
+    {
+      "key": "sAlex",
+      "label": "sAlex",
+      "n_structures": 10447765,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#salex-dataset",
+      "notes": "Alexandria subsampled by FAIR, filtered to remove prototype overlap with the Matbench Discovery WBM test set."
+    },
+    {
+      "key": "MPtrj",
+      "label": "MPtrj",
+      "n_structures": 1580395,
+      "n_materials": 145923,
+      "url": "https://figshare.com/articles/dataset/23713842",
+      "notes": "Materials Project relaxation trajectories, cleaned and subsampled to about every 10th ionic step; created for CHGNet."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cpu"
+}

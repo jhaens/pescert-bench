@@ -8,7 +8,7 @@
     "torch-geometric==2.8.0",
     "scipy",
     "numpy",
-    "openequivariance>=0.6.8"
+    "openequivariance==0.7.0"
   ],
   "requirements": [
     "torch==2.7.1",
@@ -18,14 +18,14 @@
     "torch-geometric==2.8.0",
     "scipy",
     "numpy",
-    "openequivariance>=0.6.8"
+    "openequivariance==0.7.0"
   ],
   "calculator": "prophet.KairosCalculator(model_path=\"prophet-oame-mbd.pt\", device=\"cuda\")",
   "imports": [
     "prophet"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Prophet-V1-MBD, the Matbench Discovery submission checkpoint (F1 0.9275, kappa_SRME 0.0648): 62.3M parameters, 10 layers, lmax 4, nested cutoffs 3/7 A, thermal-conductivity fine-tuned.  Multi-Cutoff Spectral Decomposition recombines nested cutoff scales linearly, which the report claims keeps E(3) equivariance exact and the energy twice continuously differentiable -- the equivariance and conservativity probes test exactly that claim.  Weights are CC-BY-4.0 and ungated; the checkpoint is staged by hand next to the others because KairosCalculator takes a filesystem path, not a hub id (hf download kairosmaterial/prophet prophet-oame-mbd.pt).  The magnetic sibling Prophet-V1-Mag ships in the same package behind prophet_spin.SpinCalculator and is not certified here: it needs an explicit magnetic state as input.",
+  "notes": "Matbench Discovery submission checkpoint (F1 0.9275, kappa_SRME 0.0648): 62.3M parameters, 10 layers, lmax 4, nested 3/7 A cutoffs.  Its Multi-Cutoff Spectral Decomposition is claimed to keep E(3) equivariance exact and the energy twice differentiable -- which these probes test directly.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],
