@@ -92,10 +92,10 @@ function combine(scores, method) {
 /* ------------------------------------------------------------------ colours */
 
 const SECTION_RAMP = {
-  "Symmetry & invariance": { base: '#2563eb', stops: ['#0b1d3a', '#2563eb', '#7dd3fc'] },
-  "Self-consistency":      { base: '#ea580c', stops: ['#2a1406', '#ea580c', '#fdba74'] },
-  "Statistical mechanics": { base: '#059669', stops: ['#062a22', '#059669', '#6ee7b7'] },
-  "Regularity":            { base: '#7c3aed', stops: ['#1d0b3a', '#7c3aed', '#d8b4fe'] }
+  "Symmetry & invariance": { base: '#2F6DB0', light: ['#f0f1f2', '#2f6db0'], dark: ['#24262a', '#2f6db0'] },
+  "Self-consistency": { base: '#E07B1A', light: ['#f3f0ef', '#e07b1a'], dark: ['#2b2422', '#e07b1a'] },
+  "Statistical mechanics": { base: '#2E9E6B', light: ['#ebf3ee', '#2e9e6b'], dark: ['#222724', '#2e9e6b'] },
+  "Regularity": { base: '#8158C4', light: ['#f1f0f2', '#8158c4'], dark: ['#27252c', '#8158c4'] }
 };
 
 const PLASMA = [
@@ -126,11 +126,11 @@ function sectionOf(probeName) {
   return (PROBES.find((p) => p.name === probeName) || {}).section;
 }
 
-/* colour stops for a section, low score first; deep -> vivid -> light, same in both themes */
+/* same ramps as the paper figure: light (low score) -> section colour (high score) */
 function rampFor(section) {
-  const r = SECTION_RAMP[section];
-  const stops = r ? r.stops : (isDark() ? DEFAULT_RAMP.dark : DEFAULT_RAMP.light);
-  return stops.map(hexRGB);
+  const r = SECTION_RAMP[section] || DEFAULT_RAMP;
+  const pair = isDark() ? (r.dark || DEFAULT_RAMP.dark) : (r.light || DEFAULT_RAMP.light);
+  return [hexRGB(pair[0]), hexRGB(pair[1])];
 }
 
 function plasmaAt(t) {
@@ -141,27 +141,17 @@ function plasmaAt(t) {
   return lerp3(a, hexRGB(PLASMA[i + 1]), t - i);
 }
 
-/* WCAG relative luminance of [r, g, b] */
-function relLum([r, g, b]) {
-  const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
-  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-}
-
 function cellColor(t, key) {
   if (!isNum(t)) return null;
   let c;
   if (key === 'overall') {
     c = plasmaAt(t);
   } else {
-    const stops = rampFor(sectionOf(key));
-    const x = clamp(t, 0, 1) * (stops.length - 1), i = Math.min(Math.floor(x), stops.length - 2);
-    c = lerp3(stops[i], stops[i + 1], x - i);
+    const [lo, hi] = rampFor(sectionOf(key));
+    c = lerp3(lo, hi, clamp(t, 0, 1));
   }
-  /* text colour: whichever of the two gives the higher contrast ratio */
-  const L = relLum(c), dark = relLum(hexRGB('#0d1117')), light = relLum(hexRGB('#f0f3f6'));
-  const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-  const fg = ratio(L, dark) >= ratio(L, light) ? '#0d1117' : '#f0f3f6';
-  return { bg: `rgb(${c[0]},${c[1]},${c[2]})`, fg };
+  const lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+  return { bg: `rgb(${c[0]},${c[1]},${c[2]})`, fg: lum > 0.6 ? '#0d1117' : '#f0f3f6' };
 }
 
 function barColor(t, key) {
