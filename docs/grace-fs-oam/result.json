@@ -8,7 +8,7 @@
       "tensorpotential==0.6.1"
     ],
     "calculator": "tensorpotential.calculator.grace_fm(\"GRACE-FS-OAM\")",
-    "notes": "The message-passing-free (local) GRACE: same corpus as GRACE-1L/2L-OAM with a strictly semi-local descriptor, so the 1L/2L/3L series gains its zero-layer end.",
+    "notes": "GRACE-FS, the local GRACE without message passing (82k parameters), trained on OMat24, sAlex and MPtrj. The zero-layer end of the GRACE series.",
     "imports": [
       "tensorpotential.calculator"
     ],

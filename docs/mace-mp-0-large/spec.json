@@ -17,7 +17,7 @@
     "mace.calculators"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "MACE-MP-0 large (L2).",
+  "notes": "MACE-MP-0 large (15.8M parameters), an equivariant message-passing potential trained on MPtrj, with 4.5 \u00c5 cutoff. Conservative forces and stress.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],

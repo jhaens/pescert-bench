@@ -17,7 +17,7 @@
     "mace.calculators"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Trained on OMat24.",
+  "notes": "MACE-OMAT-0 medium (9.06M parameters), an equivariant message-passing potential trained on OMat24. Conservative forces and stress.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],

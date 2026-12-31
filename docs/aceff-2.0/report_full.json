@@ -1,0 +1,447 @@
+{
+  "metadata": {
+    "elements": [
+      "B",
+      "C",
+      "Si",
+      "P",
+      "S"
+    ],
+    "per_element_overall": {
+      "B": 0.42529446584737207,
+      "C": 0.38214431395346327,
+      "Si": 0.7840873018915665,
+      "P": 0.6846176105467958,
+      "S": 0.8027498021338303
+    },
+    "mean_of_element_overalls": 0.6157786988746057,
+    "evals": [
+      "conservativeness",
+      "equivariance",
+      "smoothness",
+      "stress_consistency",
+      "parity",
+      "representation",
+      "cross_maxwell",
+      "betti",
+      "zero_modes",
+      "trimer",
+      "reversibility",
+      "config_temperature",
+      "equipartition",
+      "virial"
+    ],
+    "n_total_calls": 16751
+  },
+  "results": [
+    {
+      "name": "conservativeness",
+      "target": 0.0,
+      "raw_defect": 0.008433320958439367,
+      "score": 0.8715015580483222,
+      "n_model_calls": 45,
+      "details": {
+        "per_element": {
+          "B": 0.4965533517193783,
+          "C": 0.9196349569478717,
+          "Si": 0.9788788728782731,
+          "P": 0.9664910505596687,
+          "S": 0.9959495581364194
+        },
+        "per_element_defect": {
+          "B": 0.03500321728208493,
+          "C": 0.004188923680282125,
+          "Si": 0.0010673684730202026,
+          "P": 0.0017041620007416825,
+          "S": 0.00020293335606789143
+        },
+        "crashed": {}
+      },
+      "gate": true
+    },
+    {
+      "name": "equivariance",
+      "target": 0.0,
+      "raw_defect": 0.12976963605804798,
+      "score": 0.8838006828726162,
+      "n_model_calls": 45,
+      "details": {
+        "per_element": {
+          "B": 0.8289691891873324,
+          "C": 0.7206906736243571,
+          "Si": 0.944823320078735,
+          "P": 0.9567870026549801,
+          "S": 0.9677332288176768
+        },
+        "per_element_defect": {
+          "B": 0.18757229077717114,
+          "C": 0.3275452578537236,
+          "Si": 0.05675733184777771,
+          "P": 0.04417448005970359,
+          "S": 0.032798819751863766
+        },
+        "crashed": {}
+      },
+      "gate": true
+    },
+    {
+      "name": "smoothness",
+      "target": 0.0,
+      "raw_defect": 0.10128340687525288,
+      "score": 0.9149632787604197,
+      "n_model_calls": 405,
+      "details": {
+        "per_element": {
+          "B": 1.0,
+          "C": 0.6522281114924362,
+          "Si": 0.9498099138344734,
+          "P": 0.9986346902829332,
+          "S": 0.974143678192256
+        },
+        "per_element_defect": {
+          "B": 0.0,
+          "C": 0.42736091399150755,
+          "Si": 0.051493405108919754,
+          "P": 0.001366242601592793,
+          "S": 0.026196472674244298
+        },
+        "crashed": {}
+      },
+      "gate": null
+    },
+    {
+      "name": "stress_consistency",
+      "target": 0.0,
+      "raw_defect": null,
+      "score": null,
+      "n_model_calls": 5,
+      "details": {
+        "per_element": {
+          "B": null,
+          "C": null,
+          "Si": null,
+          "P": null,
+          "S": null
+        },
+        "per_element_defect": {
+          "B": null,
+          "C": null,
+          "Si": null,
+          "P": null,
+          "S": null
+        },
+        "crashed": {},
+        "skipped": true,
+        "message": "model does not expose a stress",
+        "skipped_elements": [
+          "B",
+          "C",
+          "Si",
+          "P",
+          "S"
+        ]
+      },
+      "gate": null
+    },
+    {
+      "name": "parity",
+      "target": 0.0,
+      "raw_defect": null,
+      "score": null,
+      "n_model_calls": 5,
+      "details": {
+        "per_element": {
+          "B": null,
+          "C": null,
+          "Si": null,
+          "P": null,
+          "S": null
+        },
+        "per_element_defect": {
+          "B": null,
+          "C": null,
+          "Si": null,
+          "P": null,
+          "S": null
+        },
+        "crashed": {},
+        "skipped": true,
+        "message": "model does not expose a stress",
+        "skipped_elements": [
+          "B",
+          "C",
+          "Si",
+          "P",
+          "S"
+        ]
+      },
+      "gate": null
+    },
+    {
+      "name": "representation",
+      "target": 0.0,
+      "raw_defect": 0.05044935484317116,
+      "score": 0.95090853621779,
+      "n_model_calls": 100,
+      "details": {
+        "per_element": {
+          "B": 0.9517014375490677,
+          "C": 0.9470896807018138,
+          "Si": 0.9268497469419026,
+          "P": 0.9692604523976494,
+          "S": 0.959641363498517
+        },
+        "per_element_defect": {
+          "B": 0.04950390939844699,
+          "C": 0.05436149048907887,
+          "Si": 0.07596381183733704,
+          "P": 0.031221918483416936,
+          "S": 0.041195644007575985
+        },
+        "crashed": {}
+      },
+      "gate": true
+    },
+    {
+      "name": "cross_maxwell",
+      "target": 0.0,
+      "raw_defect": null,
+      "score": null,
+      "n_model_calls": 5,
+      "details": {
+        "per_element": {
+          "B": null,
+          "C": null,
+          "Si": null,
+          "P": null,
+          "S": null
+        },
+        "per_element_defect": {
+          "B": null,
+          "C": null,
+          "Si": null,
+          "P": null,
+          "S": null
+        },
+        "crashed": {},
+        "skipped": true,
+        "message": "model does not expose a stress",
+        "skipped_elements": [
+          "B",
+          "C",
+          "Si",
+          "P",
+          "S"
+        ]
+      },
+      "gate": null
+    },
+    {
+      "name": "betti",
+      "target": 0.0,
+      "raw_defect": 0.013125722472194887,
+      "score": 0.6798705049663163,
+      "n_model_calls": 240,
+      "details": {
+        "per_element": {
+          "B": 0.31323775473330034,
+          "C": 0.1247104061991698,
+          "Si": 0.9874864635508667,
+          "P": 0.981489671221834,
+          "S": 0.9924282291264104
+        },
+        "per_element_defect": {
+          "B": 0.023215855540099778,
+          "C": 0.041635219598096795,
+          "Si": 0.0002518498019480706,
+          "P": 0.000373675775664208,
+          "S": 0.00015201164516558062
+        },
+        "crashed": {}
+      },
+      "gate": true
+    },
+    {
+      "name": "zero_modes",
+      "target": 0.0,
+      "raw_defect": 0.001386521464009602,
+      "score": 0.009852799555929262,
+      "n_model_calls": 1158,
+      "details": {
+        "per_element": {
+          "B": 7.891259388468776e-07,
+          "C": 2.3199307923915062e-07,
+          "Si": 4.41940880367586e-05,
+          "P": 4.4575878899356945e-05,
+          "S": 0.04917420669369211
+        },
+        "per_element_defect": {
+          "B": 0.00026169955263909746,
+          "C": 0.006382791482953902,
+          "Si": 0.0001345976632553104,
+          "P": 9.158838546769017e-05,
+          "S": 6.193023573201038e-05
+        },
+        "crashed": {}
+      },
+      "gate": false
+    },
+    {
+      "name": "trimer",
+      "target": 0.0,
+      "raw_defect": 235.6403865652848,
+      "score": 0.022954995861732237,
+      "n_model_calls": 570,
+      "details": {
+        "per_element": {
+          "B": 5.918890961069957e-06,
+          "C": 0.030657338270525157,
+          "Si": 0.08133043924177367,
+          "P": 0.002781282905401283,
+          "S": 0.0
+        },
+        "per_element_defect": {
+          "B": 23.990004388455848,
+          "C": 2.9506683110520373,
+          "Si": 1.0184698521661695,
+          "P": 2.385077535466113,
+          "S": 1147.857712739284
+        },
+        "crashed": {}
+      },
+      "gate": false
+    },
+    {
+      "name": "reversibility",
+      "target": 0.0,
+      "raw_defect": 0.001234533187741707,
+      "score": 0.6352746141962486,
+      "n_model_calls": 1005,
+      "details": {
+        "per_element": {
+          "B": 0.16658601618725036,
+          "C": 0.012554793239573522,
+          "Si": 0.9981539715789868,
+          "P": 0.9993450819990978,
+          "S": 0.9997332079763347
+        },
+        "per_element_defect": {
+          "B": 0.0017922434892233342,
+          "C": 0.00437765275488147,
+          "Si": 1.8477344313645545e-06,
+          "P": 6.551325533774627e-07,
+          "S": 2.6682761898843234e-07
+        },
+        "crashed": {}
+      },
+      "gate": true
+    },
+    {
+      "name": "config_temperature",
+      "target": 1.0,
+      "raw_defect": 0.8037699060859504,
+      "score": 0.6299271668041172,
+      "n_model_calls": 12778,
+      "details": {
+        "per_element": {
+          "B": 0.17026432370621292,
+          "C": 0.12228940843204372,
+          "Si": 0.9333488745015812,
+          "P": 0.9797639637278,
+          "S": 0.943969263652948
+        },
+        "per_element_defect": {
+          "B": 1.7704032041217026,
+          "C": 2.1013648432114507,
+          "Si": 0.06897622037388784,
+          "P": 0.02044358966632276,
+          "S": 0.05766167305638836
+        },
+        "crashed": {}
+      },
+      "gate": null
+    },
+    {
+      "name": "equipartition",
+      "target": 1.0,
+      "raw_defect": 2167.045613488337,
+      "score": 0.3621357658892581,
+      "n_model_calls": 390,
+      "details": {
+        "per_element": {
+          "B": 0.0,
+          "C": 0.0,
+          "Si": 0.8569623701828961,
+          "P": 0.0024200066482615796,
+          "S": 0.9512964526151327
+        },
+        "per_element_defect": {
+          "B": 832.3326944585078,
+          "C": 9996.667097183694,
+          "Si": 0.15436127011979206,
+          "P": 6.023984991601787,
+          "S": 0.04992953776318876
+        },
+        "crashed": {}
+      },
+      "gate": null
+    },
+    {
+      "name": "virial",
+      "target": 1.0,
+      "raw_defect": 0.22266810387580005,
+      "score": 0.8123757844479119,
+      "n_model_calls": 0,
+      "details": {
+        "per_element": {
+          "B": 0.7509203432216506,
+          "C": 0.6737318525872257,
+          "Si": 0.9672721539297069,
+          "P": 0.6737759377382295,
+          "S": 0.9961786347627466
+        },
+        "per_element_defect": {
+          "B": 0.28645570045788293,
+          "C": 0.39492309205715415,
+          "Si": 0.03327538162689225,
+          "P": 0.39485765992928656,
+          "S": 0.003828685307784352
+        },
+        "crashed": {}
+      },
+      "gate": null
+    }
+  ],
+  "aggregate": {
+    "overall": 0.6157786988746057,
+    "overall_method": "arithmetic",
+    "sub_scores": {
+      "conservativeness": 0.8715015580483222,
+      "equivariance": 0.8838006828726162,
+      "smoothness": 0.9149632787604197,
+      "stress_consistency": null,
+      "parity": null,
+      "representation": 0.95090853621779,
+      "cross_maxwell": null,
+      "betti": 0.6798705049663163,
+      "zero_modes": 0.009852799555929262,
+      "trimer": 0.022954995861732237,
+      "reversibility": 0.6352746141962486,
+      "config_temperature": 0.6299271668041172,
+      "equipartition": 0.3621357658892581,
+      "virial": 0.8123757844479119
+    },
+    "gates": {
+      "conservativeness": true,
+      "equivariance": true,
+      "representation": true,
+      "betti": true,
+      "zero_modes": false,
+      "trimer": false,
+      "reversibility": true
+    },
+    "gates_passed": 5,
+    "gates_total": 7,
+    "n_total_calls": 16751
+  }
+}

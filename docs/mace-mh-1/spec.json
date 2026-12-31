@@ -17,7 +17,7 @@
     "mace.calculators"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "MACE multi-head foundation model, rev 1.  Evaluated on the omat_pbe head; the checkpoint also carries matpes_r2scan, mp_pbe_refit_add, spice_wB97M, oc20_usemppbe and omol heads.",
+  "notes": "MACE-MH-1 (6.4M parameters), a multi-head foundation model. The OMat24 PBE head is evaluated; other heads cover MatPES, MP, SPICE, OC20 and OMol.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],
@@ -32,7 +32,7 @@
     "OMol25"
   ],
   "training_set_complete": true,
-  "training_set_note": "Multi-head foundation checkpoint: one head per corpus. This row is the omat_pbe head evaluated on elemental solids, not the checkpoint as a whole.",
+  "training_set_note": "Multi-head foundation model with one head per dataset. This row is the OMat24 PBE head evaluated on elemental solids, not the model as a whole. The structure count (about 107 million) is a rounded sum of the per-dataset sizes in the MACE-MH paper and model card (arXiv:2510.25380), with the OMat24 replay subset not counted twice.",
   "training_heads": [
     "omat_pbe",
     "matpes_r2scan",
@@ -75,12 +75,12 @@
       "n_structures": null,
       "n_materials": null,
       "url": "https://github.com/openmm/spice-dataset",
-      "notes": "Small drug-like molecules, peptides and ion pairs at wB97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as the per-model note records."
+      "notes": "Small drug-like molecules, peptides and ion pairs at \u03c9B97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as noted per model."
     },
     {
       "key": "OC20",
       "label": "OC20",
-      "n_structures": null,
+      "n_structures": 133934018,
       "n_materials": null,
       "url": "https://arxiv.org/abs/2010.09990",
       "notes": "Open Catalyst 2020 (Meta FAIR): DFT relaxations of adsorbates on catalyst surfaces, RPBE."
@@ -91,7 +91,7 @@
       "n_structures": 100000000,
       "n_materials": 83000000,
       "url": "https://huggingface.co/facebook/OMol25",
-      "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
+      "notes": "Open Molecules 2025 (Meta FAIR), \u03c9B97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so the structure count is a lower bound."
     }
   ],
   "torch_index": "https://download.pytorch.org/whl/cu126"

@@ -8,7 +8,7 @@
       "deepmd-kit[torch]==3.2.0"
     ],
     "calculator": "deepmd.calculator.DP(model=\"DPA4-Plus-OMat24-v20260805-f64.pt\")",
-    "notes": "DPA-4 / SeZM Plus on OMat24: 8.85M parameters, SO(3)-equivariant and conservative -- the message-passing counterpart of the DPA-4C rows.  Evaluated in float64: dpa-f64/DPA4-Plus-OMat24-v20260805-f64.pt is this checkpoint with the precision in its model definition rewritten from float32 to float64 (weights unchanged, jobs_new_models/_diag/make_dpa_f64_ckpt.py), because deepmd takes its compute precision from the checkpoint and DP() has no dtype argument.",
+    "notes": "DPA-4 Plus (8.85M parameters), an SO(3)-equivariant conservative message-passing potential trained on OMat24. Evaluated in float64.",
     "imports": [
       "deepmd.calculator"
     ],
@@ -18,7 +18,7 @@
       "OMat24"
     ],
     "training_set_complete": true,
-    "training_set_note": "OMat24 only (100,568,576 frames as released here, against the 100,824,585 recorded for the corpus in DATASETS).",
+    "training_set_note": "OMat24 only (100,568,576 frames as released here, against 100,824,585 recorded for the dataset).",
     "training_heads": [],
     "evaluated_head": "",
     "n_training_structures": 100824585,

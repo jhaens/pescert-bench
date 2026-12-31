@@ -8,7 +8,7 @@
       "sevenn==0.12.1"
     ],
     "calculator": "sevenn.calculator.SevenNetCalculator(model=\"7net-omni-i12\", modal=\"mpa\", device=\"cuda\")",
-    "notes": "Multi-fidelity Omni checkpoint, i12 variant, evaluated on the mpa modality.",
+    "notes": "SevenNet-Omni i12, a multi-fidelity equivariant potential (55M parameters) with 13 training modes. Evaluated in its MPtrj and sAlex (mpa) mode.",
     "imports": [
       "sevenn.calculator"
     ],
@@ -28,7 +28,7 @@
       "MAD"
     ],
     "training_set_complete": true,
-    "training_set_note": "Thirteen-modality multi-fidelity checkpoint; the modality map is read from the checkpoint itself (_modal_map). Evaluated on 'mpa', the MPtrj + sAlex PBE modality, so this row is that fidelity.",
+    "training_set_note": "Multi-fidelity model with thirteen training modes. Evaluated in the MPtrj and sAlex PBE (mpa) mode, so this row is that fidelity.",
     "training_heads": [
       "omat24",
       "mpa",
@@ -78,7 +78,7 @@
         "n_structures": 100000000,
         "n_materials": 83000000,
         "url": "https://huggingface.co/facebook/OMol25",
-        "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
+        "notes": "Open Molecules 2025 (Meta FAIR), \u03c9B97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so the structure count is a lower bound."
       },
       {
         "key": "MatPES",
@@ -91,7 +91,7 @@
       {
         "key": "OC20",
         "label": "OC20",
-        "n_structures": null,
+        "n_structures": 133934018,
         "n_materials": null,
         "url": "https://arxiv.org/abs/2010.09990",
         "notes": "Open Catalyst 2020 (Meta FAIR): DFT relaxations of adsorbates on catalyst surfaces, RPBE."
@@ -99,7 +99,7 @@
       {
         "key": "OC22",
         "label": "OC22",
-        "n_structures": null,
+        "n_structures": 9854504,
         "n_materials": null,
         "url": "https://arxiv.org/abs/2206.08917",
         "notes": "Open Catalyst 2022: oxide surfaces and adsorbates, total energies (PBE+U)."
@@ -110,7 +110,7 @@
         "n_structures": null,
         "n_materials": null,
         "url": "https://github.com/openmm/spice-dataset",
-        "notes": "Small drug-like molecules, peptides and ion pairs at wB97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as the per-model note records."
+        "notes": "Small drug-like molecules, peptides and ion pairs at \u03c9B97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as noted per model."
       },
       {
         "key": "QCML",
@@ -123,7 +123,7 @@
       {
         "key": "ODAC23",
         "label": "ODAC23",
-        "n_structures": null,
+        "n_structures": 38983748,
         "n_materials": null,
         "url": "https://arxiv.org/abs/2311.00341",
         "notes": "Open Direct Air Capture 2023: CO2 and H2O adsorbed in metal-organic frameworks."
@@ -131,7 +131,7 @@
       {
         "key": "MAD",
         "label": "MAD",
-        "n_structures": null,
+        "n_structures": 95595,
         "n_materials": null,
         "url": "https://arxiv.org/abs/2503.14118",
         "notes": "Massive Atomic Diversity, the training set of PET-MAD (arXiv:2503.14118)."

@@ -10,7 +10,7 @@
       "scipy<1.15"
     ],
     "calculator": "fairchem.core.OCPCalculator(checkpoint_path=\"eqV2_31M_omat_mp_salex.pt\", cpu=False)",
-    "notes": "The OAM-trained 31M eqV2, matching the other OAM models.",
+    "notes": "EquiformerV2 (31M parameters) trained on OMat24, sAlex and MPtrj, matching the other OAM models. Forces and stress come from direct heads.",
     "imports": [
       "fairchem.core"
     ],

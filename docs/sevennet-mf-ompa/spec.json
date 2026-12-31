@@ -15,7 +15,7 @@
     "sevenn.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Multi-fidelity SevenNet trained jointly on OMat24, sAlex and MPtrj; evaluated in the \"mpa\" modality.",
+  "notes": "Multi-fidelity SevenNet (26M parameters) trained jointly on OMat24, sAlex and MPtrj. Evaluated in its MPtrj and sAlex (mpa) mode.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],
@@ -27,7 +27,7 @@
     "MPtrj"
   ],
   "training_set_complete": true,
-  "training_set_note": "Evaluated on the 'mpa' modality (MPtrj + sAlex, PBE) of the multi-fidelity OMat24/sAlex/MPtrj checkpoint.",
+  "training_set_note": "Multi-fidelity model trained on OMat24, sAlex and MPtrj, evaluated in the MPtrj and sAlex PBE (mpa) mode.",
   "training_heads": [],
   "evaluated_head": "mpa",
   "n_training_structures": 112852745,

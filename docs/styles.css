@@ -364,6 +364,8 @@ th .info {
   cursor: help; flex: none; font-weight: 700;
 }
 th .info:hover { background: var(--accent-soft); color: var(--accent); }
+td .mrow .info, .rank[data-pop] { cursor: help; }
+td .mrow .info { color: var(--fg-muted); font-weight: 700; margin-left: -4px; }
 
 .mrow { display: flex; align-items: center; gap: 7px; padding: 4px 10px; min-width: 0; }
 .mname { font-weight: 560; cursor: pointer; border-bottom: 1px dotted var(--border-strong); }

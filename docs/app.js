@@ -163,7 +163,9 @@ const FAM_COLORS = [
   '#4c78a8', '#f58518', '#54a24b', '#e45756', '#72b7b2', '#b279a2',
   '#ff9da6', '#9d755d', '#bab0ac', '#8c6bb1', '#2f8f9d', '#d4a017',
   '#6a8f3c', '#c3553b', '#7f7fd5', '#3d9970', '#aa6f73', '#556270',
-  '#e07b39', '#4f6d7a', '#8d6a9f'
+  '#e07b39', '#4f6d7a', '#8d6a9f', '#1f4e79', '#a3475f', '#7a9e3f',
+  '#5b4b9a', '#c98f5a', '#2e7d5b', '#d16ba5', '#6b7f99', '#8f7a1f',
+  '#3aa0d1', '#944f2e', '#a0a83c', '#b04ec2', '#4b8b8b', '#7b3f5e'
 ];
 const famColor = (fam) => FAM_COLORS[FAMILIES.indexOf(fam) % FAM_COLORS.length];
 
@@ -194,6 +196,10 @@ const S = {
 let DATA, LINKS, PROBEDOC, LEX;
 let PROBES = [], SECTIONS = [], MODELS = [], FAMILIES = [], DATASET_KEYS = [];
 let VIEW = [];               // the rows currently rendered, in order
+let ELEMENTS = '';           // the full probe element set (the longest any model reports)
+const elementList = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
+const PARTIAL = '\u2020';
+const partialNote = (m) => `scored only on ${m.elements}; compared over fewer elements than the other rows`;
 
 /* display abbreviations; the full value stays in tooltips, cards and the CSV */
 const CONS_SHORT = { conservative: 'cons.', direct: 'dir.' };
@@ -379,12 +385,17 @@ function prepare() {
   FAMILIES = Array.from(new Set(MODELS.map((m) => m.family))).sort();
   DATASET_KEYS = Object.keys(DATA.datasets || {});
 
+  ELEMENTS = MODELS.reduce((a, m) => (elementList(m.elements).length > elementList(a).length ? m.elements : a), '');
+
   for (const m of MODELS) {
     m._calls = Object.values(m.calls || {}).reduce((a, b) => a + (b || 0), 0);
     m._ds = new Set(m.training_set || []);
     m._crashed = new Set(Object.keys(m.crashes || {}));
     m._skipped = m.skipped || {};   // {probe: why the probe does not apply}
     m._reference = m.family === 'Analytic';
+    const n = elementList(m.elements).length;
+    m._partial = !m._reference && n > 0 && n < elementList(ELEMENTS).length;
+    m._unranked = m._reference;   // takes no rank number; † rows are ranked like any other
     m._lex = (LEX.models || {})[m.slug] || {};
     m._hay = [m.label, m.slug, m.family, (m.training_set || []).join(' '), m.precision,
       ...LEX_COLS.filter((c) => !c.num).map((c) => lexFull(m, c.f))]
@@ -442,7 +453,7 @@ function buildView() {
     return { m, overall: o[S.mean], overalls: o };
   });
 
-  const byOverall = rows.filter((r) => !r.m._reference)
+  const byOverall = rows.filter((r) => !r.m._unranked)
     .sort((a, b) => (b.overall - a.overall) || a.m.label.localeCompare(b.m.label));
   byOverall.forEach((r, i) => { r.rank = i + 1; });
 
@@ -651,7 +662,8 @@ function renderTable() {
 
     tds += `<td class="sticky-l c-model"><div class="mrow">
       <button class="pin${pinned ? ' on' : ''}" data-pin="${esc(m.slug)}" title="${pinned ? 'Unpin' : 'Pin to the top'}">${pinned ? '★' : '☆'}</button>
-      <span class="mname" data-model="${esc(m.slug)}">${esc(m.label)}</span>
+      <span class="mname" data-model="${esc(m.slug)}">${esc(m.label)}</span>${m._partial
+        ? `<span class="info" data-pop="partial" title="${esc(partialNote(m))}">${PARTIAL}</span>` : ''}
       ${badges.join('')}
       </div></td>`;
 
@@ -668,6 +680,7 @@ function renderTable() {
       ${rows.length} of ${MODELS.length} models &middot; ${activeProbes().length} of ${PROBES.length} probes
       &middot; overall = <b>${esc(S.mean)}</b> mean of the enabled probes
       ${S.offProbes.size ? '&middot; <b>recomputed</b> for the reduced probe set' : ''}
+      ${partialFootnote(rows)}
       ${arch ? `&middot; click any value for its source; <span class="mono">?</span> = unknown, hover for the best guess. ${LEX_DISCLAIMER}` : ''}
     </div></td></tr></tfoot>`;
 
@@ -942,7 +955,8 @@ function modelCard(anchor, slug) {
     return elementBars(pe, null, null);
   });
 
-  const snippet = calcSnippet(m);
+  const own = (LINKS.models || {})[m.slug] || {};   // hand-authored snippet override
+  const snippet = own.snippet ? own.snippet.join('\n') : calcSnippet(m);
   const staticHtml = `
     <div>${linkRow(m)}</div>
     ${m.notes ? `<p>${esc(m.notes)}</p>` : ''}
@@ -950,11 +964,12 @@ function modelCard(anchor, slug) {
     <div>
       <h5>Use it <button class="btn sm copy" data-copy="calc">copy</button></h5>
       <pre class="code" data-snippet="calc">${esc(snippet)}</pre>
-      <p style="font-size:11px">Exactly the calculator this row was measured with, pins included.</p>
+      <p style="font-size:11px">${esc(own.snippet_note || 'Exactly the calculator this row was measured with, pins included.')}</p>
     </div>
     <div>
       <h5>Overall, ${activeProbes().length} enabled probe${activeProbes().length === 1 ? '' : 's'}</h5>
-      <dl class="kv">${meanRows}${row && isNum(row.rank) ? `<dt>rank</dt><dd>${row.rank} / ${VIEW.filter((x) => !x.m._reference).length}</dd>` : ''}</dl>
+      <dl class="kv">${meanRows}${row && isNum(row.rank) ? `<dt>rank</dt><dd>${row.rank} / ${VIEW.filter((x) => !x.m._unranked).length}</dd>` : ''}</dl>
+      ${m._partial ? `<p>${PARTIAL} ${esc(partialNote(m))}.</p>` : ''}
     </div>
     <div>
       <h5>Training data</h5>
@@ -968,7 +983,7 @@ function modelCard(anchor, slug) {
       ${(m.training_heads || []).length ? `<details class="heads">
         <summary>${m.training_heads.length} multi-task heads in this checkpoint</summary>
         <div class="headlist">${m.training_heads.map((h) =>
-          `<span class="chip${h === m.evaluated_head ? ' solid' : ''}">${esc(h)}</span>`).join('')}</div>
+          `<span class="chip${h === m.evaluated_head ? ' solid' : ''}">${esc(h.replace(/wb97/i, '\u03c9B97'))}</span>`).join('')}</div>
       </details>` : ''}
     </div>
     <div>
@@ -1046,7 +1061,7 @@ function cellCard(anchor, slug, probeName) {
       <dt>model calls</dt><dd>${(m.calls[probeName] || 0).toLocaleString('en-US')}</dd>
       <dt>rank in column</dt><dd>${(() => {
         if (m._reference) return 'reference';
-        const ranked = VIEW.filter((r) => !r.m._reference && isNum(r.m.scores[probeName]))
+        const ranked = VIEW.filter((r) => !r.m._unranked && isNum(r.m.scores[probeName]))
           .sort((a, b) => b.m.scores[probeName] - a.m.scores[probeName]);
         const i = ranked.findIndex((r) => r.m.slug === slug);
         return i < 0 ? '-' : `${i + 1} / ${ranked.length}`;
@@ -1202,7 +1217,30 @@ function rankCard(anchor) {
       averaging method, disable probes, or filter the model set.</p>
       <p>Note: many models share similar scores, so ranking them can suggest a separation
       the numbers do not support. The differences worth reading are the large ones.</p>
-      <p>The analytic reference is marked <span class="mono">ref</span> and is not ranked.</p>`
+      <p>The analytic reference is marked <span class="mono">ref</span> and is not ranked.</p>
+      ${MODELS.some((m) => m._partial) ? `<p>Models marked <span class="mono">${PARTIAL}</span> support only part
+      of the probe elements (${esc(ELEMENTS)}). They are ranked like all other models, but their scores
+      are a comparison over fewer elements.</p>` : ''}`
+  });
+}
+
+function partialFootnote(rows) {
+  const by = new Map();
+  for (const { m } of rows) {
+    if (m._partial) by.set(m.elements, (by.get(m.elements) || []).concat(m.label));
+  }
+  if (!by.size) return '';
+  return `<br>${PARTIAL} Ranked with the others, but compared over fewer elements: `
+    + [...by].map(([el, names]) => `${esc(names.join(', '))} (${esc(el)})`).join('; ') + '.';
+}
+
+function partialCard(anchor) {
+  const m = MODELS.find((x) => x.slug === anchor.closest('tr').dataset.slug);
+  openPop(anchor, {
+    title: `${PARTIAL} ${esc(m.label)}`,
+    body: `<p>This model was scored only on <b>${esc(m.elements)}</b>, the probe elements it supports,
+      not on the full set (${esc(ELEMENTS)}). It is ranked like all other models, but this is a
+      comparison over fewer elements.</p>`
   });
 }
 
@@ -1508,7 +1546,7 @@ function renderScatter() {
     return `<circle cx="${X(p.m[xf]).toFixed(1)}" cy="${Y(p.overall).toFixed(1)}"
       r="${rr.toFixed(1)}" fill="${famColor(p.m.family)}"
       fill-opacity="${pin ? .95 : .62}" stroke="${famColor(p.m.family)}" stroke-width="1.2"
-      data-model="${esc(p.m.slug)}"><title>${esc(p.m.label)}: ${fmtScore(p.overall)} overall, ${
+      data-model="${esc(p.m.slug)}"><title>${esc(p.m.label)}${p.m._partial ? ` ${PARTIAL} (${esc(p.m.elements)} only)` : ''}: ${fmtScore(p.overall)} overall, ${
       esc(fmtSI(p.m[xf]))} ${esc(SC_LABELS[xf])}${
       rf && isNum(p.m[rf]) ? `, ${esc(fmtSI(p.m[rf]))} ${esc(SC_LABELS[rf])}` : ''}</title></circle>`;
   }).join('');
@@ -1542,7 +1580,7 @@ function exportCSV() {
   const metas = arch ? META_COLS.filter((c) => ARCH_META.includes(c.key) && !S.offLex.has(c.key)) : activeMeta();
   const probes = arch ? [] : activeProbes();
   const lexs = arch ? activeLex() : [];
-  const head = ['rank', 'model', 'slug', 'family', `overall_${S.mean}`]
+  const head = ['rank', 'model', 'slug', 'family', 'elements', `overall_${S.mean}`]
     .concat(lexs.map((c) => c.f))
     .concat(metas.map((c) => c.key))
     .concat(probes.map((p) => `${p.name}_score`))
@@ -1554,7 +1592,7 @@ function exportCSV() {
   const lines = [head.join(',')];
   for (const r of VIEW) {
     const m = r.m;
-    const row = [r.rank, m.label, m.slug, m.family, isNum(r.overall) ? r.overall.toPrecision(10) : '']
+    const row = [m._partial ? PARTIAL : r.rank, m.label, m.slug, m.family, m.elements, isNum(r.overall) ? r.overall.toPrecision(10) : '']
       .concat(lexs.map((c) => { const v = lexEntry(m, c.f).v; return isNum(v) ? v : lexFull(m, c.f); }))
       .concat(metas.map((c) => { const v = c.get(m); return v == null ? '' : v; }))
       .concat(probes.map((p) => isNum(m.scores[p.name]) ? m.scores[p.name].toPrecision(10) : ''))
@@ -1874,6 +1912,8 @@ function wire() {
       refresh();
       return;
     }
+    const partial = t.closest('[data-pop="partial"]');
+    if (partial) { partialCard(partial); return; }
     const info = t.closest('[data-pop="rank"]');
     if (info) { rankCard(info); return; }
 
@@ -2204,7 +2244,7 @@ function renderMeta() {
     ? 'Page views are counted anonymously with GoatCounter &middot; '
     : '';
   $('#footer').innerHTML = `
-    <p>Averaged over ${esc(MODELS[0] ? MODELS[0].elements : '')} on small in-domain substrates, one seed
+    <p>Averaged over ${esc(ELEMENTS)}${MODELS.some((m) => m._partial) ? ` (${PARTIAL}: only the supported ones)` : ''} on small in-domain substrates, one seed
     &middot; <a href="${esc(ROOT)}/index.json">raw data</a></p>
     <p>${analytics}<a href="#" id="legal-link">Legal notice</a></p>`;
 }

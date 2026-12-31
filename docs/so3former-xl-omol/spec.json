@@ -1,0 +1,64 @@
+{
+  "slug": "so3former-xl-omol",
+  "label": "SO3former-XL (OMol-4M)",
+  "family": "SO3former",
+  "packages": [
+    "so3-mlff@git+https://github.com/jshfu/so3_mlff@9de726165afb140e2482a3df22858439cd576841",
+    "jax[cuda12]==0.9.2",
+    "jaxlib==0.9.2",
+    "flax==0.12.5",
+    "optax==0.2.6",
+    "orbax-checkpoint==0.11.30",
+    "e3x==1.0.2",
+    "matscipy==1.2.0",
+    "cuequivariance==0.10.0",
+    "cuequivariance-jax==0.10.0",
+    "cuequivariance-ops-jax-cu13==0.10.0"
+  ],
+  "requirements": [
+    "ase==3.28.0",
+    "so3-mlff@git+https://github.com/jshfu/so3_mlff@9de726165afb140e2482a3df22858439cd576841",
+    "jax[cuda12]==0.9.2",
+    "jaxlib==0.9.2",
+    "flax==0.12.5",
+    "optax==0.2.6",
+    "orbax-checkpoint==0.11.30",
+    "e3x==1.0.2",
+    "matscipy==1.2.0",
+    "cuequivariance==0.10.0",
+    "cuequivariance-jax==0.10.0",
+    "cuequivariance-ops-jax-cu13==0.10.0"
+  ],
+  "calculator": "(lambda _, c, ref: (setattr(c, 'calculate', lambda *a, f=c.calculate: (f(*a), c.results.update(energy=c.results['energy'] + sum(ref[int(z)] for z in c.atoms.numbers)))[0]), c)[1])(__import__('jax').config.update('jax_default_matmul_precision', 'highest'), so3_mlff.inference.ase.MLFFCalculator.from_checkpoint(\"omol_large\"), {int(k): float(v) for k, v in (l.split(\":\") for l in open(\"element_references.yaml\") if \":\" in l)})",
+  "imports": [
+    "jax",
+    "so3_mlff.inference.ase"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "SO3former-XL, the OMol-4M model of arXiv:2612.37931. Predicts residual energies; the paper's element references are added. Energy and forces only (no stress).",
+  "precision": "float32",
+  "python": "3.12",
+  "find_links": [],
+  "n_parameters_hint": 51931768,
+  "packages_no_deps": [],
+  "training_set": [
+    "OMol25"
+  ],
+  "training_set_complete": false,
+  "training_set_note": "OMol-4M, the four-million-structure training subset of OMol25.",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": null,
+  "n_training_materials": null,
+  "datasets": [
+    {
+      "key": "OMol-4M",
+      "label": "OMol-4M (OMol25 subset)",
+      "n_structures": 3986754,
+      "n_materials": null,
+      "url": "https://arxiv.org/abs/2505.08762",
+      "notes": "The uniformly sampled 4M training split of OMol25 (arXiv:2505.08762)."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

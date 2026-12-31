@@ -20,7 +20,7 @@
     "alphanet.config"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "AlphaNet v1 OMA, a local-frame equivariant model pre-trained on OMat24, then fine-tuned on sAlex and MPtrj. Evaluated in float64.",
+  "notes": "AlphaNet v1 OMA, a local-frame equivariant model (4.84M parameters) pre-trained on OMat24, then fine-tuned on sAlex and MPtrj. Evaluated in float64.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [

@@ -8,7 +8,7 @@
       "tensorpotential==0.6.1"
     ],
     "calculator": "tensorpotential.calculator.grace_fm(\"GRACE-2L-OMAT\")",
-    "notes": "OMat24-only twin of GRACE-2L-OAM: the pair isolates what the sAlex+MPtrj fine-tune does to the identities, with architecture held fixed.",
+    "notes": "OMat24-only twin of GRACE-2L-OAM (12.6M parameters). The pair isolates the effect of the sAlex and MPtrj fine-tuning at fixed architecture.",
     "imports": [
       "tensorpotential.calculator"
     ],

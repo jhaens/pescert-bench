@@ -1,0 +1,44 @@
+{
+  "slug": "aimnet2-nse",
+  "label": "AIMNet2-NSE",
+  "family": "AIMNet2",
+  "packages": [
+    "aimnet==0.2.6"
+  ],
+  "requirements": [
+    "torch==2.10.0",
+    "ase==3.28.0",
+    "aimnet==0.2.6"
+  ],
+  "calculator": "aimnet.calculators.AIMNet2ASE(\"aimnet2-nse\", charge=0, mult=1)",
+  "imports": [
+    "aimnet.calculators"
+  ],
+  "elements": "B, C, Si, P, S",
+  "notes": "AIMNet2-NSE, the open-shell variant of AIMNet2 (member 0), run neutral with spin multiplicity 1. A molecular model, so elemental solids are out of distribution.",
+  "precision": "float32",
+  "python": "3.11",
+  "find_links": [],
+  "n_parameters_hint": null,
+  "packages_no_deps": [],
+  "training_set": [
+    "AIMNet2-NSE"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": null,
+  "n_training_materials": null,
+  "datasets": [
+    {
+      "key": "AIMNet2-NSE",
+      "label": "AIMNet2-NSE",
+      "n_structures": null,
+      "n_materials": null,
+      "url": "https://doi.org/10.26434/chemrxiv-2025-kdg6n",
+      "notes": "Per the preprint abstract: 20M closed-shell neutral and charged molecules, 13M open-shell radical configurations and 200k radical reaction profiles. No single structure count, as profiles are not configurations."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

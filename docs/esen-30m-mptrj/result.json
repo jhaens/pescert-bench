@@ -10,7 +10,7 @@
       "scipy<1.15"
     ],
     "calculator": "fairchem.core.OCPCalculator(checkpoint_path=\"esen_30m_mptrj.pt\", cpu=False)",
-    "notes": "Same 30M eSEN, MPtrj only -- the training-corpus arm of the series. Needs fairchem-core 1.10.0, the release that registers the 'mlip_trainer' the checkpoint asks for.",
+    "notes": "eSEN (30M parameters), an equivariant message-passing potential trained on MPtrj only; same architecture as eSEN-30M-OAM and eSEN-30M-OMat.",
     "imports": [
       "fairchem.core"
     ],

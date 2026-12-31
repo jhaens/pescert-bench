@@ -18,7 +18,7 @@
     "orb_models.forcefield.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "ORB v3, conservative head, unlimited neighbours, OMat24 training. Run with float32-highest (TF32 off). Na wrap bug in orb-models 0.5.4 (map_to_pbc_cell uses frac % 1.0, so an atom at -1e-17 jumps a whole cell and the Na representation probe loses edges) is upstream; float32-highest keeps TF32 off, which the invariance probes cannot tolerate.",
+  "notes": "ORB v3 conservative with unlimited neighbours, trained on OMat24. A known bug in orb-models 0.5.4 can affect the Na representation probe.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],

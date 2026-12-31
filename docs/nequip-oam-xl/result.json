@@ -8,7 +8,7 @@
       "nequip==0.19.1"
     ],
     "calculator": "nequip.integrations.ase.NequIPCalculator.from_compiled_model(\"NequIP-OAM-XL-0.1.nequip.pth\", device=\"cuda\")",
-    "notes": "The distributed .nequip.zip is a package, not a compiled artifact, so it is compiled once with nequip-compile --mode torchscript --target ase.",
+    "notes": "NequIP-OAM-XL, an equivariant tensor-product message-passing potential (32M parameters) trained on OMat24, sAlex and MPtrj. Conservative forces.",
     "imports": [
       "nequip.integrations.ase"
     ],

@@ -16,7 +16,7 @@
     "nequix.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "JAX NequIP variant, MPtrj plus phonon fine-tuning (PFT).",
+  "notes": "Nequix MP-1 PFT, a JAX NequIP variant (0.71M parameters) trained on MPtrj, then phonon fine-tuned on the MDR Phonon data.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],
@@ -42,12 +42,12 @@
       "notes": "Materials Project relaxation trajectories, cleaned and subsampled to about every 10th ionic step; created for CHGNet."
     },
     {
-      "key": "MDR-Phonon",
-      "label": "MDR Phonon",
-      "n_structures": null,
+      "key": "MDR-MP-PBE",
+      "label": "MDR Phonon (MPtrj subset)",
+      "n_structures": 8510,
       "n_materials": null,
       "url": "https://arxiv.org/abs/2601.07742",
-      "notes": "Phonon (force-constant) corpus used for the phonon fine-tuning stage of Nequix-MP-1-PFT; supplies curvature information a relaxation-trajectory corpus does not."
+      "notes": "MDR PBE phonon force constants of materials also in MPtrj, training split."
     }
   ],
   "torch_index": "https://download.pytorch.org/whl/cu126"

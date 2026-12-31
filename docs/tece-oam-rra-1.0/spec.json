@@ -16,7 +16,7 @@
     "tace.foundations"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "222M parameters -- the largest model in this set after PET-OAM-XL.",
+  "notes": "TECE-OAM-RRA (222M parameters), a tensor cluster expansion with rotary attention trained on OMat24, sAlex and MPtrj. Second largest after PET-OAM-XL.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],

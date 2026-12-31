@@ -10,7 +10,7 @@
       "scipy<1.15"
     ],
     "calculator": "fairchem.core.OCPCalculator(checkpoint_path=\"omat24-mptrj-salex_gradient.pt\", cpu=False)",
-    "notes": "Weights from the mirror-physics/equiformer_v3 HuggingFace repo; omat24-mptrj-salex_gradient.pt is the OAM conservative-gradient variant. The code is a fairchem fork, so the package lives in packages/fairchem-core.",
+    "notes": "EquiformerV3+DeNS (30M parameters), an equivariant attention transformer trained on OMat24, sAlex and MPtrj. Conservative gradient variant.",
     "imports": [
       "fairchem.core"
     ],

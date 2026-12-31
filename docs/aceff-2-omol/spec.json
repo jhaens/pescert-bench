@@ -1,0 +1,44 @@
+{
+  "slug": "aceff-2-omol",
+  "label": "AceFF-2-OMol",
+  "family": "AceFF",
+  "packages": [
+    "torchmd-net==3.1.1"
+  ],
+  "requirements": [
+    "torch==2.7.1",
+    "ase==3.28.0",
+    "torchmd-net==3.1.1"
+  ],
+  "calculator": "(lambda ns: (exec('import ase.calculators.calculator as ase_calc\\nimport numpy as np\\nfrom ase import Atoms\\nfrom ase.geometry import complete_cell\\nfrom torchmdnet.calculators import TMDNETCalculator\\n\\nRC = 12.0\\n\\nclass AceFFCalculator(TMDNETCalculator):\\n    def __init__(self, path):\\n        kw = dict(device=\"cuda\", max_num_neighbors=128)\\n        super().__init__(path, **kw)\\n        # neighbour capacities only (no effect on results): the fcc boron probe has ~160 within 5 A\\n        kw[\"max_num_neighbors\"] = 512\\n        self.periodic = TMDNETCalculator(path, coulomb_cutoff=RC, coulomb_max_num_neighbors=2048, **kw)\\n\\n    def calculate(self, atoms=None, *args, **kwargs):\\n        atoms.info.setdefault(\"charge\", 0)\\n        if not atoms.pbc.any():\\n            return super().calculate(atoms, *args, **kwargs)\\n        ase_calc.Calculator.calculate(self, atoms, *args, **kwargs)\\n        cell, pos = complete_cell(atoms.cell), atoms.positions\\n        normals = np.linalg.inv(cell).T\\n        for i in np.flatnonzero(~atoms.pbc):  # open direction: vacuum wider than the cutoff\\n            n = normals[i] / np.linalg.norm(normals[i])\\n            cell[i] = n * (np.ptp(pos @ n) + 2 * RC + 1)\\n        q, r = np.linalg.qr(cell.T)\\n        q = q * np.sign(np.diag(r))\\n        if np.linalg.det(q) < 0:  # keep a proper rotation (left-handed cell)\\n            q[:, 2] *= -1\\n        low = np.tril(cell @ q)\\n        reps = np.where(atoms.pbc, np.ceil(2 * RC / np.abs(np.diag(low))), 1).astype(int)\\n        big = Atoms(atoms.numbers, pos @ q, cell=low, pbc=True).repeat(tuple(reps))\\n        m = int(reps.prod())\\n        big.info[\"charge\"] = atoms.info[\"charge\"] * m\\n        self.periodic.calculate(big)\\n        self.results = {\\n            \"energy\": self.periodic.results[\"energy\"] / m,\\n            \"forces\": self.periodic.results[\"forces\"].reshape(m, len(atoms), 3).mean(0) @ q.T,\\n        }\\n', ns), ns[\"AceFFCalculator\"])[1])({})(\"aceff_v2_omol.ckpt\")",
+  "imports": [
+    "torchmdnet.calculators"
+  ],
+  "elements": "B, C, Na, Si, P, S",
+  "notes": "AceFF-2-OMol, a TensorNet2 potential (0.99M parameters) trained on an OMol25 subset. Run neutral, energy and forces only; periodic cells use a 12 \u00c5 reaction-field Coulomb cutoff.",
+  "precision": "float32",
+  "python": "3.11",
+  "find_links": [],
+  "n_parameters_hint": null,
+  "packages_no_deps": [],
+  "training_set": [
+    "OMol25"
+  ],
+  "training_set_complete": false,
+  "training_set_note": "Only the OMol25 subset with H B C N O F Na Si P S Cl K Br I.",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": null,
+  "n_training_materials": null,
+  "datasets": [
+    {
+      "key": "OMol25-AceFF",
+      "label": "OMol25 (AceFF-2 elements)",
+      "n_structures": 79110730,
+      "n_materials": null,
+      "url": "https://huggingface.co/Acellera/AceFF-2-OMol",
+      "notes": "OMol25 structures containing only H, B, C, N, O, F, Na, Si, P, S, Cl, K, Br and I. Our own count on the full OMol25 training split (101,666,280 structures, ColabFit copy); the authors state the element filter but no count."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

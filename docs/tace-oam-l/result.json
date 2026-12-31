@@ -8,7 +8,7 @@
       "tace==0.2.1"
     ],
     "calculator": "tace.interface.ase.TACEAseCalc(model=str(tace.foundations.tace_foundations.get(\"TACE-OAM-L\")), device=\"cuda\")",
-    "notes": "Checkpoint resolved through the tace foundations registry.",
+    "notes": "TACE-OAM-L, a tensor atomic cluster expansion on Cartesian irreps (83M parameters) trained on OMat24, sAlex and MPtrj. Conservative forces.",
     "imports": [
       "tace.interface.ase",
       "tace.foundations"

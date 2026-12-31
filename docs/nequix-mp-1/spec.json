@@ -16,7 +16,7 @@
     "nequix.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Nequix MP-1, a JAX NequIP variant (0.71M parameters) trained on MPtrj, before phonon fine-tuning.",
+  "notes": "Nequix MP-1, a JAX NequIP variant (0.71M parameters) trained on MPtrj, before phonon fine-tuning. Conservative forces and stress.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],

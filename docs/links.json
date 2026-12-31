@@ -1,6 +1,9 @@
 {
-  "_note": "Hand-curated links for the dashboard. `families` entries apply to every model of that family; `models` entries override and extend them. Keys: code, paper, weights, docs, extra [[label, url], ...]. The TACE, Nequix and MatRIS entries were read from the installed packages' dist-info METADATA; the rest are transcribed by hand.",
+  "_note": "Hand-curated links for the dashboard. `families` entries apply to every model of that family; `models` entries override and extend them. Keys: code, paper, weights, docs, extra [[label, url], ...]; per model also snippet (lines of the 'Use it' code, replacing the generated one) and snippet_note. The TACE, Nequix and MatRIS entries were read from the installed packages' dist-info METADATA; the rest are transcribed by hand.",
   "families": {
+    "AtomicFlow": {"code": "https://github.com/SuthPhy2Ai/AtomicFlow-F", "paper": "https://suthphy2ai.github.io/AtomicFlow-F/paper/v1.pdf", "weights": "https://github.com/SuthPhy2Ai/AtomicFlow-F/releases/tag/v1.0.0"},
+    "MIRAP": {"code": "https://github.com/mushroomfire/mirap", "paper": "https://arxiv.org/abs/2612.16718", "weights": "https://github.com/mushroomfire/MIRAP_models/releases/tag/v1.0", "docs": "https://mushroomfire.github.io/mirap/"},
+    "SO3former": {"code": "https://github.com/jshfu/so3_mlff", "paper": "https://arxiv.org/abs/2612.37931", "weights": "https://github.com/jshfu/tas_paper/releases/tag/v0.1.0"},
     "MACE": {
       "code": "https://github.com/ACEsuit/mace",
       "paper": "https://arxiv.org/abs/2206.07697",
@@ -218,6 +221,35 @@
     }
   },
   "models": {
+    "bam-v2.2-athena-oam": {"weights": "https://github.com/myung-group/BAM_V2/releases/tag/race-v2.2"},
+    "aimnet2": {
+      "code": "https://github.com/isayevlab/aimnetcentral",
+      "paper": "https://doi.org/10.1039/D4SC08572H",
+      "weights": "https://huggingface.co/isayevlab/aimnet2-wb97m-d3"
+    },
+    "aimnet2-nse": {
+      "code": "https://github.com/isayevlab/aimnetcentral",
+      "paper": "https://doi.org/10.26434/chemrxiv-2025-kdg6n",
+      "weights": "https://huggingface.co/isayevlab/aimnet2-nse"
+    },
+    "aceff-2.0": {"snippet": ["# pip install ase==3.28.0 torchmd-net==3.1.1", "# python 3.11", "", "# periodic cells use a 12 Å reaction-field Coulomb cutoff: add coulomb_cutoff=12.0 (box edges of 24 Å or more)", "from ase.build import molecule", "from torchmdnet.calculators import TMDNETCalculator", "", "atoms = molecule(\"CH4\")", "atoms.info[\"charge\"] = 0", "atoms.calc = TMDNETCalculator(", "    \"aceff_v2.0.ckpt\",", "    device=\"cuda\",", "    max_num_neighbors=128,", ")", "", "energy = atoms.get_potential_energy()", "forces = atoms.get_forces()"], "snippet_note": "Shortened from the measured calculator, which also rotates and repeats small periodic cells to fit the cutoff.", 
+      "code": "https://github.com/torchmd/torchmd-net",
+      "paper": "https://arxiv.org/abs/2601.00581",
+      "weights": "https://huggingface.co/Acellera/AceFF-2.0"
+    },
+    "aceff-2-omol": {"snippet": ["# pip install ase==3.28.0 torchmd-net==3.1.1", "# python 3.11", "", "# periodic cells use a 12 Å reaction-field Coulomb cutoff: add coulomb_cutoff=12.0 (box edges of 24 Å or more)", "from ase.build import molecule", "from torchmdnet.calculators import TMDNETCalculator", "", "atoms = molecule(\"CH4\")", "atoms.info[\"charge\"] = 0", "atoms.calc = TMDNETCalculator(", "    \"aceff_v2_omol.ckpt\",", "    device=\"cuda\",", "    max_num_neighbors=128,", ")", "", "energy = atoms.get_potential_energy()", "forces = atoms.get_forces()"], "snippet_note": "Shortened from the measured calculator, which also rotates and repeats small periodic cells to fit the cutoff.", 
+      "code": "https://github.com/torchmd/torchmd-net",
+      "paper": "https://arxiv.org/abs/2601.00581",
+      "weights": "https://huggingface.co/Acellera/AceFF-2-OMOL"
+    },
+    "eqnorm-mptrj": {
+      "code": "https://github.com/yzchen08/eqnorm",
+      "weights": "https://figshare.com/files/55429685"
+    },
+    "mace-off24-medium": {
+      "paper": "https://arxiv.org/abs/2312.15211",
+      "weights": "https://github.com/ACEsuit/mace-off/tree/main/mace_off24"
+    },
     "allegro-oam-l": {
       "paper": "https://arxiv.org/abs/2607.28461",
       "code": "https://github.com/mir-group/allegro",
@@ -512,7 +544,7 @@
           "https://arxiv.org/abs/2601.07742"
         ],
         [
-          "DPA4 model docs (deepmd-kit 1ded5d2)",
+          "DPA4 model docs (deepmd-kit)",
           "https://github.com/deepmodeling/deepmd-kit/blob/1ded5d2429467fb16cb1d6c3d3059fac881f82a7/doc/model/dpa4.md"
         ]
       ]
@@ -522,7 +554,7 @@
       "weights": "https://figshare.com/articles/dataset/DPA-4_1C-Air-OAM_model_checkpoint_and_Matbench_Discovery_predictions/34755132",
       "extra": [
         [
-          "DPA4C model docs (deepmd-kit 1ded5d2)",
+          "DPA4C model docs (deepmd-kit)",
           "https://github.com/deepmodeling/deepmd-kit/blob/1ded5d2429467fb16cb1d6c3d3059fac881f82a7/doc/model/dpa4c.md"
         ]
       ]
@@ -663,7 +695,7 @@
     "alphanet-v1-oma": {
       "extra": [
         [
-          "Architecture config oma.json (commit 65f8ea9)",
+          "Architecture config (oma.json)",
           "https://github.com/zmyybc/AlphaNet/blob/65f8ea9330459e0106867d1c694aec4139c6cb19/pretrained/OMA/oma.json"
         ],
         [

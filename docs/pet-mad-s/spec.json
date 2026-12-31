@@ -17,7 +17,7 @@
     "upet.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "PET-MAD small, v1.5.0 local checkpoint, run in float64. Trained on the MAD dataset.",
+  "notes": "PET-MAD small v1.5.0, a point-edge transformer (26M parameters) trained on the MAD dataset. Conservative forces and stress, evaluated in float64.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],
@@ -36,7 +36,7 @@
     {
       "key": "MAD",
       "label": "MAD",
-      "n_structures": null,
+      "n_structures": 95595,
       "n_materials": null,
       "url": "https://arxiv.org/abs/2503.14118",
       "notes": "Massive Atomic Diversity, the training set of PET-MAD (arXiv:2503.14118)."

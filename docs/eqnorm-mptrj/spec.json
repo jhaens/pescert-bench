@@ -1,0 +1,56 @@
+{
+  "slug": "eqnorm-mptrj",
+  "label": "Eqnorm MPtrj",
+  "family": "Eqnorm",
+  "packages": [
+    "eqnorm@git+https://github.com/yzchen08/eqnorm@57527db44fee9fab3fb5775dd860ca4bbe014f44",
+    "e3nn==0.6.0",
+    "torch_geometric==2.8.0",
+    "torch_scatter",
+    "vesin==0.6.3",
+    "numpy<2"
+  ],
+  "requirements": [
+    "torch==2.7.1",
+    "ase==3.28.0",
+    "eqnorm@git+https://github.com/yzchen08/eqnorm@57527db44fee9fab3fb5775dd860ca4bbe014f44",
+    "e3nn==0.6.0",
+    "torch_geometric==2.8.0",
+    "torch_scatter",
+    "vesin==0.6.3",
+    "numpy<2"
+  ],
+  "calculator": "eqnorm.calculator.EqnormCalculator(model_name=\"eqnorm\", model_variant=\"eqnorm-mptrj\", device=\"cuda\")",
+  "imports": [
+    "eqnorm.calculator"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "Eqnorm MPtrj (version 0.1.0), an e3nn equivariant message-passing potential (1.31M parameters) trained on MPtrj, as listed on Matbench Discovery.",
+  "precision": "float32",
+  "python": "3.11",
+  "find_links": [
+    "https://data.pyg.org/whl/torch-2.7.1+cu126.html"
+  ],
+  "n_parameters_hint": null,
+  "packages_no_deps": [],
+  "training_set": [
+    "MPtrj"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": 1580395,
+  "n_training_materials": 145923,
+  "datasets": [
+    {
+      "key": "MPtrj",
+      "label": "MPtrj",
+      "n_structures": 1580395,
+      "n_materials": 145923,
+      "url": "https://figshare.com/articles/dataset/23713842",
+      "notes": "Materials Project relaxation trajectories, cleaned and subsampled to about every 10th ionic step; created for CHGNet."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

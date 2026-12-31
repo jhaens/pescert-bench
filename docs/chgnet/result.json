@@ -8,7 +8,7 @@
       "chgnet==0.4.2"
     ],
     "calculator": "chgnet.model.dynamics.CHGNetCalculator(use_device=\"cuda\")",
-    "notes": "CHGNet 0.4.2 default pretrained weights.",
+    "notes": "CHGNet 0.4.2, the default pretrained atom, bond and angle graph network (0.41M parameters), trained on MPtrj. Charge-informed via magnetic moments.",
     "imports": [
       "chgnet.model.dynamics"
     ],

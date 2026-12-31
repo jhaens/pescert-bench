@@ -10,7 +10,7 @@
       "scipy<1.15"
     ],
     "calculator": "fairchem.core.OCPCalculator(checkpoint_path=\"esen_30m_oam.pt\", cpu=False)",
-    "notes": "eSEN 30M on OAM; checkpoint from facebook/OMAT24. Needs fairchem-core 1.10.0, the release that registers the 'mlip_trainer' the checkpoint asks for.",
+    "notes": "eSEN (30M parameters), an equivariant message-passing potential trained on OMat24, sAlex and MPtrj. Conservative forces and stress.",
     "imports": [
       "fairchem.core"
     ],

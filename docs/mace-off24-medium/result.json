@@ -1,0 +1,278 @@
+{
+  "schema": "pescert-run/1",
+  "model": {
+    "slug": "mace-off24-medium",
+    "label": "MACE-OFF24 (medium)",
+    "family": "MACE",
+    "packages": [
+      "mace-torch==0.3.16",
+      "cuequivariance==0.10.0"
+    ],
+    "calculator": "mace.calculators.mace_off(model=\"MACE-OFF24_medium.model\", default_dtype=\"float64\", device=\"cuda\")",
+    "notes": "MACE-OFF24 medium, an organic-molecule force field (H C N O F P S Cl Br I), so most probe elements are untrained. Academic Software License.",
+    "imports": [
+      "mace.calculators"
+    ],
+    "python": "3.11",
+    "precision": "float64",
+    "training_set": [
+      "SPICE"
+    ],
+    "training_set_complete": false,
+    "training_set_note": "About 85% of SPICE 1 plus SPICE 2 additions, QMugs and water/peptide sets.",
+    "training_heads": [],
+    "evaluated_head": "",
+    "n_training_structures": null,
+    "n_training_materials": null,
+    "datasets": [
+      {
+        "key": "SPICE",
+        "label": "SPICE",
+        "n_structures": null,
+        "n_materials": null,
+        "url": "https://github.com/openmm/spice-dataset",
+        "notes": "Small drug-like molecules, peptides and ion pairs at \u03c9B97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as noted per model."
+      }
+    ],
+    "n_parameters": 1428368,
+    "n_parameters_trainable": 0,
+    "n_modules_found": 1,
+    "from_state_dict": false,
+    "n_parameters_source": "runtime"
+  },
+  "run": {
+    "started": "2026-12-30T20:34:26+00:00",
+    "elements": "C, P, S",
+    "seed": 0,
+    "budget_per_eval": null,
+    "agg_method": "arithmetic",
+    "evals": "all",
+    "environment": {
+      "python": "3.11.18",
+      "torch": "2.7.1+cu126",
+      "torch_cuda": "12.6",
+      "cuda_available": true,
+      "ase": "3.28.0",
+      "pescert": "0.1.0",
+      "host": "makalu99.rz.tu-ilmenau.de",
+      "gpu": {
+        "name": "NVIDIA H200 NVL",
+        "capability": "9.0",
+        "total_memory_GB": 139.8
+      }
+    },
+    "calculator_class": "MACECalculator",
+    "load_seconds": 7.63,
+    "suite_seconds": 128.67,
+    "wall_seconds": 136.33
+  },
+  "aggregate": {
+    "overall": 0.8259885146728126,
+    "overall_method": "arithmetic",
+    "sub_scores": {
+      "conservativeness": 0.9995646375329025,
+      "equivariance": 0.9999999999121112,
+      "smoothness": 0.5695583495757096,
+      "stress_consistency": 0.9592025890767516,
+      "parity": 0.9999999999975491,
+      "representation": 0.9999999978727968,
+      "cross_maxwell": 0.6655894600392323,
+      "betti": 0.9990969807574319,
+      "zero_modes": 0.018950712020492654,
+      "trimer": 0.5663351072438784,
+      "reversibility": 0.9999999999937975,
+      "config_temperature": 0.9590215821218937,
+      "equipartition": 0.8682968576539506,
+      "virial": 0.958222931620881
+    },
+    "gates": {
+      "conservativeness": true,
+      "equivariance": true,
+      "stress_consistency": true,
+      "parity": true,
+      "representation": true,
+      "cross_maxwell": false,
+      "betti": true,
+      "zero_modes": false,
+      "trimer": true,
+      "reversibility": true
+    },
+    "gates_passed": 8,
+    "gates_total": 10,
+    "n_total_calls": 11437
+  },
+  "metadata": {
+    "elements": [
+      "C",
+      "P",
+      "S"
+    ],
+    "per_element_overall": {
+      "C": 0.7903719859411504,
+      "P": 0.7867899818422398,
+      "S": 0.9008035762350481
+    },
+    "mean_of_element_overalls": 0.8259885146728129,
+    "evals": [
+      "conservativeness",
+      "equivariance",
+      "smoothness",
+      "stress_consistency",
+      "parity",
+      "representation",
+      "cross_maxwell",
+      "betti",
+      "zero_modes",
+      "trimer",
+      "reversibility",
+      "config_temperature",
+      "equipartition",
+      "virial"
+    ],
+    "n_total_calls": 11437
+  },
+  "results": [
+    {
+      "name": "conservativeness",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": 2.1777548514514427e-05,
+      "score": 0.9995646375329025,
+      "n_model_calls": 93,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "equivariance",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 8.788883863129594e-11,
+      "score": 0.9999999999121112,
+      "n_model_calls": 27,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "smoothness",
+      "section": "Regularity",
+      "target": 0.0,
+      "raw_defect": 1.8834992798975687,
+      "score": 0.5695583495757096,
+      "n_model_calls": 243,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "stress_consistency",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": 0.002169251237559404,
+      "score": 0.9592025890767516,
+      "n_model_calls": 39,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "parity",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 2.4509172241903046e-15,
+      "score": 0.9999999999975491,
+      "n_model_calls": 6,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "representation",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 2.1272031958904476e-09,
+      "score": 0.9999999978727968,
+      "n_model_calls": 60,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "cross_maxwell",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": 0.20641984383684575,
+      "score": 0.6655894600392323,
+      "n_model_calls": 1734,
+      "gate": false,
+      "crashed": {}
+    },
+    {
+      "name": "betti",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": 1.8073674634849153e-05,
+      "score": 0.9990969807574319,
+      "n_model_calls": 144,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "zero_modes",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 8.697446641453523e-07,
+      "score": 0.018950712020492654,
+      "n_model_calls": 503,
+      "gate": false,
+      "crashed": {}
+    },
+    {
+      "name": "trimer",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 0.2634735042279133,
+      "score": 0.5663351072438784,
+      "n_model_calls": 342,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "reversibility",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": 6.2025292514748626e-15,
+      "score": 0.9999999999937975,
+      "n_model_calls": 603,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "config_temperature",
+      "section": "Statistical mechanics",
+      "target": 1.0,
+      "raw_defect": 0.04281811963155439,
+      "score": 0.9590215821218937,
+      "n_model_calls": 7409,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "equipartition",
+      "section": "Statistical mechanics",
+      "target": 1.0,
+      "raw_defect": 0.1457674261025693,
+      "score": 0.8682968576539506,
+      "n_model_calls": 234,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "virial",
+      "section": "Statistical mechanics",
+      "target": 1.0,
+      "raw_defect": 0.04273514354325784,
+      "score": 0.958222931620881,
+      "n_model_calls": 0,
+      "gate": null,
+      "crashed": {}
+    }
+  ],
+  "crashes": {},
+  "status": "ok"
+}

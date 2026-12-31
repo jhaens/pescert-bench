@@ -42,10 +42,10 @@
     {
       "key": "MAD-1.6",
       "label": "MAD-1.6",
-      "n_structures": null,
+      "n_structures": 362646,
       "n_materials": null,
       "url": "https://arxiv.org/abs/2603.02089",
-      "notes": "MAD extended to 102 elements: molecules, clusters, bulk crystals, surfaces and low-dimensional structures, all from one all-electron r2SCAN workflow (arXiv:2603.02089). Distinct from the MAD key, which is the PET-MAD release. No count transcribed."
+      "notes": "MAD extended to 102 elements: molecules, clusters, bulk crystals, surfaces and low-dimensional structures, all from one all-electron r2SCAN workflow (arXiv:2603.02089). Distinct from MAD, the PET-MAD training set."
     }
   ],
   "torch_index": "https://download.pytorch.org/whl/cu126"

@@ -9,7 +9,7 @@
       "metatomic-torch==0.1.11"
     ],
     "calculator": "metatomic.torch.ase_calculator.MetatomicCalculator(\"pet-oam-xl.pt\", device=\"cuda\")",
-    "notes": "Local checkpoint (2.8 GB); mounted read-only into the container.",
+    "notes": "PET-OAM-XL, a point-edge transformer (730M parameters) trained on OMat24, sAlex and MPtrj. Conservative forces and stress, float32.",
     "imports": [
       "metatomic.torch.ase_calculator"
     ],

@@ -9,7 +9,7 @@
       "cuequivariance==0.10.0"
     ],
     "calculator": "mace.calculators.mace_mp(model=\"small\", default_dtype=\"float64\", device=\"cuda\")",
-    "notes": "MACE-MP-0 small (L0, 128 channels).",
+    "notes": "MACE-MP-0 small (3.85M parameters), an equivariant potential with 128 channels and invariant messages, trained on MPtrj. Conservative forces and stress.",
     "imports": [
       "mace.calculators"
     ],

@@ -8,7 +8,7 @@
       "bam-v2@git+https://github.com/myung-group/BAM_V2@c1873e0fe14cacb69775fdb54ccb281269fc82d8"
     ],
     "calculator": "race_v2_torch.calculator.RACEv2Calculator(race_v2_torch.convert.convert(None, ckpt=\"race-v2.1-9m-oam-replay-weights.pkl\")[0], device=\"cuda\")",
-    "notes": "RACE v2.1 (BAM v2 Athena), a layer-wise equivariant cluster expansion trained on OMat24, then MPtrj and sAlex fine-tuning with replay. Evaluated in float64 with the PyTorch port.",
+    "notes": "BAM v2 Athena, a RACE v2.1 equivariant cluster expansion (9.00M parameters) trained on OMat24, then fine-tuned on MPtrj and sAlex. Evaluated in float64.",
     "imports": [
       "race_v2_torch.calculator",
       "race_v2_torch.convert"

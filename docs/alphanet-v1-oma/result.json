@@ -10,7 +10,7 @@
       "torch-scatter==2.1.2"
     ],
     "calculator": "alphanet.infer.calc.AlphaNetCalculator(ckpt_path=\"alex_0410.ckpt\", device=\"cuda\", precision=\"64\", config=alphanet.config.All_Config().from_json(\"oma.json\"))",
-    "notes": "AlphaNet v1 OMA, a local-frame equivariant model pre-trained on OMat24, then fine-tuned on sAlex and MPtrj. Evaluated in float64.",
+    "notes": "AlphaNet v1 OMA, a local-frame equivariant model (4.84M parameters) pre-trained on OMat24, then fine-tuned on sAlex and MPtrj. Evaluated in float64.",
     "imports": [
       "alphanet.infer.calc",
       "alphanet.config"

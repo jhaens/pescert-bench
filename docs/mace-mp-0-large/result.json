@@ -9,7 +9,7 @@
       "cuequivariance==0.10.0"
     ],
     "calculator": "mace.calculators.mace_mp(model=\"large\", default_dtype=\"float64\", device=\"cuda\")",
-    "notes": "MACE-MP-0 large (L2).",
+    "notes": "MACE-MP-0 large (15.8M parameters), an equivariant message-passing potential trained on MPtrj, with 4.5 \u00c5 cutoff. Conservative forces and stress.",
     "imports": [
       "mace.calculators"
     ],

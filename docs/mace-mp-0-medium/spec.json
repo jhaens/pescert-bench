@@ -17,7 +17,7 @@
     "mace.calculators"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "MACE-MP-0 medium (L1, 128 channels).",
+  "notes": "MACE-MP-0 medium (4.69M parameters), an equivariant message-passing potential with 128 channels, trained on MPtrj. Conservative forces and stress.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],

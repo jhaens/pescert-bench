@@ -8,7 +8,7 @@
       "sevenn==0.12.1"
     ],
     "calculator": "sevenn.calculator.SevenNetCalculator(model=\"7net-l3i5\", device=\"cuda\")",
-    "notes": "l=3 SevenNet on MPtrj; the accurate counterpart of the l=2 SevenNet-0.",
+    "notes": "SevenNet-l3i5, an equivariant potential with l=3 features (1.17M parameters) trained on MPtrj; the accurate counterpart of the l=2 SevenNet-0.",
     "imports": [
       "sevenn.calculator"
     ],

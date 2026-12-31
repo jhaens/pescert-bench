@@ -8,7 +8,7 @@
       "fairchem-core==2.21.0"
     ],
     "calculator": "fairchem.core.FAIRChemCalculator(fairchem.core.pretrained_mlip.get_predict_unit(\"uma-s-1p1\", device=\"cuda\"), task_name=\"omat\")",
-    "notes": "UMA small v1p1, omat task head.",
+    "notes": "UMA small v1p1 (147M parameters), trained jointly on five FAIR Chemistry datasets including OMat24 and OMol25. The OMat24 head is evaluated.",
     "imports": [
       "fairchem.core"
     ],
@@ -42,31 +42,31 @@
         "n_structures": 100000000,
         "n_materials": 83000000,
         "url": "https://huggingface.co/facebook/OMol25",
-        "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
+        "notes": "Open Molecules 2025 (Meta FAIR), \u03c9B97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so the structure count is a lower bound."
       },
       {
-        "key": "OC20",
-        "label": "OC20",
-        "n_structures": null,
-        "n_materials": null,
-        "url": "https://arxiv.org/abs/2010.09990",
-        "notes": "Open Catalyst 2020 (Meta FAIR): DFT relaxations of adsorbates on catalyst surfaces, RPBE."
-      },
-      {
-        "key": "ODAC23",
-        "label": "ODAC23",
-        "n_structures": null,
-        "n_materials": null,
-        "url": "https://arxiv.org/abs/2311.00341",
-        "notes": "Open Direct Air Capture 2023: CO2 and H2O adsorbed in metal-organic frameworks."
-      },
-      {
-        "key": "OMC25",
-        "label": "OMC25",
-        "n_structures": null,
+        "key": "OC20++",
+        "label": "OC20++",
+        "n_structures": 229054043,
         "n_materials": null,
         "url": "https://arxiv.org/abs/2506.23971",
-        "notes": "Open Molecular Crystals 2025, released alongside UMA.  Listed because UMA trains on it; no separate count transcribed."
+        "notes": "OC20 relaxations, molecular dynamics, rattled structures and clean surfaces as used by UMA."
+      },
+      {
+        "key": "ODAC25",
+        "label": "ODAC25",
+        "n_structures": 28517826,
+        "n_materials": null,
+        "url": "https://arxiv.org/abs/2506.23971",
+        "notes": "Open Direct Air Capture 2025: gas adsorption in metal-organic frameworks, size as used by UMA."
+      },
+      {
+        "key": "OMC25-UMA",
+        "label": "OMC25 (UMA split)",
+        "n_structures": 24870226,
+        "n_materials": null,
+        "url": "https://arxiv.org/abs/2506.23971",
+        "notes": "Open Molecular Crystals 2025, training size as used by UMA."
       }
     ],
     "n_parameters": 146566817,
