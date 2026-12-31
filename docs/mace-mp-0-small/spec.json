@@ -17,7 +17,7 @@
     "mace.calculators"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "MACE-MP-0 small (L0, 128 channels).",
+  "notes": "MACE-MP-0 small (3.85M parameters), an equivariant potential with 128 channels and invariant messages, trained on MPtrj. Conservative forces and stress.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],

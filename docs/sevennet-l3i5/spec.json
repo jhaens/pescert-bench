@@ -15,7 +15,7 @@
     "sevenn.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "l=3 SevenNet on MPtrj; the accurate counterpart of the l=2 SevenNet-0.",
+  "notes": "SevenNet-l3i5, an equivariant potential with l=3 features (1.17M parameters) trained on MPtrj; the accurate counterpart of the l=2 SevenNet-0.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],

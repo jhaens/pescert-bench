@@ -1,0 +1,44 @@
+{
+  "slug": "aceff-2.0",
+  "label": "AceFF-2.0",
+  "family": "AceFF",
+  "packages": [
+    "torchmd-net==3.1.1"
+  ],
+  "requirements": [
+    "torch==2.7.1",
+    "ase==3.28.0",
+    "torchmd-net==3.1.1"
+  ],
+  "calculator": "(lambda ns: (exec('import ase.calculators.calculator as ase_calc\\nimport numpy as np\\nfrom ase import Atoms\\nfrom ase.geometry import complete_cell\\nfrom torchmdnet.calculators import TMDNETCalculator\\n\\nRC = 12.0\\n\\nclass AceFFCalculator(TMDNETCalculator):\\n    def __init__(self, path):\\n        kw = dict(device=\"cuda\", max_num_neighbors=128)\\n        super().__init__(path, **kw)\\n        # neighbour capacities only (no effect on results): the fcc boron probe has ~160 within 5 A\\n        kw[\"max_num_neighbors\"] = 512\\n        self.periodic = TMDNETCalculator(path, coulomb_cutoff=RC, coulomb_max_num_neighbors=2048, **kw)\\n\\n    def calculate(self, atoms=None, *args, **kwargs):\\n        atoms.info.setdefault(\"charge\", 0)\\n        if not atoms.pbc.any():\\n            return super().calculate(atoms, *args, **kwargs)\\n        ase_calc.Calculator.calculate(self, atoms, *args, **kwargs)\\n        cell, pos = complete_cell(atoms.cell), atoms.positions\\n        normals = np.linalg.inv(cell).T\\n        for i in np.flatnonzero(~atoms.pbc):  # open direction: vacuum wider than the cutoff\\n            n = normals[i] / np.linalg.norm(normals[i])\\n            cell[i] = n * (np.ptp(pos @ n) + 2 * RC + 1)\\n        q, r = np.linalg.qr(cell.T)\\n        q = q * np.sign(np.diag(r))\\n        if np.linalg.det(q) < 0:  # keep a proper rotation (left-handed cell)\\n            q[:, 2] *= -1\\n        low = np.tril(cell @ q)\\n        reps = np.where(atoms.pbc, np.ceil(2 * RC / np.abs(np.diag(low))), 1).astype(int)\\n        big = Atoms(atoms.numbers, pos @ q, cell=low, pbc=True).repeat(tuple(reps))\\n        m = int(reps.prod())\\n        big.info[\"charge\"] = atoms.info[\"charge\"] * m\\n        self.periodic.calculate(big)\\n        self.results = {\\n            \"energy\": self.periodic.results[\"energy\"] / m,\\n            \"forces\": self.periodic.results[\"forces\"].reshape(m, len(atoms), 3).mean(0) @ q.T,\\n        }\\n', ns), ns[\"AceFFCalculator\"])[1])({})(\"aceff_v2.0.ckpt\")",
+  "imports": [
+    "torchmdnet.calculators"
+  ],
+  "elements": "B, C, Si, P, S",
+  "notes": "AceFF-2.0, a TensorNet2 small-molecule potential (0.99M parameters). Run neutral, energy and forces only (no stress); periodic cells use a 12 \u00c5 reaction-field Coulomb cutoff.",
+  "precision": "float32",
+  "python": "3.11",
+  "find_links": [],
+  "n_parameters_hint": null,
+  "packages_no_deps": [],
+  "training_set": [
+    "AceFF-PubChem"
+  ],
+  "training_set_complete": true,
+  "training_set_note": "",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": 12000000,
+  "n_training_materials": 2000000,
+  "datasets": [
+    {
+      "key": "AceFF-PubChem",
+      "label": "Acellera PubChem (in-house)",
+      "n_structures": 12000000,
+      "n_materials": 2000000,
+      "url": "https://arxiv.org/abs/2601.00581",
+      "notes": "Unreleased drug-like molecules from PubChem (up to 30 atoms, H B C N O F Si P S Cl Br I) at \u03c9B97M-V/def2-TZVPPD; about 2M molecules, 12M conformations."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

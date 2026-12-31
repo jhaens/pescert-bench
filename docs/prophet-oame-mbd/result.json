@@ -13,7 +13,7 @@
       "openequivariance==0.7.0"
     ],
     "calculator": "prophet.KairosCalculator(model_path=\"prophet-oame-mbd.pt\", device=\"cuda\")",
-    "notes": "Matbench Discovery submission checkpoint (F1 0.9275, kappa_SRME 0.0648): 62.3M parameters, 10 layers, lmax 4, nested 3/7 A cutoffs.  Its Multi-Cutoff Spectral Decomposition is claimed to keep E(3) equivariance exact and the energy twice differentiable -- which these probes test directly.",
+    "notes": "Prophet (62M parameters, 3 and 7 \u00c5 cutoffs), the Matbench Discovery submission model. Its authors claim exact E(3) equivariance, which these probes test.",
     "imports": [
       "prophet"
     ],
@@ -27,7 +27,7 @@
       "ELEMENTA-Vib"
     ],
     "training_set_complete": true,
-    "training_set_note": "Three training stages, per the technical report: OMat24 and the composition-complete ELEMENTA corpus, then MPtrj and sAlex, then the perturbed-structure subset ELEMENTA Vib.  The ELEMENTA Vib count is the source's own approximate ~8M, and it publishes no material count, so n_training_materials is null for this row while n_training_structures is a sum that includes an approximate term.",
+    "training_set_note": "Three training stages, per the technical report: OMat24 and ELEMENTA, then MPtrj and sAlex, then ELEMENTA Vib. The ELEMENTA Vib count is approximate (about 8M) and has no material count, so the structure total is approximate.",
     "training_heads": [],
     "evaluated_head": "",
     "n_training_structures": 331509030,

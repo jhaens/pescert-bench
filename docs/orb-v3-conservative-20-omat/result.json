@@ -9,7 +9,7 @@
       "pynanoflann==0.10.0"
     ],
     "calculator": "orb_models.forcefield.calculator.ORBCalculator(orb_models.forcefield.pretrained.orb_v3_conservative_20_omat(device=\"cuda\", precision=\"float32-highest\"), device=\"cuda\")",
-    "notes": "The 20-neighbour variant of orb-v3-conservative-inf-omat. A fixed-count neighbour list is orientation-dependent whenever neighbour distances are degenerate, as they are in the close-packed substrates, so the 20/inf pair isolates that effect. Run with float32-highest (TF32 off). Na wrap bug in orb-models 0.5.4 (map_to_pbc_cell uses frac % 1.0, so an atom at -1e-17 jumps a whole cell and the Na representation probe loses edges) is upstream; float32-highest keeps TF32 off, which the invariance probes cannot tolerate.",
+    "notes": "ORB v3 conservative with at most 20 neighbours, trained on OMat24. A known bug in orb-models 0.5.4 can affect the Na representation probe.",
     "imports": [
       "orb_models.forcefield.pretrained",
       "orb_models.forcefield.calculator"

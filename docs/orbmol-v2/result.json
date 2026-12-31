@@ -8,7 +8,7 @@
       "orb-models==0.7.0"
     ],
     "calculator": "(lambda model, adapter: (model.enable_stress(), type(\"OrbMolCalculator\", (orb_models.forcefield.inference.calculator.ORBCalculator,), {\"calculate\": lambda self, atoms, *args, **kwargs: (atoms.info.setdefault(\"charge\", 0), atoms.info.setdefault(\"spin\", 1), orb_models.forcefield.inference.calculator.ORBCalculator.calculate(self, atoms, *args, **kwargs))[-1]})(model, adapter, device=\"cuda\"))[-1])(*orb_models.forcefield.pretrained.orbmol_v2(device=\"cuda\", precision=\"float32-highest\"))",
-    "notes": "OrbMol-v2, an ORB-v3 conservative backbone trained on OMol25 and OPoly26. Run as neutral with spin multiplicity 1, in float32.",
+    "notes": "OrbMol-v2, an ORB-v3 conservative backbone (26M parameters) trained on OMol25 and OPoly26. Run neutral with spin multiplicity 1, in float32.",
     "imports": [
       "orb_models.forcefield.pretrained",
       "orb_models.forcefield.inference.calculator"
@@ -32,15 +32,15 @@
         "n_structures": 100000000,
         "n_materials": 83000000,
         "url": "https://huggingface.co/facebook/OMol25",
-        "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
+        "notes": "Open Molecules 2025 (Meta FAIR), \u03c9B97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so the structure count is a lower bound."
       },
       {
         "key": "OPoly26",
         "label": "OPoly26",
-        "n_structures": null,
+        "n_structures": 6570542,
         "n_materials": null,
         "url": "https://arxiv.org/abs/2512.23117",
-        "notes": "Open Polymers 2026 dataset (arXiv:2512.23117). No count transcribed."
+        "notes": "Open Polymers 2026 dataset (arXiv:2512.23117)."
       }
     ],
     "n_parameters": 25872951,

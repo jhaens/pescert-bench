@@ -9,7 +9,7 @@
       "e3nn==0.6.0"
     ],
     "calculator": "deepmd.calculator.DP(model=\"dpa-4.1-max-oam-pft-inference-f64.pt\")",
-    "notes": "DPA-4.1 max, an SE(3)-equivariant DPA4 after phonon fine-tuning, trained on OMat24, sAlex, MPtrj and MDR-Phonon. Conservative energy, force and stress, evaluated in float64.",
+    "notes": "DPA-4.1 max (99M parameters), an SE(3)-equivariant DPA4 trained on OMat24, sAlex, MPtrj and MDR Phonon, with phonon fine-tuning. Evaluated in float64.",
     "imports": [
       "deepmd.calculator"
     ],
@@ -22,7 +22,7 @@
       "MDR-Phonon"
     ],
     "training_set_complete": true,
-    "training_set_note": "DPA-4.1-Max-OAM (OMat24, then sAlex and MPtrj) after phonon fine-tuning (PFT) on Hessian labels from MDR-MP PBE omega_q with MPtrj co-training; formulas present in kappa-103 were excluded from the PFT data.",
+    "training_set_note": "DPA-4.1-Max-OAM (OMat24, then sAlex and MPtrj) after phonon fine-tuning on Hessian labels from MDR-MP PBE phonons, with MPtrj co-training; formulas in the \u03ba-103 test set were excluded from these data.",
     "training_heads": [],
     "evaluated_head": "",
     "n_training_structures": null,

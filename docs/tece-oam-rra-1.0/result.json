@@ -8,7 +8,7 @@
       "tace==0.2.1"
     ],
     "calculator": "tace.interface.ase.TACEAseCalc(model=str(tace.foundations.tace_foundations.get(\"TECE-OAM-RRA-1.0\")), device=\"cuda\")",
-    "notes": "222M parameters -- the largest model in this set after PET-OAM-XL.",
+    "notes": "TECE-OAM-RRA (222M parameters), a tensor cluster expansion with rotary attention trained on OMat24, sAlex and MPtrj. Second largest after PET-OAM-XL.",
     "imports": [
       "tace.interface.ase",
       "tace.foundations"

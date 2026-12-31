@@ -9,7 +9,7 @@
       "cuequivariance==0.10.0"
     ],
     "calculator": "mace.calculators.mace_mp(model=\"small-omat-0\", default_dtype=\"float64\", device=\"cuda\")",
-    "notes": "Trained on OMat24; checkpoint is gated on the ACEsuit release page.",
+    "notes": "MACE-OMAT-0 small (8.22M parameters), an equivariant potential with invariant messages, trained on OMat24. Access on the release page is gated.",
     "imports": [
       "mace.calculators"
     ],

@@ -8,7 +8,7 @@
       "tensorpotential==0.6.1"
     ],
     "calculator": "tensorpotential.calculator.grace_fm(\"GRACE-2L-OAM\")",
-    "notes": "Two-layer GRACE on OAM.",
+    "notes": "GRACE-2L, a two-layer graph atomic cluster expansion (12.6M parameters) trained on OMat24, sAlex and MPtrj. Conservative forces and stress.",
     "imports": [
       "tensorpotential.calculator"
     ],

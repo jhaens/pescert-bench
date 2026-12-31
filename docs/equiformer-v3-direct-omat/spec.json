@@ -19,7 +19,7 @@
     "fairchem.core"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Stage-1 checkpoint of the mirror-physics/equiformer_v3 series: direct pre-training on OMat24 only, before the gradient fine-tuning. Forces come from a direct head, not the energy gradient, so this is the non-conservative member. The checkpoint used here has the '_orig_mod.' prefix stripped so fairchem can load it.",
+  "notes": "EquiformerV3+DeNS (35M parameters) pre-trained on OMat24 only, before gradient fine-tuning. Forces come from a direct head, so it is not conservative.",
   "precision": "float32",
   "python": "3.12",
   "find_links": [

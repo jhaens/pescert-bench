@@ -1,0 +1,72 @@
+{
+  "slug": "bam-v2.2-athena-oam",
+  "label": "BAM-V2.2-Athena-OAM",
+  "family": "BAM",
+  "packages": [
+    "bam-v2@git+https://github.com/myung-group/BAM_V2@c1873e0fe14cacb69775fdb54ccb281269fc82d8"
+  ],
+  "requirements": [
+    "torch==2.7.1",
+    "ase==3.28.0",
+    "bam-v2@git+https://github.com/myung-group/BAM_V2@c1873e0fe14cacb69775fdb54ccb281269fc82d8"
+  ],
+  "calculator": "race_v2_torch.calculator.RACEv2Calculator(race_v2_torch.convert.convert(None, ckpt=\"race-v2.2-12m-oam-weights.pkl\")[0], device=\"cuda\")",
+  "imports": [
+    "race_v2_torch.calculator",
+    "race_v2_torch.convert"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "BAM v2 Athena 12M, a RACE v2.2 equivariant cluster expansion (11.8M parameters) trained on OMat24, sAlex, MPtrj and MDR Phonon. Evaluated in float64.",
+  "precision": "float64",
+  "python": "3.12",
+  "find_links": [],
+  "n_parameters_hint": 11817725,
+  "packages_no_deps": [],
+  "training_set": [
+    "OMat24",
+    "sAlex",
+    "MPtrj",
+    "MDR-Phonon"
+  ],
+  "training_set_complete": false,
+  "training_set_note": "The MDR phonon data are a filtered subset (9,792 structures).",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": null,
+  "n_training_materials": null,
+  "datasets": [
+    {
+      "key": "OMat24",
+      "label": "OMat24",
+      "n_structures": 100824585,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#omat24-dataset",
+      "notes": "Open Materials 2024 (Meta FAIR): >100M structures from perturbing Alexandria structures."
+    },
+    {
+      "key": "sAlex",
+      "label": "sAlex",
+      "n_structures": 10447765,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#salex-dataset",
+      "notes": "Alexandria subsampled by FAIR, filtered to remove prototype overlap with the Matbench Discovery WBM test set."
+    },
+    {
+      "key": "MPtrj",
+      "label": "MPtrj",
+      "n_structures": 1580395,
+      "n_materials": 145923,
+      "url": "https://figshare.com/articles/dataset/23713842",
+      "notes": "Materials Project relaxation trajectories, cleaned and subsampled to about every 10th ionic step; created for CHGNet."
+    },
+    {
+      "key": "MDR-Phonon-BAM",
+      "label": "MDR Phonon (BAM subset)",
+      "n_structures": 9792,
+      "n_materials": null,
+      "url": "https://github.com/janosh/matbench-discovery/blob/main/matbench_discovery/models/bam_v2/race-v2.2-12m-oam.yml",
+      "notes": "MDR phonon force constants without the thermal-conductivity test materials and related compositions."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

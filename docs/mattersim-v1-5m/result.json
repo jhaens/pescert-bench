@@ -9,7 +9,7 @@
       "setuptools<81"
     ],
     "calculator": "mattersim.forcefield.MatterSimCalculator(load_path=\"MatterSim-v1.0.0-5M.pth\", device=\"cuda\")",
-    "notes": "Microsoft MatterSim v1, 5M-parameter checkpoint.",
+    "notes": "Microsoft MatterSim v1, 5M-parameter model: an invariant three-body graph network trained on the unreleased MatterSim corpus.",
     "imports": [
       "mattersim.forcefield"
     ],

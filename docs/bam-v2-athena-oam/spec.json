@@ -16,7 +16,7 @@
     "race_v2_torch.convert"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "RACE v2.1 (BAM v2 Athena), a layer-wise equivariant cluster expansion trained on OMat24, then MPtrj and sAlex fine-tuning with replay. Evaluated in float64 with the PyTorch port.",
+  "notes": "BAM v2 Athena, a RACE v2.1 equivariant cluster expansion (9.00M parameters) trained on OMat24, then fine-tuned on MPtrj and sAlex. Evaluated in float64.",
   "precision": "float64",
   "python": "3.12",
   "find_links": [],

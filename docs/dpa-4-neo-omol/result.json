@@ -9,7 +9,7 @@
       "e3nn==0.6.0"
     ],
     "calculator": "deepmd.calculator.DP(model=\"dpa4_omol_neo_tmp-f64.pt\")",
-    "notes": "The other small DPA-4 OMol preview checkpoint (dpa4_omol_neo_tmp.pt), same environment as dpa-4-air-omol.  Evaluated in float64: dpa-f64/dpa4_omol_neo_tmp-f64.pt is this checkpoint with the precision in its model definition rewritten from float32 to float64 (weights unchanged, jobs_new_models/_diag/make_dpa_f64_ckpt.py), because deepmd takes its compute precision from the checkpoint and DP() has no dtype argument.",
+    "notes": "Smaller DPA-4 preview model (0.77M parameters) trained on OMol25; the exact training mixture is not published. Conservative forces, evaluated in float64.",
     "imports": [
       "deepmd.calculator"
     ],
@@ -19,7 +19,7 @@
       "OMol25"
     ],
     "training_set_complete": false,
-    "training_set_note": "Preview checkpoint (dpa4_omol_neo_tmp.pt): the exact training mixture is not published, so OMol25 is what can be stated and no structure count is claimed.",
+    "training_set_note": "Preview model: the exact training mixture is not published, so only OMol25 is stated. The structure count is the published size of the OMol25 100M training split used for the released DPA-4 OMol models.",
     "training_heads": [],
     "evaluated_head": "",
     "n_training_structures": null,
@@ -31,7 +31,7 @@
         "n_structures": 100000000,
         "n_materials": 83000000,
         "url": "https://huggingface.co/facebook/OMol25",
-        "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
+        "notes": "Open Molecules 2025 (Meta FAIR), \u03c9B97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so the structure count is a lower bound."
       }
     ],
     "n_parameters": 774926,

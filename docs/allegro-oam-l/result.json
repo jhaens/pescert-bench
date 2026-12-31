@@ -9,7 +9,7 @@
       "nequip-allegro==0.8.3"
     ],
     "calculator": "nequip.integrations.ase.NequIPCalculator.from_compiled_model(\"Allegro-OAM-L-0.1.nequip.pth\", device=\"cuda\")",
-    "notes": "Allegro shares the nequip calculator; the extra package supplies the model.",
+    "notes": "Allegro-OAM-L, a strictly local equivariant pair network (9.72M parameters) trained on OMat24, sAlex and MPtrj. Conservative forces and stress.",
     "imports": [
       "nequip.integrations.ase"
     ],

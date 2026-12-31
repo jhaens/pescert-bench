@@ -8,7 +8,7 @@
       "sevenn==0.12.1"
     ],
     "calculator": "sevenn.calculator.SevenNetCalculator(model=\"7net-0\", device=\"cuda\")",
-    "notes": "SevenNet-0 (11July2024) checkpoint shipped with the sevenn package; its stored config validates against the CHGNet/MPtrj split.",
+    "notes": "SevenNet-0 (11July2024), the equivariant message-passing potential shipped with the sevenn package (0.84M parameters), trained on MPtrj.",
     "imports": [
       "sevenn.calculator"
     ],

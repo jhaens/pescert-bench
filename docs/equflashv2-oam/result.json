@@ -30,7 +30,7 @@
       "wandb"
     ],
     "calculator": "GGNN.common.calculator.UCalculator(checkpoint_path=\"equflashv2_oam.pt\", cpu=False)",
-    "notes": "GGNN is public at SamsungDS/GGNN; the checkpoint is the local one. Package pins come from the repo's own requirements.txt, which fixes the cuequivariance version GGNN needs.",
+    "notes": "EquFlashV2 45M, an E(3)-equivariant tensor-product message-passing potential built on GGNN, trained on OMat24, sAlex and MPtrj. Conservative forces.",
     "imports": [
       "GGNN.common.calculator"
     ],

@@ -9,7 +9,7 @@
       "cuequivariance==0.10.0"
     ],
     "calculator": "mace.calculators.mace_mp(model=\"medium-mpa-0\", default_dtype=\"float64\", device=\"cuda\")",
-    "notes": "MPtrj + Alexandria training; the mace-torch default checkpoint.",
+    "notes": "MACE-MPA-0 medium (9.06M parameters), an equivariant message-passing potential trained on MPtrj and Alexandria. The default model of mace-torch.",
     "imports": [
       "mace.calculators"
     ],

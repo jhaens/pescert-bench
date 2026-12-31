@@ -8,7 +8,7 @@
       "nequip==0.19.1"
     ],
     "calculator": "nequip.integrations.ase.NequIPCalculator.from_compiled_model(\"NequIP-OAM-L-0.1.nequip.pth\", device=\"cuda\")",
-    "notes": "Fetched from nequip.net rather than a local file.",
+    "notes": "NequIP-OAM-L, an equivariant tensor-product message-passing potential (9.6M parameters) trained on OMat24, sAlex and MPtrj. Conservative forces.",
     "imports": [
       "nequip.integrations.ase"
     ],

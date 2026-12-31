@@ -17,7 +17,7 @@
     "mace.calculators"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Trained on OMat24; checkpoint is gated on the ACEsuit release page.",
+  "notes": "MACE-OMAT-0 small (8.22M parameters), an equivariant potential with invariant messages, trained on OMat24. Access on the release page is gated.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],

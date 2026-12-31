@@ -15,7 +15,7 @@
     "fairchem.core"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Direct-force twin of esen-sm-conserving-omol.",
+  "notes": "Direct-force twin of eSEN-sm-conserving (OMol): a small eSEN (6.3M parameters) trained on OMol25. A molecular model without a stress head.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],
@@ -37,7 +37,7 @@
       "n_structures": 100000000,
       "n_materials": 83000000,
       "url": "https://huggingface.co/facebook/OMol25",
-      "notes": "Open Molecules 2025 (Meta FAIR), wB97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so n_structures is a lower bound."
+      "notes": "Open Molecules 2025 (Meta FAIR), \u03c9B97M-V/def2-TZVPD, 83 elements, systems up to 350 atoms. Counts follow the paper's own rounding (arXiv:2505.08762), so the structure count is a lower bound."
     }
   ],
   "torch_index": "https://download.pytorch.org/whl/cu126"

@@ -15,7 +15,7 @@
     "tensorpotential.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Closest available 3-layer GRACE: there is no GRACE-3L-OAM checkpoint, only OMAT.  Evaluated in float64: grace-f64/GRACE-3L-OMAT-large-f64 is a SavedModel rebuilt from the authors' fp32 training checkpoint with param_dtype float64 (weights and UQ artifact copied exactly, jobs_new_models/_diag/make_grace_f64.py), because the released SavedModel is a traced fp32 graph (registry precision fp32; GRACE-1L/2L/FS ship fp64) and TPCalculator has no dtype argument.",
+  "notes": "GRACE-3L large (55M parameters), trained on OMat24; no three-layer OAM model exists. Rebuilt in float64 from the authors' float32 training weights.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],

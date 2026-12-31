@@ -11,7 +11,7 @@
     "pescert.reference"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Analytic reference, not a trained model: Lennard-Jones with per-element sigma and epsilon, force-smoothed out to rc = 3 sigma. Exactly conservative and E(3)-invariant by construction, so its scores are the suite's own numerical floor.",
+  "notes": "Analytic Lennard-Jones reference, not a trained model, with per-element parameters. Exactly conservative and invariant, so it marks the numerical floor.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],

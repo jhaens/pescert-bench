@@ -15,7 +15,7 @@
     "alignn.ff.calculators"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "ALIGNN 2.0 atomwise force field trained from scratch on MPtrj, with energy, force and stress losses.",
+  "notes": "ALIGNN-FF, an ALIGNN 2.0 atomwise force field (4.06M parameters) trained from scratch on MPtrj with energy, force and stress losses.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],

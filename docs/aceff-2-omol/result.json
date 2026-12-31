@@ -1,0 +1,280 @@
+{
+  "schema": "pescert-run/1",
+  "model": {
+    "slug": "aceff-2-omol",
+    "label": "AceFF-2-OMol",
+    "family": "AceFF",
+    "packages": [
+      "torchmd-net==3.1.1"
+    ],
+    "calculator": "(lambda ns: (exec('import ase.calculators.calculator as ase_calc\\nimport numpy as np\\nfrom ase import Atoms\\nfrom ase.geometry import complete_cell\\nfrom torchmdnet.calculators import TMDNETCalculator\\n\\nRC = 12.0\\n\\nclass AceFFCalculator(TMDNETCalculator):\\n    def __init__(self, path):\\n        kw = dict(device=\"cuda\", max_num_neighbors=128)\\n        super().__init__(path, **kw)\\n        # neighbour capacities only (no effect on results): the fcc boron probe has ~160 within 5 A\\n        kw[\"max_num_neighbors\"] = 512\\n        self.periodic = TMDNETCalculator(path, coulomb_cutoff=RC, coulomb_max_num_neighbors=2048, **kw)\\n\\n    def calculate(self, atoms=None, *args, **kwargs):\\n        atoms.info.setdefault(\"charge\", 0)\\n        if not atoms.pbc.any():\\n            return super().calculate(atoms, *args, **kwargs)\\n        ase_calc.Calculator.calculate(self, atoms, *args, **kwargs)\\n        cell, pos = complete_cell(atoms.cell), atoms.positions\\n        normals = np.linalg.inv(cell).T\\n        for i in np.flatnonzero(~atoms.pbc):  # open direction: vacuum wider than the cutoff\\n            n = normals[i] / np.linalg.norm(normals[i])\\n            cell[i] = n * (np.ptp(pos @ n) + 2 * RC + 1)\\n        q, r = np.linalg.qr(cell.T)\\n        q = q * np.sign(np.diag(r))\\n        if np.linalg.det(q) < 0:  # keep a proper rotation (left-handed cell)\\n            q[:, 2] *= -1\\n        low = np.tril(cell @ q)\\n        reps = np.where(atoms.pbc, np.ceil(2 * RC / np.abs(np.diag(low))), 1).astype(int)\\n        big = Atoms(atoms.numbers, pos @ q, cell=low, pbc=True).repeat(tuple(reps))\\n        m = int(reps.prod())\\n        big.info[\"charge\"] = atoms.info[\"charge\"] * m\\n        self.periodic.calculate(big)\\n        self.results = {\\n            \"energy\": self.periodic.results[\"energy\"] / m,\\n            \"forces\": self.periodic.results[\"forces\"].reshape(m, len(atoms), 3).mean(0) @ q.T,\\n        }\\n', ns), ns[\"AceFFCalculator\"])[1])({})(\"aceff_v2_omol.ckpt\")",
+    "notes": "AceFF-2-OMol, a TensorNet2 potential (0.99M parameters) trained on an OMol25 subset. Run neutral, energy and forces only; periodic cells use a 12 \u00c5 reaction-field Coulomb cutoff.",
+    "imports": [
+      "torchmdnet.calculators"
+    ],
+    "python": "3.11",
+    "precision": "float32",
+    "training_set": [
+      "OMol25"
+    ],
+    "training_set_complete": false,
+    "training_set_note": "Only the OMol25 subset with H B C N O F Na Si P S Cl K Br I.",
+    "training_heads": [],
+    "evaluated_head": "",
+    "n_training_structures": null,
+    "n_training_materials": null,
+    "datasets": [
+      {
+        "key": "OMol25-AceFF",
+        "label": "OMol25 (AceFF-2 elements)",
+        "n_structures": 79110730,
+        "n_materials": null,
+        "url": "https://huggingface.co/Acellera/AceFF-2-OMol",
+        "notes": "OMol25 structures containing only H, B, C, N, O, F, Na, Si, P, S, Cl, K, Br and I. Our own count on the full OMol25 training split (101,666,280 structures, ColabFit copy); the authors state the element filter but no count."
+      }
+    ],
+    "n_parameters": 994437,
+    "n_parameters_trainable": 0,
+    "n_modules_found": 2,
+    "from_state_dict": false,
+    "n_parameters_source": "runtime"
+  },
+  "run": {
+    "started": "2026-12-31T12:18:50+00:00",
+    "elements": "B, C, Na, Si, P, S",
+    "seed": 0,
+    "budget_per_eval": null,
+    "agg_method": "arithmetic",
+    "evals": "all",
+    "environment": {
+      "python": "3.11.18",
+      "torch": "2.7.1+cu126",
+      "torch_cuda": "12.6",
+      "cuda_available": true,
+      "ase": "3.28.0",
+      "pescert": "0.1.0",
+      "host": "makalu92.rz.tu-ilmenau.de",
+      "gpu": {
+        "name": "NVIDIA A100 80GB PCIe",
+        "capability": "8.0",
+        "total_memory_GB": 79.25
+      }
+    },
+    "calculator_class": "AceFFCalculator",
+    "load_seconds": 8.84,
+    "suite_seconds": 599.12,
+    "wall_seconds": 607.99
+  },
+  "aggregate": {
+    "overall": 0.7894956093456004,
+    "overall_method": "arithmetic",
+    "sub_scores": {
+      "conservativeness": 0.9771594170114386,
+      "equivariance": 0.9655233448989016,
+      "smoothness": 0.7047845113072905,
+      "stress_consistency": null,
+      "parity": null,
+      "representation": 0.9769702762180098,
+      "cross_maxwell": null,
+      "betti": 0.957326513730744,
+      "zero_modes": 0.0931775851310998,
+      "trimer": 0.3408160260394635,
+      "reversibility": 0.9886027711937455,
+      "config_temperature": 0.9634705392984833,
+      "equipartition": 0.7571574066587975,
+      "virial": 0.9594633113136309
+    },
+    "gates": {
+      "conservativeness": true,
+      "equivariance": true,
+      "representation": true,
+      "betti": true,
+      "zero_modes": false,
+      "trimer": true,
+      "reversibility": true
+    },
+    "gates_passed": 6,
+    "gates_total": 7,
+    "n_total_calls": 19913
+  },
+  "metadata": {
+    "elements": [
+      "B",
+      "C",
+      "Na",
+      "Si",
+      "P",
+      "S"
+    ],
+    "per_element_overall": {
+      "B": 0.6582248464382846,
+      "C": 0.79567421232918,
+      "Na": 0.7543345084221621,
+      "Si": 0.8419533889055718,
+      "P": 0.833395637255143,
+      "S": 0.853391062723261
+    },
+    "mean_of_element_overalls": 0.7894956093456006,
+    "evals": [
+      "conservativeness",
+      "equivariance",
+      "smoothness",
+      "stress_consistency",
+      "parity",
+      "representation",
+      "cross_maxwell",
+      "betti",
+      "zero_modes",
+      "trimer",
+      "reversibility",
+      "config_temperature",
+      "equipartition",
+      "virial"
+    ],
+    "n_total_calls": 19913
+  },
+  "results": [
+    {
+      "name": "conservativeness",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": 0.0011702444777790385,
+      "score": 0.9771594170114386,
+      "n_model_calls": 54,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "equivariance",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 0.0353274539059143,
+      "score": 0.9655233448989016,
+      "n_model_calls": 54,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "smoothness",
+      "section": "Regularity",
+      "target": 0.0,
+      "raw_defect": 0.5072683860002171,
+      "score": 0.7047845113072905,
+      "n_model_calls": 486,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "stress_consistency",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": null,
+      "score": null,
+      "n_model_calls": 6,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "parity",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": null,
+      "score": null,
+      "n_model_calls": 6,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "representation",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 0.023464702217887167,
+      "score": 0.9769702762180098,
+      "n_model_calls": 120,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "cross_maxwell",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": null,
+      "score": null,
+      "n_model_calls": 6,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "betti",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": 0.0008792583242695631,
+      "score": 0.957326513730744,
+      "n_model_calls": 288,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "zero_modes",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 0.00023437268868223716,
+      "score": 0.0931775851310998,
+      "n_model_calls": 1348,
+      "gate": false,
+      "crashed": {}
+    },
+    {
+      "name": "trimer",
+      "section": "Symmetry & invariance",
+      "target": 0.0,
+      "raw_defect": 1.554118391689295,
+      "score": 0.3408160260394635,
+      "n_model_calls": 684,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "reversibility",
+      "section": "Self-consistency",
+      "target": 0.0,
+      "raw_defect": 1.1645802885748394e-05,
+      "score": 0.9886027711937455,
+      "n_model_calls": 1206,
+      "gate": true,
+      "crashed": {}
+    },
+    {
+      "name": "config_temperature",
+      "section": "Statistical mechanics",
+      "target": 1.0,
+      "raw_defect": 0.03851034395065036,
+      "score": 0.9634705392984833,
+      "n_model_calls": 15187,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "equipartition",
+      "section": "Statistical mechanics",
+      "target": 1.0,
+      "raw_defect": 1.4206341367918693,
+      "score": 0.7571574066587975,
+      "n_model_calls": 468,
+      "gate": null,
+      "crashed": {}
+    },
+    {
+      "name": "virial",
+      "section": "Statistical mechanics",
+      "target": 1.0,
+      "raw_defect": 0.0440184430622572,
+      "score": 0.9594633113136309,
+      "n_model_calls": 0,
+      "gate": null,
+      "crashed": {}
+    }
+  ],
+  "crashes": {},
+  "status": "ok"
+}

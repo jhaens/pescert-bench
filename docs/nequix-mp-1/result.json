@@ -9,7 +9,7 @@
       "jax[cuda12]"
     ],
     "calculator": "nequix.calculator.NequixCalculator(\"nequix-mp-1\", backend=\"jax\", use_kernel=False)",
-    "notes": "Nequix MP-1, a JAX NequIP variant (0.71M parameters) trained on MPtrj, before phonon fine-tuning.",
+    "notes": "Nequix MP-1, a JAX NequIP variant (0.71M parameters) trained on MPtrj, before phonon fine-tuning. Conservative forces and stress.",
     "imports": [
       "nequix.calculator"
     ],

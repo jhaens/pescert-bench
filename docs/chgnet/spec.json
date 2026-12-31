@@ -15,7 +15,7 @@
     "chgnet.model.dynamics"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "CHGNet 0.4.2 default pretrained weights.",
+  "notes": "CHGNet 0.4.2, the default pretrained atom, bond and angle graph network (0.41M parameters), trained on MPtrj. Charge-informed via magnetic moments.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],

@@ -14,7 +14,7 @@
     "calorine.calculators"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Neuroevolution potential covering 89 elements, from the Zenodo record for arXiv:2504.21286.",
+  "notes": "NEP89 (0.98M parameters), a neuroevolution potential covering 89 elements, with purely local descriptors and no message passing (arXiv:2504.21286).",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],
@@ -56,7 +56,7 @@
       "n_structures": null,
       "n_materials": null,
       "url": "https://github.com/openmm/spice-dataset",
-      "notes": "Small drug-like molecules, peptides and ion pairs at wB97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as the per-model note records."
+      "notes": "Small drug-like molecules, peptides and ion pairs at \u03c9B97M-D3(BJ)/def2-TZVPPD; molecular, not solid-state. Cited unversioned by some checkpoints and as SPICE 2 by others, as noted per model."
     },
     {
       "key": "ANI-1xnr",

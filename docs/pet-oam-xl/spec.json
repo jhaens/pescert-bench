@@ -17,7 +17,7 @@
     "metatomic.torch.ase_calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "Local checkpoint (2.8 GB); mounted read-only into the container.",
+  "notes": "PET-OAM-XL, a point-edge transformer (730M parameters) trained on OMat24, sAlex and MPtrj. Conservative forces and stress, float32.",
   "precision": "float32",
   "python": "3.11",
   "find_links": [],

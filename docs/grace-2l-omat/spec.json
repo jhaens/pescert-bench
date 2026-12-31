@@ -15,7 +15,7 @@
     "tensorpotential.calculator"
   ],
   "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
-  "notes": "OMat24-only twin of GRACE-2L-OAM: the pair isolates what the sAlex+MPtrj fine-tune does to the identities, with architecture held fixed.",
+  "notes": "OMat24-only twin of GRACE-2L-OAM (12.6M parameters). The pair isolates the effect of the sAlex and MPtrj fine-tuning at fixed architecture.",
   "precision": "float64",
   "python": "3.11",
   "find_links": [],

@@ -1,0 +1,71 @@
+{
+  "slug": "atomicflow-f",
+  "label": "AtomicFlow-F",
+  "family": "AtomicFlow",
+  "packages": [
+    "atomicflow-f@git+https://github.com/SuthPhy2Ai/AtomicFlow-F@07bbfd876acd584aff7b22eb4b0c7947a25fd5ed"
+  ],
+  "requirements": [
+    "torch==2.7.1",
+    "ase==3.28.0",
+    "atomicflow-f@git+https://github.com/SuthPhy2Ai/AtomicFlow-F@07bbfd876acd584aff7b22eb4b0c7947a25fd5ed"
+  ],
+  "calculator": "atomicflow.calculator.AtomicFlowCalculator(\"autonomous_champion_atomicflow_v1.0.0.pt\", device=\"cuda\")",
+  "imports": [
+    "atomicflow.calculator"
+  ],
+  "elements": "Li, Be, B, C, Na, Mg, Al, Si, P, S",
+  "notes": "AtomicFlow-F V5.3c (release v1.0.0, 62M parameters including flow adapters). Only the conservative potential-energy trunk is evaluated.",
+  "precision": "float32",
+  "python": "3.11",
+  "find_links": [],
+  "n_parameters_hint": null,
+  "packages_no_deps": [],
+  "training_set": [
+    "OMat24",
+    "sAlex",
+    "MPtrj",
+    "ELEMENTA"
+  ],
+  "training_set_complete": false,
+  "training_set_note": "Prophet-OAME-MBD backbone plus MPtrj calibration frames and synthetic relaxation trajectories of its teacher; ELEMENTA is WBM-filtered.",
+  "training_heads": [],
+  "evaluated_head": "",
+  "n_training_structures": null,
+  "n_training_materials": null,
+  "datasets": [
+    {
+      "key": "OMat24",
+      "label": "OMat24",
+      "n_structures": 100824585,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#omat24-dataset",
+      "notes": "Open Materials 2024 (Meta FAIR): >100M structures from perturbing Alexandria structures."
+    },
+    {
+      "key": "sAlex",
+      "label": "sAlex",
+      "n_structures": 10447765,
+      "n_materials": 3227606,
+      "url": "https://huggingface.co/datasets/fairchem/OMAT24#salex-dataset",
+      "notes": "Alexandria subsampled by FAIR, filtered to remove prototype overlap with the Matbench Discovery WBM test set."
+    },
+    {
+      "key": "MPtrj",
+      "label": "MPtrj",
+      "n_structures": 1580395,
+      "n_materials": 145923,
+      "url": "https://figshare.com/articles/dataset/23713842",
+      "notes": "Materials Project relaxation trajectories, cleaned and subsampled to about every 10th ionic step; created for CHGNet."
+    },
+    {
+      "key": "ELEMENTA",
+      "label": "ELEMENTA",
+      "n_structures": 210656285,
+      "n_materials": 9781175,
+      "url": "https://www.kairosmaterials.com/papers/ELEMENTA.pdf",
+      "notes": "Kairos Materials' composition-complete first-principles corpus (VASP, PBE+U, PBE pseudopotentials)."
+    }
+  ],
+  "torch_index": "https://download.pytorch.org/whl/cu126"
+}

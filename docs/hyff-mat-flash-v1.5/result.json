@@ -11,7 +11,7 @@
       "nvalchemi-toolkit-ops==0.3.1"
     ],
     "calculator": "hyff.calculator.HyFFCalculator(\"mat-flash\", weights=\"weights.safetensors\", engine=\"eager\", device=\"cuda\")",
-    "notes": "HyFF Mat-Flash-V1.5 (2.97M parameters), a four-block Cartesian network built for sub-millisecond MD, trained on OMat24, sAlex, MPtrj and MDR-Phonon. Float32.",
+    "notes": "HyFF Mat-Flash-V1.5 (2.97M parameters), a four-block Cartesian network built for sub-millisecond MD, trained on OMat24, sAlex, MPtrj and MDR Phonon. Float32.",
     "imports": [
       "hyff.calculator"
     ],
@@ -24,7 +24,7 @@
       "MDR-Phonon"
     ],
     "training_set_complete": true,
-    "training_set_note": "OMat24 pre-training, two stages on MPtrj + sAlex, then a 4,000-update fine-tune that adds a filtered 7,431-material subset of MDR Phonon PBE (second-order force constants for all, third-order force differences for 5,469); the MDR-Phonon corpus is a subset and no structure count is summed. The authors disclose that WBM and PhononDB results informed which checkpoint was released.",
+    "training_set_note": "OMat24 pre-training, two stages on MPtrj + sAlex, then a 4,000-update fine-tune that adds a filtered 7,431-material subset of MDR Phonon PBE (second-order force constants for all, third-order force differences for 5,469); the MDR-Phonon corpus is a subset. The authors disclose that WBM and PhononDB results informed which checkpoint was released.",
     "training_heads": [],
     "evaluated_head": "",
     "n_training_structures": null,
@@ -55,12 +55,12 @@
         "notes": "Materials Project relaxation trajectories, cleaned and subsampled to about every 10th ionic step; created for CHGNet."
       },
       {
-        "key": "MDR-Phonon",
-        "label": "MDR Phonon",
-        "n_structures": null,
+        "key": "MDR-Phonon-HyFF",
+        "label": "MDR Phonon (HyFF subset)",
+        "n_structures": 7431,
         "n_materials": null,
-        "url": "https://arxiv.org/abs/2601.07742",
-        "notes": "Phonon (force-constant) corpus used for the phonon fine-tuning stage of Nequix-MP-1-PFT; supplies curvature information a relaxation-trajectory corpus does not."
+        "url": "https://github.com/janosh/matbench-discovery/blob/main/matbench_discovery/models/hyff/hyff-mat-pro-v1.5.yml",
+        "notes": "Filtered MDR phonon force constants used for HyFF phonon fine-tuning."
       }
     ],
     "n_parameters": 2972534,

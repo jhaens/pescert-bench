@@ -9,7 +9,7 @@
       "numpy>=2.0"
     ],
     "calculator": "matris.applications.base.MatRISCalculator(model=\"matris_10m_oam\", task=\"efsm\", device=\"cuda\")",
-    "notes": "MatRIS 10M pretrained on OMat24 and fine-tuned on sAlex+MPtrj. The checkpoint is staged by hand: the figshare URL in matris/model/model.py now answers 403 with an empty body, so the file is kept alongside the other hand-downloaded checkpoints.",
+    "notes": "MatRIS 10M, an invariant graph network with three-body attention, pre-trained on OMat24 and fine-tuned on sAlex and MPtrj. Conservative forces.",
     "imports": [
       "matris.applications.base"
     ],

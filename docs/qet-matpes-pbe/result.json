@@ -20,7 +20,7 @@
       "MatPES"
     ],
     "training_set_complete": true,
-    "training_set_note": "MatPES-PBE-2025.3 (the dataset named in the checkpoint's model.json): the PBE split of MatPES; the r2SCAN split is a separate checkpoint.",
+    "training_set_note": "MatPES-PBE-2025.3, the PBE split of MatPES; the r2SCAN split is a separate model.",
     "training_heads": [],
     "evaluated_head": "",
     "n_training_structures": 504811,

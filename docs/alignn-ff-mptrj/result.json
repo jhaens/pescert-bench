@@ -8,7 +8,7 @@
       "alignn==2026.10.11"
     ],
     "calculator": "alignn.ff.calculators.AlignnAtomwiseCalculator(path=\"alignn_ff_mptrj\", device=\"cuda\")",
-    "notes": "ALIGNN 2.0 atomwise force field trained from scratch on MPtrj, with energy, force and stress losses.",
+    "notes": "ALIGNN-FF, an ALIGNN 2.0 atomwise force field (4.06M parameters) trained from scratch on MPtrj with energy, force and stress losses.",
     "imports": [
       "alignn.ff.calculators"
     ],

@@ -12,7 +12,7 @@
       "warp-lang==1.20.0"
     ],
     "calculator": "upet.ase.UPETCalculator(checkpoint_path=\"pet-omat-s-v1.0.0.ckpt\", dtype=\"float64\", device=\"cuda\", non_conservative=False, uncertainty_threshold=None)",
-    "notes": "PET-OMat small v1.0.0, trained on OMat24 at the PBE level of theory. Conservative forces and stress, evaluated in float64.",
+    "notes": "PET-OMat small v1.0.0, a point-edge transformer (26M parameters) trained on OMat24 at the PBE level. Conservative forces and stress, float64.",
     "imports": [
       "upet.ase"
     ],
